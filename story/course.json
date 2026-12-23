@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "id": "algorithms",
+  "title": "プラとモコのアルゴリズムとデータ構造講座",
+  "summary": "探索・整列・データ構造を予想し、実際のブロックを動かして確かめる。",
+  "lessons": [
+    {
+      "id": "algorithm",
+      "topic": "アルゴリズムとは？",
+      "source": "lessons/algorithm.k4.yml",
+      "presentation": "lessons/algorithm.presentation.json"
+    },
+    {
+      "id": "arrays",
+      "topic": "配列とリスト",
+      "source": "lessons/arrays.k4.yml",
+      "presentation": "lessons/arrays.presentation.json"
+    },
+    {
+      "id": "linear-search",
+      "topic": "線形探索",
+      "source": "lessons/linear-search.k4.yml",
+      "presentation": "lessons/linear-search.presentation.json"
+    },
+    {
+      "id": "binary-search",
+      "topic": "二分探索",
+      "source": "lessons/binary-search.k4.yml",
+      "presentation": "lessons/binary-search.presentation.json"
+    },
+    {
+      "id": "bubble-sort",
+      "topic": "バブルソート",
+      "source": "lessons/bubble-sort.k4.yml",
+      "presentation": "lessons/bubble-sort.presentation.json"
+    },
+    {
+      "id": "stack",
+      "topic": "スタック：最後に入れたものから",
+      "source": "lessons/stack.k4.yml",
+      "presentation": "lessons/stack.presentation.json"
+    },
+    {
+      "id": "queue",
+      "topic": "キュー：先に来たものから",
+      "source": "lessons/queue.k4.yml",
+      "presentation": "lessons/queue.presentation.json"
+    },
+    {
+      "id": "linked-list",
+      "topic": "連結リスト：順序はつなぎ方で",
+      "source": "lessons/linked-list.k4.yml",
+      "presentation": "lessons/linked-list.presentation.json"
+    },
+    {
+      "id": "tree",
+      "topic": "二分探索木",
+      "source": "lessons/tree.k4.yml",
+      "presentation": "lessons/tree.presentation.json"
+    },
+    {
+      "id": "heap",
+      "topic": "ヒープ：一番小さい値を管理",
+      "source": "lessons/heap.k4.yml",
+      "presentation": "lessons/heap.presentation.json"
+    },
+    {
+      "id": "recursion",
+      "topic": "再帰：小さな問題に分ける",
+      "source": "lessons/recursion.k4.yml",
+      "presentation": "lessons/recursion.presentation.json"
+    },
+    {
+      "id": "graph",
+      "topic": "グラフ：関係を表す",
+      "source": "lessons/graph.k4.yml",
+      "presentation": "lessons/graph.presentation.json"
+    },
+    {
+      "id": "graph-search",
+      "topic": "幅優先探索と深さ優先探索",
+      "source": "lessons/graph-search.k4.yml",
+      "presentation": "lessons/graph-search.presentation.json"
+    },
+    {
+      "id": "merge-sort",
+      "topic": "より効率的な整列：マージソート",
+      "source": "lessons/merge-sort.k4.yml",
+      "presentation": "lessons/merge-sort.presentation.json"
+    },
+    {
+      "id": "complexity",
+      "topic": "計算量とアルゴリズムの比較",
+      "source": "lessons/complexity.k4.yml",
+      "presentation": "lessons/complexity.presentation.json"
+    }
+  ]
+}

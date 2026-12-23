@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "id": "queue",
+  "goal": "head・tail・sizeと折り返しを説明する。",
+  "part": "中編：データ構造",
+  "term": "リングキュー",
+  "definition": "固定長領域を循環させ先入れ先出しを実現する構造。",
+  "practice": "実習を実行して取り出し順を確認。55は満杯で拒否。最初のgetを外すと何が変わるか試そう。",
+  "question": "11、22を入れ、11を取り出し、33、44、55を入れると？",
+  "rubric": "折り返し・空・満杯のhead/tail/sizeを表にしてFIFOを確認する。",
+  "project": "talk-lessons/queue.sb3",
+  "requires": "標準Scratchブロックとリスト。前の単元を参考に、入力を変更したら実習スタートから再実行する。"
+}
