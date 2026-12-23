@@ -122,6 +122,26 @@ class Tests(unittest.TestCase):
         for n in [1,16,32]:
             r=Runner('complexity');r.change_initial('n',n);r.change_initial('key',n+1);r.start()
             self.assertEqual(r.value('線形比較'),n);self.assertEqual(r.value('二分比較'),n.bit_length())
+    def test_glossary_contract(self):
+        from html.parser import HTMLParser
+        class Links(HTMLParser):
+            def __init__(self): super().__init__(); self.ids=[]; self.hrefs=[]
+            def handle_starttag(self, tag, attrs):
+                a=dict(attrs)
+                if 'id' in a: self.ids.append(a['id'])
+                if 'href' in a: self.hrefs.append(a['href'])
+        glossary=Links(); glossary.feed((ROOT/'docs/glossary.html').read_text())
+        talk=Links(); talk.feed((ROOT/'docs/talk-lessons/index.html').read_text())
+        terms=json.loads((ROOT/'story/glossary.json').read_text())
+        self.assertEqual(len(terms),36)
+        self.assertEqual(len(talk.ids),len(set(talk.ids)))
+        for term in terms:
+            self.assertIn('term-'+term[0],glossary.ids)
+            for anchor in term[4]:
+                self.assertIn(anchor,talk.ids)
+                self.assertIn('talk-lessons/index.html#'+anchor,glossary.hrefs)
+        self.assertTrue(all(f'term-{i:02}' in glossary.ids for i in range(1,16)))
+
     def test_course_contract(self):
         course=json.loads((ROOT/'story/course.json').read_text());self.assertEqual(len(course['lessons']),15)
         acts=json.loads((ROOT/'story/activities.json').read_text())['items'];self.assertEqual(len(acts),30)
