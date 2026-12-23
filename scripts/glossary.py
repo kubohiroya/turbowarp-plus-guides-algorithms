@@ -61,8 +61,8 @@ for index, entry in enumerate(course['lessons'],1):
 manifest=talk/'build-manifest.json'
 data=json.loads(manifest.read_text())
 def digest(path): return hashlib.sha256((root/path).read_bytes()).hexdigest()
-for path in ['story/glossary.json','story/theory.html','scripts/theory.py','story/observation-guide.html','scripts/glossary.py','scripts/build.py']:
+for path in ['story/glossary.json','story/theory.html','scripts/theory.py','story/observation-guide.html','story/observation-open.png','scripts/glossary.py','scripts/build.py']:
     data['sources'][path]=digest(path)
-for path in ['docs/glossary.html','docs/talk-lessons/index.html','docs/theory.html','docs/theory/examples.sb3','docs/theory/lab.mjs','docs/theory/model.mjs']:
+for path in ['docs/glossary.html','docs/talk-lessons/index.html','docs/observation-open.png','docs/theory.html','docs/theory/examples.sb3','docs/theory/lab.mjs','docs/theory/model.mjs']:
     data['files'][path]=digest(path)
 manifest.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
