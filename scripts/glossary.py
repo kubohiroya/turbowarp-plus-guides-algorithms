@@ -20,6 +20,9 @@ for unit, (number, manifest) in units.items():
     card = page[start:end]
     transcript = card.index('<details><summary>会話を読む</summary>')
     before, after = card[:transcript], card[transcript:]
+    if manifest.get('inspection'):
+        before += '<p><strong><a href="../observation-guide.html">観察パネルの開き方・記録・結果の確認手順</a></strong></p>'
+
     for section in manifest['sections']:
         for step in section['steps']:
             actor = 'プラ' if step['actor']=='pura' else 'モコ'
@@ -56,7 +59,7 @@ for index, entry in enumerate(course['lessons'],1):
 manifest=talk/'build-manifest.json'
 data=json.loads(manifest.read_text())
 def digest(path): return hashlib.sha256((root/path).read_bytes()).hexdigest()
-for path in ['story/glossary.json','scripts/glossary.py']:
+for path in ['story/glossary.json','story/observation-guide.html','scripts/glossary.py','scripts/build.py']:
     data['sources'][path]=digest(path)
 for path in ['docs/glossary.html','docs/talk-lessons/index.html']:
     data['files'][path]=digest(path)
