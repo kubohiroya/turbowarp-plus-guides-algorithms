@@ -2,7 +2,9 @@
 from pathlib import Path
 from practice import build
 import json
+from shutil import copyfile
 root=Path(__file__).resolve().parents[1]
+copyfile(root/'story/observation-guide.html',root/'docs/observation-guide.html')
 course=json.loads((root/'story/course.json').read_text())
 for lesson in course['lessons']:
     ident=lesson['id']

@@ -94,5 +94,11 @@
       "source": "lessons/complexity.k4.yml",
       "presentation": "lessons/complexity.presentation.json"
     }
+  ],
+  "extras": [
+    {
+      "href": "observation-guide.html",
+      "label": "観察パネルの使い方"
+    }
   ]
 }
