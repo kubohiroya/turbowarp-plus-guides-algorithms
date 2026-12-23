@@ -1,0 +1,17 @@
+node_modules/
+app-base/
+__pycache__/
+docs/work/
+docs/*.html
+docs/*.css
+docs/talk-lessons/*.html
+docs/talk-lessons/*.json
+docs/talk-lessons/*.css
+docs/talk-lessons/*.js
+docs/talk-lessons/assets/*-*.svg
+!docs/talk-lessons/assets/pura-explain.svg
+!docs/talk-lessons/assets/moko-think.svg
+!docs/talk-lessons/assets/moko-celebrate.svg
+docs/talk-lessons/*.sb3
+!docs/talk-lessons/binary-search.sb3
+!docs/talk-lessons/bubble-sort.sb3

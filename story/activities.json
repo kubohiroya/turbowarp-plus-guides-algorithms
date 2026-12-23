@@ -1,0 +1,455 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "id": "algorithm-check",
+      "lesson": "algorithm",
+      "anchor": "algorithm-more-2",
+      "version": 1,
+      "type": "number",
+      "difficulty": "基礎",
+      "minutes": 2,
+      "unit": "回",
+      "answer": 3,
+      "tolerance": 0,
+      "prompt": "3、1、4を1個ずつ加算すると加算回数は？",
+      "hints": [
+        "順番・条件・繰り返しを分けて合計を説明する。"
+      ],
+      "retry": "入力と各操作を順に書き出し、結果をもう一度確認しよう。",
+      "explanation": "この入力の答えは3回。最初の合計を0から1に変えたらどうなる？ 初期化の意味を説明しよう。"
+    },
+    {
+      "id": "algorithm-practice",
+      "lesson": "algorithm",
+      "anchor": "algorithm-more-2",
+      "version": 1,
+      "type": "task",
+      "difficulty": "標準",
+      "minutes": 15,
+      "prompt": "実習の初期値または条件を変え、実行前に予想し、実行後に理由を説明しよう。",
+      "rubric": "入力、初期値、繰返し回数、停止条件を説明し、空入力も確かめる。",
+      "record": "入力・変更したブロック・予想・実行結果・結果の理由を保存する。"
+    },
+    {
+      "id": "arrays-check",
+      "lesson": "arrays",
+      "anchor": "arrays-more-2",
+      "version": 1,
+      "type": "number",
+      "difficulty": "基礎",
+      "minutes": 2,
+      "unit": "個",
+      "answer": 3,
+      "tolerance": 0,
+      "prompt": "10、20、30の2番目に15を挿入し、4番目を削除。残る長さは？",
+      "hints": [
+        "挿入で要素の位置が変わることを説明する。"
+      ],
+      "retry": "入力と各操作を順に書き出し、結果をもう一度確認しよう。",
+      "explanation": "この入力の答えは3個。同じ値が2個あっても位置は別。固定長の配列と長さを変えられるリストも区別しよう。"
+    },
+    {
+      "id": "arrays-practice",
+      "lesson": "arrays",
+      "anchor": "arrays-more-2",
+      "version": 1,
+      "type": "task",
+      "difficulty": "標準",
+      "minutes": 15,
+      "prompt": "実習の初期値または条件を変え、実行前に予想し、実行後に理由を説明しよう。",
+      "rubric": "挿入・削除前後の位置と値を表で示し、添字の始点を区別する。",
+      "record": "入力・変更したブロック・予想・実行結果・結果の理由を保存する。"
+    },
+    {
+      "id": "linear-search-check",
+      "lesson": "linear-search",
+      "anchor": "linear-search-more-2",
+      "version": 1,
+      "type": "number",
+      "difficulty": "基礎",
+      "minutes": 2,
+      "unit": "回",
+      "answer": 4,
+      "tolerance": 0,
+      "prompt": "7、2、9、4の中に8はない。比較回数は？",
+      "hints": [
+        "発見時・未発見時の比較回数を求める。"
+      ],
+      "retry": "入力と各操作を順に書き出し、結果をもう一度確認しよう。",
+      "explanation": "この入力の答えは4回。同じ9が複数あると最初の位置を返す。順序は前提にしないが、最悪でn回必要だよ。"
+    },
+    {
+      "id": "linear-search-practice",
+      "lesson": "linear-search",
+      "anchor": "linear-search-more-2",
+      "version": 1,
+      "type": "task",
+      "difficulty": "標準",
+      "minutes": 15,
+      "prompt": "実習の初期値または条件を変え、実行前に予想し、実行後に理由を説明しよう。",
+      "rubric": "発見・未発見・空の入力について、停止条件と比較回数を説明する。",
+      "record": "入力・変更したブロック・予想・実行結果・結果の理由を保存する。"
+    },
+    {
+      "id": "binary-search-check",
+      "lesson": "binary-search",
+      "anchor": "morePura",
+      "version": 1,
+      "type": "number",
+      "difficulty": "基礎",
+      "minutes": 2,
+      "unit": "回",
+      "answer": 3,
+      "tolerance": 0,
+      "prompt": "1、3、5、7、9、11、13、15から9を探す。テンプレートの比較条件で読み取りは何回？",
+      "hints": [
+        "整列条件と範囲の更新を説明する。"
+      ],
+      "retry": "入力と各操作を順に書き出し、結果をもう一度確認しよう。",
+      "explanation": "この入力の答えは3回。探索範囲の変化と未発見の場合を比較し、整列が必要な理由を説明する。"
+    },
+    {
+      "id": "binary-search-practice",
+      "lesson": "binary-search",
+      "anchor": "morePura",
+      "version": 1,
+      "type": "task",
+      "difficulty": "標準",
+      "minutes": 15,
+      "prompt": "実習の初期値または条件を変え、実行前に予想し、実行後に理由を説明しよう。",
+      "rubric": "探索範囲の変化と未発見の場合を比較し、整列が必要な理由を説明する。",
+      "record": "入力・変更したブロック・予想・実行結果・結果の理由を保存する。"
+    },
+    {
+      "id": "bubble-sort-check",
+      "lesson": "bubble-sort",
+      "anchor": "morePura",
+      "version": 1,
+      "type": "number",
+      "difficulty": "基礎",
+      "minutes": 2,
+      "unit": "回",
+      "answer": 3,
+      "tolerance": 0,
+      "prompt": "3、1、3、2を標準の早期終了なしのバブルソートで整列する。交換は何回？",
+      "hints": [
+        "比較・交換と確定区間を区別する。"
+      ],
+      "retry": "入力と各操作を順に書き出し、結果をもう一度確認しよう。",
+      "explanation": "この入力の答えは3回。重複を含む入力を観察し、比較6回・交換3回の理由と確定区間を説明する。"
+    },
+    {
+      "id": "bubble-sort-practice",
+      "lesson": "bubble-sort",
+      "anchor": "morePura",
+      "version": 1,
+      "type": "task",
+      "difficulty": "標準",
+      "minutes": 15,
+      "prompt": "実習の初期値または条件を変え、実行前に予想し、実行後に理由を説明しよう。",
+      "rubric": "重複を含む入力を観察し、比較6回・交換3回の理由と確定区間を説明する。",
+      "record": "入力・変更したブロック・予想・実行結果・結果の理由を保存する。"
+    },
+    {
+      "id": "stack-check",
+      "lesson": "stack",
+      "anchor": "stack-more-2",
+      "version": 1,
+      "type": "number",
+      "difficulty": "基礎",
+      "minutes": 2,
+      "unit": "（値）",
+      "answer": 33,
+      "tolerance": 0,
+      "prompt": "容量3の空スタックに11、22、33、44を順に入れ、満杯時は拒否。最初のpopで出る値は？",
+      "hints": [
+        "固定長領域とtopで追加・削除を説明する。"
+      ],
+      "retry": "入力と各操作を順に書き出し、結果をもう一度確認しよう。",
+      "explanation": "この入力の答えは33。配列の使っていない場所の0は空を表すのではない。topが使用範囲を決める。値0も格納できるよ。"
+    },
+    {
+      "id": "stack-practice",
+      "lesson": "stack",
+      "anchor": "stack-more-2",
+      "version": 1,
+      "type": "task",
+      "difficulty": "標準",
+      "minutes": 15,
+      "prompt": "実習の初期値または条件を変え、実行前に予想し、実行後に理由を説明しよう。",
+      "rubric": "topの不変条件0〜容量を示し、空と満杯の試験を説明する。",
+      "record": "入力・変更したブロック・予想・実行結果・結果の理由を保存する。"
+    },
+    {
+      "id": "queue-check",
+      "lesson": "queue",
+      "anchor": "queue-more-2",
+      "version": 1,
+      "type": "number",
+      "difficulty": "基礎",
+      "minutes": 2,
+      "unit": "個",
+      "answer": 3,
+      "tolerance": 0,
+      "prompt": "上の操作で55を追加しようとした時のsizeは？",
+      "hints": [
+        "head・tail・sizeと折り返しを説明する。"
+      ],
+      "retry": "入力と各操作を順に書き出し、結果をもう一度確認しよう。",
+      "explanation": "この入力の答えは3個。先に入れた順は物理位置の順とは限らない。headとtailが同じでもsizeが0か3かで意味が異なる。"
+    },
+    {
+      "id": "queue-practice",
+      "lesson": "queue",
+      "anchor": "queue-more-2",
+      "version": 1,
+      "type": "task",
+      "difficulty": "標準",
+      "minutes": 15,
+      "prompt": "実習の初期値または条件を変え、実行前に予想し、実行後に理由を説明しよう。",
+      "rubric": "折り返し・空・満杯のhead/tail/sizeを表にしてFIFOを確認する。",
+      "record": "入力・変更したブロック・予想・実行結果・結果の理由を保存する。"
+    },
+    {
+      "id": "linked-list-check",
+      "lesson": "linked-list",
+      "anchor": "linked-list-more-2",
+      "version": 1,
+      "type": "number",
+      "difficulty": "基礎",
+      "minutes": 2,
+      "unit": "個",
+      "answer": 3,
+      "tolerance": 0,
+      "prompt": "head=1、次[1]=3、次[3]=2、次[2]=0なら何ノードを訪ねる？",
+      "hints": [
+        "ノードの位置と論理順序を区別する。"
+      ],
+      "retry": "入力と各操作を順に書き出し、結果をもう一度確認しよう。",
+      "explanation": "この入力の答えは3個。実際の連結リストでは参照先の存在を検査する。循環はここでは防止のために打ち切るが、別途発見済み集合で検出できる。"
+    },
+    {
+      "id": "linked-list-practice",
+      "lesson": "linked-list",
+      "anchor": "linked-list-more-2",
+      "version": 1,
+      "type": "task",
+      "difficulty": "標準",
+      "minutes": 15,
+      "prompt": "実習の初期値または条件を変え、実行前に予想し、実行後に理由を説明しよう。",
+      "rubric": "挿入の前後で次の参照を図示し、孤立や循環が正常な終端と違うことを説明する。",
+      "record": "入力・変更したブロック・予想・実行結果・結果の理由を保存する。"
+    },
+    {
+      "id": "tree-check",
+      "lesson": "tree",
+      "anchor": "tree-more-2",
+      "version": 1,
+      "type": "number",
+      "difficulty": "基礎",
+      "minutes": 2,
+      "unit": "個",
+      "answer": 3,
+      "tolerance": 0,
+      "prompt": "8を根、左に4、4の右に6。6を探すために訪れるノード数は？",
+      "hints": [
+        "全子孫に対する順序条件を説明する。"
+      ],
+      "retry": "入力と各操作を順に書き出し、結果をもう一度確認しよう。",
+      "explanation": "この入力の答えは3個。木が片側に偏ると線形探索に近くなる。木の高さを比較しよう。等しい値の扱いは実装時に決める。"
+    },
+    {
+      "id": "tree-practice",
+      "lesson": "tree",
+      "anchor": "tree-more-2",
+      "version": 1,
+      "type": "task",
+      "difficulty": "標準",
+      "minutes": 15,
+      "prompt": "実習の初期値または条件を変え、実行前に予想し、実行後に理由を説明しよう。",
+      "rubric": "整列配列との違い、未発見時の停止、木全体の順序条件を説明する。",
+      "record": "入力・変更したブロック・予想・実行結果・結果の理由を保存する。"
+    },
+    {
+      "id": "heap-check",
+      "lesson": "heap",
+      "anchor": "heap-more-2",
+      "version": 1,
+      "type": "number",
+      "difficulty": "基礎",
+      "minutes": 2,
+      "unit": "回",
+      "answer": 2,
+      "tolerance": 0,
+      "prompt": "2、5、4、9、8の末尾に1を追加する。根に達するまでの交換回数は？",
+      "hints": [
+        "ヒープの局所的な順序条件と自動修復を説明する。"
+      ],
+      "retry": "入力と各操作を順に書き出し、結果をもう一度確認しよう。",
+      "explanation": "この入力の答えは2回。6なら親4以上で交換しない。挿入の最悪回数は木の高さに依存する。根の削除は別の下方向修復が必要。"
+    },
+    {
+      "id": "heap-practice",
+      "lesson": "heap",
+      "anchor": "heap-more-2",
+      "version": 1,
+      "type": "task",
+      "difficulty": "標準",
+      "minutes": 15,
+      "prompt": "実習の初期値または条件を変え、実行前に予想し、実行後に理由を説明しよう。",
+      "rubric": "親子の添字を示し、挿入前後のヒープ条件と交換回数を説明する。",
+      "record": "入力・変更したブロック・予想・実行結果・結果の理由を保存する。"
+    },
+    {
+      "id": "recursion-check",
+      "lesson": "recursion",
+      "anchor": "recursion-more-2",
+      "version": 1,
+      "type": "number",
+      "difficulty": "基礎",
+      "minutes": 2,
+      "unit": "回",
+      "answer": 4,
+      "tolerance": 0,
+      "prompt": "4の階乗で基底条件を1以下とすると、呼び出し回数は？",
+      "hints": [
+        "基底条件と復帰順を区別する。"
+      ],
+      "retry": "入力と各操作を順に書き出し、結果をもう一度確認しよう。",
+      "explanation": "この入力の答えは4回。基底条件を満たさない再帰は停止しないことがある。この例は積を共有変数で集計するが、一般には戻り値を利用する再帰もある。"
+    },
+    {
+      "id": "recursion-practice",
+      "lesson": "recursion",
+      "anchor": "recursion-more-2",
+      "version": 1,
+      "type": "task",
+      "difficulty": "標準",
+      "minutes": 15,
+      "prompt": "実習の初期値または条件を変え、実行前に予想し、実行後に理由を説明しよう。",
+      "rubric": "基底条件・引数が減ること・呼び出しと復帰の順序を図示する。",
+      "record": "入力・変更したブロック・予想・実行結果・結果の理由を保存する。"
+    },
+    {
+      "id": "graph-check",
+      "lesson": "graph",
+      "anchor": "graph-more-2",
+      "version": 1,
+      "type": "number",
+      "difficulty": "基礎",
+      "minutes": 2,
+      "unit": "個",
+      "answer": 25,
+      "tolerance": 0,
+      "prompt": "頂点5個の隣接行列に必要な要素数は？",
+      "hints": [
+        "頂点・辺・表現方法を区別する。"
+      ],
+      "retry": "入力と各操作を順に書き出し、結果をもう一度確認しよう。",
+      "explanation": "この入力の答えは25個。行列は辺の有無を直接調べられるが、頂点数の二乗の領域を使う。疎なグラフなら隣接リストが便利な場合がある。"
+    },
+    {
+      "id": "graph-practice",
+      "lesson": "graph",
+      "anchor": "graph-more-2",
+      "version": 1,
+      "type": "task",
+      "difficulty": "標準",
+      "minutes": 15,
+      "prompt": "実習の初期値または条件を変え、実行前に予想し、実行後に理由を説明しよう。",
+      "rubric": "グラフと隣接行列を相互に変換し、隣接する点と対称性を説明する。",
+      "record": "入力・変更したブロック・予想・実行結果・結果の理由を保存する。"
+    },
+    {
+      "id": "graph-search-check",
+      "lesson": "graph-search",
+      "anchor": "graph-search-more-2",
+      "version": 1,
+      "type": "number",
+      "difficulty": "基礎",
+      "minutes": 2,
+      "unit": "本",
+      "answer": 2,
+      "tolerance": 0,
+      "prompt": "BFSで頂点1から頂点5へ行く最短距離（辺の本数）は？",
+      "hints": [
+        "BFSとスタック型探索の順序を比較する。"
+      ],
+      "retry": "入力と各操作を順に書き出し、結果をもう一度確認しよう。",
+      "explanation": "この入力の答えは2本。DFSは候補の最後から取り出すので深く進む。隣接点を候補に入れる順序によって訪問順は変わる。重みなしの最短距離はBFSの層から求められる。"
+    },
+    {
+      "id": "graph-search-practice",
+      "lesson": "graph-search",
+      "anchor": "graph-search-more-2",
+      "version": 1,
+      "type": "task",
+      "difficulty": "標準",
+      "minutes": 15,
+      "prompt": "実習の初期値または条件を変え、実行前に予想し、実行後に理由を説明しよう。",
+      "rubric": "キュー・スタックの違いと探索順、到達集合、閉路の停止条件を説明する。",
+      "record": "入力・変更したブロック・予想・実行結果・結果の理由を保存する。"
+    },
+    {
+      "id": "merge-sort-check",
+      "lesson": "merge-sort",
+      "anchor": "merge-sort-more-2",
+      "version": 1,
+      "type": "number",
+      "difficulty": "基礎",
+      "minutes": 2,
+      "unit": "周",
+      "answer": 3,
+      "tolerance": 0,
+      "prompt": "8要素で幅を1、2、4と倍にする。併合の周回数は？",
+      "hints": [
+        "幅を倍にする併合と計算量の違いを説明する。"
+      ],
+      "retry": "入力と各操作を順に書き出し、結果をもう一度確認しよう。",
+      "explanation": "この入力の答えは3周。全周の比較はO(n log n)、補助領域も使う。小さな入力やすでに整列した場合にいつも最速とは限らない。"
+    },
+    {
+      "id": "merge-sort-practice",
+      "lesson": "merge-sort",
+      "anchor": "merge-sort-more-2",
+      "version": 1,
+      "type": "task",
+      "difficulty": "標準",
+      "minutes": 15,
+      "prompt": "実習の初期値または条件を変え、実行前に予想し、実行後に理由を説明しよう。",
+      "rubric": "重複値・奇数長で結果を確認し、O(n log n)の理由と補助領域を説明する。",
+      "record": "入力・変更したブロック・予想・実行結果・結果の理由を保存する。"
+    },
+    {
+      "id": "complexity-check",
+      "lesson": "complexity",
+      "anchor": "complexity-more-2",
+      "version": 1,
+      "type": "number",
+      "difficulty": "基礎",
+      "minutes": 2,
+      "unit": "回",
+      "answer": 6,
+      "tolerance": 0,
+      "prompt": "1〜32の整列済み数列から33を二分探索する。左寄りの中央を読むと照合回数は？",
+      "hints": [
+        "論理操作数と実測時間、最悪と個別入力を区別する。"
+      ],
+      "retry": "入力と各操作を順に書き出し、結果をもう一度確認しよう。",
+      "explanation": "この入力の答えは6回。これは未発見時の例。早い位置にあれば線形が少ない場合もある。未整列入力を整列する費用、記録・描画時間、比較の前提も説明しよう。"
+    },
+    {
+      "id": "complexity-practice",
+      "lesson": "complexity",
+      "anchor": "complexity-more-2",
+      "version": 1,
+      "type": "task",
+      "difficulty": "標準",
+      "minutes": 15,
+      "prompt": "実習の初期値または条件を変え、実行前に予想し、実行後に理由を説明しよう。",
+      "rubric": "入力規模別に回数を比較し、時間との違い、前提条件と最悪・個別入力を説明する。",
+      "record": "入力・変更したブロック・予想・実行結果・結果の理由を保存する。"
+    }
+  ]
+}
