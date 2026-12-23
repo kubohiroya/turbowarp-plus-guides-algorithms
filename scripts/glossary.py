@@ -20,6 +20,8 @@ for unit, (number, manifest) in units.items():
     card = page[start:end]
     transcript = card.index('<details><summary>会話を読む</summary>')
     before, after = card[:transcript], card[transcript:]
+    if unit in {'recursion','merge-sort','complexity'}:
+        before += '<p><a href="../theory.html#stairs">発展実習　階段の上り方を3通りで数える</a></p>'
     if manifest.get('inspection'):
         before += '<p><strong><a href="../observation-guide.html">観察パネルの開き方・記録・結果の確認手順</a></strong></p>'
 
@@ -59,8 +61,8 @@ for index, entry in enumerate(course['lessons'],1):
 manifest=talk/'build-manifest.json'
 data=json.loads(manifest.read_text())
 def digest(path): return hashlib.sha256((root/path).read_bytes()).hexdigest()
-for path in ['story/glossary.json','story/observation-guide.html','story/observation-open.png','scripts/glossary.py','scripts/build.py']:
+for path in ['story/glossary.json','story/theory.html','scripts/theory.py','story/observation-guide.html','story/observation-open.png','scripts/glossary.py','scripts/build.py']:
     data['sources'][path]=digest(path)
-for path in ['docs/glossary.html','docs/talk-lessons/index.html','docs/observation-open.png']:
+for path in ['docs/glossary.html','docs/talk-lessons/index.html','docs/observation-open.png','docs/theory.html','docs/theory/examples.sb3','docs/theory/lab.mjs','docs/theory/model.mjs']:
     data['files'][path]=digest(path)
 manifest.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')

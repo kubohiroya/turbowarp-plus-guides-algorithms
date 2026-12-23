@@ -142,6 +142,15 @@ class Tests(unittest.TestCase):
                 self.assertIn('talk-lessons/index.html#'+anchor,glossary.hrefs)
         self.assertTrue(all(f'term-{i:02}' in glossary.ids for i in range(1,16)))
 
+    def test_theory_navigation(self):
+        page=(ROOT/'docs/talk-lessons/index.html').read_text()
+        nav=page.split('</nav>')[0]
+        for href in ('theory.html','observation-guide.html'):
+            self.assertIn(f'href="../{href}"',nav)
+        for chapter in ('11','14','15'):
+            card=page.split(f'<article id="chapter-{chapter}">')[1].split('</article>')[0]
+            self.assertIn('href="../theory.html#stairs"',card)
+
     def test_observation_guide(self):
         course=json.loads((ROOT/'story/course.json').read_text())
         self.assertIn({'href':'observation-guide.html','label':'観察パネルの使い方'},course['extras'])
