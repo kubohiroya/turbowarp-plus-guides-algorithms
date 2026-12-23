@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>計算と式の実験室｜プラとモコ</title>
+<style>
+body{margin:0;background:#eff5f6;color:#15314c;font:1rem/1.8 system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:52rem;margin:auto;padding:1rem}
+section,header{background:white;border-radius:1rem;padding:clamp(1rem,4vw,2rem);margin:1rem 0}
+h1,h2{line-height:1.4;margin-top:0}a,summary{color:#075793}
+button,.go{display:inline-block;background:#155971;color:white;border:0;border-radius:.4rem;padding:.5rem 1rem;cursor:pointer}
+select,input,button{box-sizing:border-box;font:inherit;max-width:100%;margin:.4rem 0}
+input{width:100%}output{display:block;background:#102f49;color:#c5f9e4;padding:1rem;white-space:pre-wrap;margin:1rem 0}
+summary{cursor:pointer;font-weight:bold}b{color:#09685e}details{border-left:4px solid #d09833;padding-left:1rem}
+</style><script type="module" src="theory/lab.mjs"></script></head>
+<body><main>
+<header><p><a href="talk-lessons/">アルゴリズムとデータ構造講座</a> ／ 発展実習</p>
+<h1>計算と式の実験室</h1>
+<p>第11・14・15単元のあとに。各回、予想と実測の違いを一つ書き、根拠を添えてペアで説明しよう。</p>
+<nav><a href="#stairs">01 階段</a>　<a href="#dfa">02 合図</a>　<a href="#expr">03 式</a>　<a href="#blocks">04 ブロック</a></nav></header>
+<section id="stairs"><h2>01　8段の階段、何通り？</h2>
+<p><b>モコ</b>　1段か2段ずつ上がるよ。最後の一歩で分けたら、数え落としはないかな？<br>
+<b>プラ</b>　0段なら動かない1通り。3段を紙に描いてから、8段と16段で何が何倍になるか予想しよう。</p>
+<label>段数 <select id="n"></select></label> <button>3通りで数える</button>
+<output>表の左端は0段。再帰の訪問数は各段を何回計算したかを示す。</output>
+<p>分割統治では、マージソートの左右と違って半分の答えを再利用できる。行列 Q = [[1,1],[1,0]] を掛けると、縦に並べた二数 (a,b) は (a+b,a) になる。Q の n 乗の左上を読もう。</p>
+<details><summary>評価例　3つが一致する理由と計算量</summary>
+<p>最後が1段と2段の経路は重ならず全てを尽くす。W(0)=W(1)=1、以後 W(n)=W(n−1)+W(n−2)。小さい段で正しいと仮定すると、この和を使う再帰も表を埋める動的計画法も次の段で正しい。8段は34通り。</p>
+<p>単位行列の第1列は (1,0)。Q を1回掛けると (1,1)、以後は同じ漸化式で (W(n),W(n−1)) になる。n=2k なら Q の k 乗を一度求めて二乗し、奇数ならさらに Q を掛ける。</p>
+<p>四則演算を定数時間とする。素朴な再帰は呼出し数が同じ形で増え指数時間、スタックは O(n)。表は時間・領域とも O(n)。行列は指数を半減し時間・スタックとも O(log n)（n≥2）。行列積1回には乗算8回と加算4回があり、表示した回数だけで速さを比べられない。全段が欲しいなら表、最後だけなら行列や直近2項の保持を選べる。</p></details></section>
+<section id="dfa"><h2>02　合図をどこまで覚える？</h2>
+<p><b>プラ</b>　1が偶数個なら扉が開くよ。合図が空でも開く？<br>
+<b>モコ</b>　偶から出発し、1で偶と奇を入れ替え、0では動かないよ。101、1011、空欄、102を試そう。</p>
+<label>合図（0と1）<input id="bits" value="101" maxlength="40"></label><button>状態を追う</button><output>最後が偶なら受理。</output>
+<details><summary>評価例　状態数の限界と停止問題を区別しよう</summary>
+<p>空列の1は0個。各文字を読むたびに1の個数の偶奇と状態が一致するので、101と空列は受理、1011は不受理。102は入力規則違反。</p>
+<p>では a が n 個、続いて b がちょうど n 個の列は？ 状態が m 個なら a を0〜m個読んだうち二つは同じ状態になる。短い方の個数だけ b を足せば片方だけ受理すべきなのに区別できない。有限オートマトンには無理でも、順序を調べて個数を数える記憶があれば判定できる。</p>
+<p>どんなプログラムと入力でも停止するか必ず正しく答える H があると仮定する。D(p) は H(p,p) が停止を予告したら無限ループし、そうでなければ停止する。D に自身のコードを渡すとどちらの予告も矛盾する。従って万能な停止判定器は存在しない。個別の停止証明は可能で、時間切れだけでは非停止の証明にならない。</p></details></section>
+<section id="expr"><h2>03　式のどこでつまずいた？</h2>
+<p><b>モコ</b>　同じ x が二つ。内側の括弧を出ても5のまま？<br>
+<b>プラ</b>　最後の x を予想してから、例2の参照順を読もう。例3〜7はどの段階で止まるかな？</p>
+<label>例 <select id="cases"></select></label>
+<label>編集して試す式<input id="source" maxlength="160" autocomplete="off" spellcheck="false"></label>
+<button>字句から評価まで追う</button><output>構文木の各括弧では、先頭が親、続く項が子。</output>
+<p>式は「let 名前 = 式 in 式」または和。和は積を + で、積は項を * または / で左からつなぐ。項は整数（0〜9の並び）、true、false、小文字英字の名前、または括弧で囲んだ式。let、in、true、false は予約語。数値はJavaScriptの倍精度で、丸めが起きる。</p>
+<details><summary>評価例　直すべき場所を指摘しよう</summary>
+<p>例1は乗算が先で14。例2は内側で5を2倍し、外の2を足して12。let で束縛した名前は in の後の本体だけで使える。例3は型検査を通ってからゼロ除算。例4の @ は字句、例5の閉じ括弧不足は構文、例6の x は名前、例7の true は型のエラー。各例を一か所直して再実行しよう。</p></details></section>
+<section id="blocks"><h2>04　ブロックでも同じ結果になる？</h2>
+<p><b>プラ</b>　足し算のどちらの穴に掛け算を入れよう？<br>
+<b>モコ</b>　例1を (2 + 3) * 4 に変えたときの答えも予想して、両方で試そう。</p>
+<a class="go" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-algorithms%2Ftheory%2Fexamples.sb3" target="_blank" rel="noopener">公開Editorで開く ↗</a>　<a href="theory/examples.sb3">作品を保存</a>
+<p>ステージを選び、コードの入れ子を確認。実行画面を開き、緑の旗のあと数字キー1〜4を順に押して「答え」を記録しよう。1〜3は上の式の初期例、4は8段の階段。編集内容は自動同期しない。</p>
+<details><summary>評価例　変数と条件分岐が必要な理由</summary>
+<p>1は14（組み替えると20）、2は12、3は「ゼロ除算」、4は34。2では別々の変数で内外の x を表現した。3では教材の規則を再現するため、割る前に分母を調べた。4では「前」「次」が常に隣り合う項で、7回の更新後に「次」が8段になる。表全体を持たず追加領域は O(1)。</p></details>
+<p><a href="https://kubohiroya.github.io/turbowarp-plus-guides-functions/map/">関数の実習</a>へ。実際の名前付き関数はJSONで引数と結果を渡し、runtime-expression は実行時の条件を調べる。このページの小言語は独立しており、紙芝居の台本や本番の式は実行しない。</p></section>
+</main></body></html>

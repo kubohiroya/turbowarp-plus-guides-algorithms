@@ -1,6 +1,7 @@
 {
   "version": 1,
   "id": "algorithms",
+  "extras": [{"label":"計算と式の実験室","href":"theory.html"}],
   "title": "プラとモコのアルゴリズムとデータ構造講座",
   "summary": "探索・整列・データ構造を予想し、実際のブロックを動かして確かめる。",
   "lessons": [
