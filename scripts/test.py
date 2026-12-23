@@ -146,6 +146,8 @@ class Tests(unittest.TestCase):
         course=json.loads((ROOT/'story/course.json').read_text())
         self.assertIn({'href':'observation-guide.html','label':'観察パネルの使い方'},course['extras'])
         guide=(ROOT/'docs/observation-guide.html').read_text()
+        self.assertIn('src="observation-open.png"',guide)
+        self.assertEqual((ROOT/'docs/observation-open.png').read_bytes(),(ROOT/'story/observation-open.png').read_bytes())
         for text in ('配列を観察しよう','観察を開く','記録開始','記録終了','実習','数列','chapter-04','chapter-05'):
             self.assertIn(text,guide)
         page=(ROOT/'docs/talk-lessons/index.html').read_text()
