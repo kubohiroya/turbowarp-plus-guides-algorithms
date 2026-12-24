@@ -6,6 +6,8 @@ from shutil import copyfile
 root=Path(__file__).resolve().parents[1]
 copyfile(root/'story/observation-guide.html',root/'docs/observation-guide.html')
 copyfile(root/'story/observation-open.png',root/'docs/observation-open.png')
+for ident in ('binary-search','bubble-sort'):
+    copyfile(root/f'story/lessons/figures/{ident}.svg',root/f'docs/observation-{ident}.svg')
 course=json.loads((root/'story/course.json').read_text())
 for lesson in course['lessons']:
     ident=lesson['id']

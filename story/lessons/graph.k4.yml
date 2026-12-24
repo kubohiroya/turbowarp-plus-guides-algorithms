@@ -180,7 +180,12 @@
           "anchor": "graph-feature-2",
           "styles": [
             "pura"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_graph",
+            "alt": "頂点1から5と辺1–2、1–3、2–4、3–4、3–5のグラフと、対応する5行5列の行列。辺2–4は2行4列と4行2列の1に当たる。",
+            "caption": "同じ関係を、図と行列で表す"
+          }
         }
       },
       {
@@ -257,6 +262,64 @@
           ],
           "point": {
             "block": "puraSend"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "始点をここで3から2に変えて実行しよう。",
+          "waitFor": "advance",
+          "anchor": "graph-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b2",
+            "input": "VALUE"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "2からは1と4。行列の2行目だけを読んだんだね。",
+          "waitFor": "advance",
+          "anchor": "graph-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "「始点を2にする」が赤い枠。隣接点は1、4。",
+            "caption": "始点を2に変えた後"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "2と5を結ぶ辺を足すよ。2行5列だから、(2−1)×5+5で10番目。ここを1に変えて、5のほうから調べてみよう。始点も5だよ。",
+          "waitFor": "advance",
+          "anchor": "graph-guide-2-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b14",
+            "input": "ITEM"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "あれ、5の隣は3だけ。2へ行けない！ 5行2列の22番目も1にしないと、片方からしか通れない道になるんだ。",
+          "waitFor": "advance",
+          "anchor": "graph-guide-2-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult2",
+            "alt": "行列の10番目だけを1に変え、始点は5。隣接点は3だけ。",
+            "caption": "片側だけ辺を足した場合"
           }
         }
       },
@@ -371,6 +434,21 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_graph": {
+      "kind": "image",
+      "file": "figures/graph.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/graph-1.svg"
+    },
+    "guideResult2": {
+      "kind": "image",
+      "file": "figures/guide/graph-2.svg"
     }
   },
   "actors": {

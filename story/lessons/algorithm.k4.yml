@@ -261,6 +261,62 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "5を足してみよう。ここの「数列に4を追加する」を複製して、すぐ下につなぎ、値を5に変えてね。「実習スタートを送る」でもう一度実行だよ。",
+          "waitFor": "advance",
+          "anchor": "algorithm-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b5"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "数列は4個、合計は13、加算は4回。繰り返しの回数は直していないのに、数列の長さに合わせて増えたね。",
+          "waitFor": "advance",
+          "anchor": "algorithm-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "「数列に5を追加する」が赤い枠で足されている。数列は3、1、4、5、合計は13、加算回数は4。",
+            "caption": "5を追加した後のブロックと結果"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "間違えやすいのがここ。iを1増やすこのブロックを外すと、どうなると思う？",
+          "waitFor": "advance",
+          "anchor": "algorithm-guide-2-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b16"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "加算回数は3で正しそうなのに、合計は9。ずっと1番目の3だけを足していたんだ。回数だけ見ても気づけないね。",
+          "waitFor": "advance",
+          "anchor": "algorithm-guide-2-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult2",
+            "alt": "繰り返しの中に「iをi＋1にする」がない。数列は3、1、4なのに、合計は9、加算回数は3。",
+            "caption": "iを増やし忘れた場合"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -321,7 +377,12 @@
           "anchor": "algorithm-more-1",
           "styles": [
             "moko"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_algorithm",
+            "alt": "合計は0から始まり、3を足して3、1を足して4、4を足して8になる。数列の長さと同じ3回で止まる。",
+            "caption": "合計は、そこまでの値の和"
+          }
         }
       },
       {
@@ -371,6 +432,21 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_algorithm": {
+      "kind": "image",
+      "file": "figures/algorithm.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/algorithm-1.svg"
+    },
+    "guideResult2": {
+      "kind": "image",
+      "file": "figures/guide/algorithm-2.svg"
     }
   },
   "actors": {

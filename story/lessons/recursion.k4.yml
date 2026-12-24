@@ -180,7 +180,12 @@
           "anchor": "recursion-feature-2",
           "styles": [
             "pura"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_recursion",
+            "alt": "階乗4は3、2、1の順に呼び出される。1で止まり、戻りながら1、2×1=2、3×2=6、4×6=24を計算する。",
+            "caption": "呼び出して小さくし、戻りながら掛ける"
+          }
         }
       },
       {
@@ -257,6 +262,63 @@
           ],
           "point": {
             "block": "puraSend"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "呼び出しの4を5に変えて実行しよう。定義のほうは触らないよ。",
+          "waitFor": "advance",
+          "anchor": "recursion-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b5",
+            "input": "p_n"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "結果は120。呼び出しは5から1へ、復帰は1から5へ。一段増えても、同じ定義で計算できた！",
+          "waitFor": "advance",
+          "anchor": "recursion-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "「階乗 5」が赤い枠。結果は120、呼出し順は5、4、3、2、1、復帰順は1、2、3、4、5。",
+            "caption": "5の階乗"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "自分を呼ぶかどうかは、この条件が決めている。5を0に変えたら、何回呼ばれると思う？",
+          "waitFor": "advance",
+          "anchor": "recursion-guide-2-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b12"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "呼ばれたのは1回だけ。0は1より大きくないから、次を呼ばずに終わって、結果は1のままだよ。",
+          "waitFor": "advance",
+          "anchor": "recursion-guide-2-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult2",
+            "alt": "「階乗 0」と、「もし n＞1 なら」の条件が赤い枠。結果は1、呼出し順と復帰順はどちらも0だけ。",
+            "caption": "0の階乗"
           }
         }
       },
@@ -371,6 +433,21 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_recursion": {
+      "kind": "image",
+      "file": "figures/recursion.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/recursion-1.svg"
+    },
+    "guideResult2": {
+      "kind": "image",
+      "file": "figures/guide/recursion-2.svg"
     }
   },
   "actors": {

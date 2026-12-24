@@ -180,7 +180,12 @@
           "anchor": "linear-search-feature-2",
           "styles": [
             "pura"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_linear_search",
+            "alt": "7、2、9、4を先頭から比べる。1回目の7、2回目の2は違い、3回目に位置3の9が見つかる。4は調べない。",
+            "caption": "先頭から順に、9と比べる"
+          }
         }
       },
       {
@@ -257,6 +262,64 @@
           ],
           "point": {
             "block": "puraSend"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "探す値はここ。9を8に変えて、もう一度実行しよう。",
+          "waitFor": "advance",
+          "anchor": "linear-search-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b7",
+            "input": "VALUE"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "結果は0、比較は4回。末尾まで全部比べて、やっと「ない」と分かるんだね。",
+          "waitFor": "advance",
+          "anchor": "linear-search-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "「keyを8にする」が赤い枠。結果は0、比較回数は4。",
+            "caption": "8を探したとき"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "keyを9に戻して、数列の2番目の2も9に変えてみよう。9が二つあるとき、どちらの位置が返る？",
+          "waitFor": "advance",
+          "anchor": "linear-search-guide-2-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b4",
+            "input": "ITEM"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "結果は2。最初に見つけた9で止まるから、3番目の9とは比べていないよ。比較も2回だ。",
+          "waitFor": "advance",
+          "anchor": "linear-search-guide-2-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult2",
+            "alt": "数列は7、9、9、4。結果は2、比較回数は2。",
+            "caption": "同じ値が二つあるとき"
           }
         }
       },
@@ -371,6 +434,21 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_linear_search": {
+      "kind": "image",
+      "file": "figures/linear-search.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/linear-search-1.svg"
+    },
+    "guideResult2": {
+      "kind": "image",
+      "file": "figures/guide/linear-search-2.svg"
     }
   },
   "actors": {
