@@ -266,6 +266,34 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "11を取り出すのは、このかたまり。丸ごと外すと、33と44はどうなる？",
+          "waitFor": "advance",
+          "anchor": "queue-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b26"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "33は入ったけれど、44は入れなかった。先に11を出して場所を空けていたから、44も並べたんだね。",
+          "waitFor": "advance",
+          "anchor": "queue-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "取り出し順は11、22、33だけ。44と55は満杯で入っていない。",
+            "caption": "最初の取り出しを外した後"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -383,6 +411,10 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/queue-1.svg"
     }
   },
   "actors": {

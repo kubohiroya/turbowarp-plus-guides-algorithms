@@ -173,7 +173,7 @@ def build(ident):
     def edge(i,j): return item('隣接行列',add(mul(sub(i,1),5),j))
     if ident=='graph':
         return Project(ident,('隣接行列','隣接点','始点')).create([
-            *initial('隣接行列',matrix),clear('隣接点'),setv('始点',3),setv('j',1),
+            setv('始点',3),clear('隣接点'),*initial('隣接行列',matrix),setv('j',1),
             repeat(5,iff(eq(edge(v('始点'),v('j')),1),append('隣接点',v('j'))),inc('j'))])
     if ident=='graph-search':
         # BFS marks on enqueue. DFS marks on pop (duplicates in the pending
@@ -183,8 +183,10 @@ def build(ident):
             repeat(5,iff(both(eq(edge(v('node'),v('j')),1),neg(contains('発見済み',v('j')))),
                    iff(bfs,append('発見済み',v('j'))),append('候補',v('j'))),inc('j'))]
         return Project(ident,('訪問順','候補','方式')).create([
-            *initial('隣接行列',matrix),clear('訪問順'),clear('候補'),clear('発見済み'),
+            # 学習者が変える所を、長い行列の準備より前に置く。
+            clear('訪問順'),clear('候補'),clear('発見済み'),
             setv('方式','BFS'),append('候補',1),iff(bfs,append('発見済み',1)),
+            *initial('隣接行列',matrix),
             until(eq(length('候補'),0),
                   choose(bfs,[setv('p',1)],[setv('p',length('候補'))]),
                   setv('node',item('候補',v('p'))),delete('候補',v('p')),

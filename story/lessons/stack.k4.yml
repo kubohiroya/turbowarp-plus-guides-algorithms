@@ -266,6 +266,62 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "容量を4にしよう。ここの「領域に0を追加する」を複製して、もう一つつないでね。",
+          "waitFor": "advance",
+          "anchor": "stack-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b5"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "44も入って、44、33、22、11の順に出てきた！ 領域の長さがそのまま容量になっているんだね。",
+          "waitFor": "advance",
+          "anchor": "stack-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "「領域に0を追加する」が一つ増えて赤い枠。取り出し順は44、33、22、11、topは0。",
+            "caption": "容量を4にした後"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "容量を3に戻したら、11を入れる所の「topを1増やす」を外してみて。何が出てくるかな？",
+          "waitFor": "advance",
+          "anchor": "stack-guide-2-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b11"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "11が消えて、44、33、22になった。topが0のままで、書く場所がなかったんだ。先にtopを進めてから書く順番が大事だね。",
+          "waitFor": "advance",
+          "anchor": "stack-guide-2-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult2",
+            "alt": "最初の「もし」の中に「topを1増やす」がなく、「領域のtop番目を11で置き換える」だけになっている。取り出し順は44、33、22。",
+            "caption": "topを増やし忘れた場合"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -383,6 +439,14 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/stack-1.svg"
+    },
+    "guideResult2": {
+      "kind": "image",
+      "file": "figures/guide/stack-2.svg"
     }
   },
   "actors": {

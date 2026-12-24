@@ -266,6 +266,63 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "奇数個でも試そう。最後の「数列に3を追加する」を複製して、6を足してね。",
+          "waitFor": "advance",
+          "anchor": "merge-sort-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b10"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "9個でもきちんと並んだ。相手のいない列は、そのまま写されるんだね。",
+          "waitFor": "advance",
+          "anchor": "merge-sort-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "「数列に6を追加する」が赤い枠で足されている。数列は1、2、2、3、4、5、6、7、9。",
+            "caption": "6を追加して9個にした後"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "最初の幅は1。早く終わらせようと、ここを2から始めたらどうなる？",
+          "waitFor": "advance",
+          "anchor": "merge-sort-guide-2-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b12",
+            "input": "VALUE"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "並び終わっていない！ 幅2の列は、まだ整列していないのに整列済みとして混ぜたからだ。1個だけの列から始める理由が分かったよ。",
+          "waitFor": "advance",
+          "anchor": "merge-sort-guide-2-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult2",
+            "alt": "「幅を2にする」が赤い枠。数列は整列できていない。",
+            "caption": "幅を2から始めた場合"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -383,6 +440,14 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/merge-sort-1.svg"
+    },
+    "guideResult2": {
+      "kind": "image",
+      "file": "figures/guide/merge-sort-2.svg"
     }
   },
   "actors": {

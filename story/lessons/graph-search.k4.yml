@@ -261,6 +261,64 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "探し方を決めるのはここ。BFSをDFSに変えて実行しよう。",
+          "waitFor": "advance",
+          "anchor": "graph-search-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b5",
+            "input": "VALUE"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "1、3、5、4、2。順番は変わったけれど、訪れた5つの頂点は同じだね。",
+          "waitFor": "advance",
+          "anchor": "graph-search-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "「方式をDFSにする」が赤い枠。訪問順は1、3、5、4、2、候補は空。",
+            "caption": "DFSに変えた後"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "BFSに戻して、出発点を5にしよう。最初の候補の1を5に変えるよ。……直すのは、ここだけでいいかな？",
+          "waitFor": "advance",
+          "anchor": "graph-search-guide-2-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b6",
+            "input": "ITEM"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "5、3、4、5、2。1がいなくて、5は2回も出た！ 「発見済み」が1のままで、出発した5が入っていないからだ。そこも5にしないとね。",
+          "waitFor": "advance",
+          "anchor": "graph-search-guide-2-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult2",
+            "alt": "「候補に5を追加する」と、直し忘れた「発見済みに1を追加する」が赤い枠。訪問順は5、3、4、5、2で、1がなく、5が2回ある。",
+            "caption": "出発点を一か所だけ直した場合"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -383,6 +441,14 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/graph-search-1.svg"
+    },
+    "guideResult2": {
+      "kind": "image",
+      "file": "figures/guide/graph-search-2.svg"
     }
   },
   "actors": {

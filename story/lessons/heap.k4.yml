@@ -266,6 +266,64 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "追加する値はここ。1を6に変えて実行しよう。",
+          "waitFor": "advance",
+          "anchor": "heap-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b8",
+            "input": "ITEM"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "交換は0回、最小値は2のまま。親の4のほうが小さいから、末尾に置くだけでよかったんだ。",
+          "waitFor": "advance",
+          "anchor": "heap-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "「ヒープに6を追加する」が赤い枠。ヒープは2、5、4、9、8、6、交換回数は0。",
+            "caption": "6を追加したとき"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "次は3にしてみよう。根まで上がるかな？",
+          "waitFor": "advance",
+          "anchor": "heap-guide-2-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b8",
+            "input": "ITEM"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "4とは交換したけれど、根の2より大きいから途中で止まった。交換は1回。一番上まで行くとは限らないんだね。",
+          "waitFor": "advance",
+          "anchor": "heap-guide-2-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult2",
+            "alt": "「ヒープに3を追加する」が赤い枠。ヒープは2、5、3、9、8、4、交換回数は1。",
+            "caption": "3を追加したとき"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -383,6 +441,14 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/heap-1.svg"
+    },
+    "guideResult2": {
+      "kind": "image",
+      "file": "figures/guide/heap-2.svg"
     }
   },
   "actors": {

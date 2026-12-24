@@ -261,6 +261,64 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "データの数はここ。8を16に変えて、keyも17に変えよう。二か所そろえて、見つからない条件にするよ。",
+          "waitFor": "advance",
+          "anchor": "complexity-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b2",
+            "input": "VALUE"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "線形は16回、二分は5回。データが2倍になっても、二分探索は1回増えただけだ！",
+          "waitFor": "advance",
+          "anchor": "complexity-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "「nを16にする」「keyを17にする」が赤い枠。線形比較は16、二分比較は5、結果はどちらも0。",
+            "caption": "16個から探したとき"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "では、いつも二分探索が少ないのかな？ nを8、keyを1にして確かめよう。",
+          "waitFor": "advance",
+          "anchor": "complexity-guide-2-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b3",
+            "input": "VALUE"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "線形は1回、二分は3回。先頭にあるときは線形のほうが少ない！ どこにあるかで変わるから、条件をそろえて比べるんだね。",
+          "waitFor": "advance",
+          "anchor": "complexity-guide-2-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult2",
+            "alt": "「keyを1にする」が赤い枠。線形比較は1、二分比較は3、結果はどちらも1。",
+            "caption": "先頭の値を探したとき"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -383,6 +441,14 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/complexity-1.svg"
+    },
+    "guideResult2": {
+      "kind": "image",
+      "file": "figures/guide/complexity-2.svg"
     }
   },
   "actors": {

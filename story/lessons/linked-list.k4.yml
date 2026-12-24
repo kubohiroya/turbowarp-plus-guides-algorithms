@@ -266,6 +266,64 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "つなぎ先を決めるのはここ。次[1]に入れる3を2に変えてみよう。",
+          "waitFor": "advance",
+          "anchor": "linked-list-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b11",
+            "input": "ITEM"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "走査順は10、30。値のリストには20が残っているのに、たどる道がなくなったんだ。",
+          "waitFor": "advance",
+          "anchor": "linked-list-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "「次の1番目を2で置き換える」が赤い枠。値は10、30、20のままだが、走査順は10、30。",
+            "caption": "つなぎ先を2に変えた後"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "3に戻して、今度は次のリストの3つ目に入れるこの2を、1に変えよう。20の次が10になるよ。",
+          "waitFor": "advance",
+          "anchor": "linked-list-guide-2-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b9",
+            "input": "ITEM"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "10、20、10……。輪になって終わらない！ 値の個数で打ち切っていたから、3回で止まれたんだね。",
+          "waitFor": "advance",
+          "anchor": "linked-list-guide-2-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult2",
+            "alt": "「次に1を追加する」が赤い枠。走査順は10、20、10。",
+            "caption": "つなぎ先が輪になった場合"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -383,6 +441,14 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/linked-list-1.svg"
+    },
+    "guideResult2": {
+      "kind": "image",
+      "file": "figures/guide/linked-list-2.svg"
     }
   },
   "actors": {

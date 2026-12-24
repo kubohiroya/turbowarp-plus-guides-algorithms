@@ -266,6 +266,64 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "探す値はここ。6を7に変えて実行しよう。",
+          "waitFor": "advance",
+          "anchor": "tree-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b20",
+            "input": "VALUE"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "経路は6のときと同じ8、4、6。その右に子がないから、結果は0。「ない」と分かるまでに比べたのも3回だけだ。",
+          "waitFor": "advance",
+          "anchor": "tree-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "「keyを7にする」が赤い枠。経路は8、4、6、結果は0。",
+            "caption": "7を探したとき"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "規則を破るとどうなるか試そう。値の最後の6を9に変えて、keyも9にしてね。9は8の左側にいることになるよ。",
+          "waitFor": "advance",
+          "anchor": "tree-guide-2-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b7",
+            "input": "ITEM"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "9は確かにあるのに、結果は0！ 8より大きいから右へ進んで、左側は見に行かないんだ。規則を守ることが前提なんだね。",
+          "waitFor": "advance",
+          "anchor": "tree-guide-2-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult2",
+            "alt": "値の5番目が9に変わり、keyも9。経路は8、12、結果は0。",
+            "caption": "規則を破った木で9を探す"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -383,6 +441,14 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/tree-1.svg"
+    },
+    "guideResult2": {
+      "kind": "image",
+      "file": "figures/guide/tree-2.svg"
     }
   },
   "actors": {

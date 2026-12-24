@@ -266,6 +266,64 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "削除する位置を、ここで4から3に変えて実行しよう。",
+          "waitFor": "advance",
+          "anchor": "arrays-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b7",
+            "input": "INDEX"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "残ってほしかった20が消えて、30が残った。長さは同じ3だから、中身まで見ないと間違いに気づけないね。",
+          "waitFor": "advance",
+          "anchor": "arrays-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "「数列の3番目を削除する」が赤い枠。数列は10、15、30、長さは3。",
+            "caption": "削除位置を3に変えた後"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "削除を4に戻して、今度は15を入れる位置を2から1に変えよう。後ろの値はどう動くかな？",
+          "waitFor": "advance",
+          "anchor": "arrays-guide-2-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "b6",
+            "input": "INDEX"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "15が先頭に入って、10も20も一つずつ後ろへずれた。だから「2番目」は10になったよ。",
+          "waitFor": "advance",
+          "anchor": "arrays-guide-2-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult2",
+            "alt": "「15を数列の1番目に挿入する」が赤い枠。数列は15、10、20、2番目は10。",
+            "caption": "挿入位置を1に変えた後"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -383,6 +441,14 @@
       "delivery": "embedded",
       "loading": "eager",
       "retention": "story"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/arrays-1.svg"
+    },
+    "guideResult2": {
+      "kind": "image",
+      "file": "figures/guide/arrays-2.svg"
     }
   },
   "actors": {
