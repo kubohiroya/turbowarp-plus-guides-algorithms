@@ -180,7 +180,12 @@
           "anchor": "graph-feature-2",
           "styles": [
             "pura"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_graph",
+            "alt": "頂点1から5と辺1–2、1–3、2–4、3–4、3–5のグラフと、対応する5行5列の行列。辺2–4は2行4列と4行2列の1に当たる。",
+            "caption": "同じ関係を、図と行列で表す"
+          }
         }
       },
       {
@@ -371,6 +376,13 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_graph": {
+      "kind": "image",
+      "file": "figures/graph.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
     }
   },
   "actors": {

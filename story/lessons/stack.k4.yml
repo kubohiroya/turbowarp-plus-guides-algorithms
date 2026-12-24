@@ -180,7 +180,12 @@
           "anchor": "stack-feature-2",
           "styles": [
             "pura"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_stack",
+            "alt": "容量3のスタック。下から11、22、33が入り、topは3を指す。満杯なので44は拒否する。topが0なら空である。",
+            "caption": "入れるのも出すのも、topの側だけ"
+          }
         }
       },
       {
@@ -371,6 +376,13 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_stack": {
+      "kind": "image",
+      "file": "figures/stack.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
     }
   },
   "actors": {

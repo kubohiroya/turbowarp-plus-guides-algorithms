@@ -321,7 +321,12 @@
           "anchor": "complexity-more-1",
           "styles": [
             "moko"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_complexity",
+            "alt": "値が見つからないときの比較回数。nが8、16、32のとき、線形探索は8、16、32回、二分探索は4、5、6回。",
+            "caption": "見つからないときの比較回数"
+          }
         }
       },
       {
@@ -371,6 +376,13 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_complexity": {
+      "kind": "image",
+      "file": "figures/complexity.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
     }
   },
   "actors": {

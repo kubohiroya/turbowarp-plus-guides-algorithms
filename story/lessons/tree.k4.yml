@@ -180,7 +180,12 @@
           "anchor": "tree-feature-2",
           "styles": [
             "pura"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_tree",
+            "alt": "根の8の左に4、右に12。4の左に2、右に6がある二分探索木。右の表は、位置1から5の値と、左の子・右の子の位置を示す。0は子がない。",
+            "caption": "左は小さく、右は大きい"
+          }
         }
       },
       {
@@ -371,6 +376,13 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_tree": {
+      "kind": "image",
+      "file": "figures/tree.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
     }
   },
   "actors": {

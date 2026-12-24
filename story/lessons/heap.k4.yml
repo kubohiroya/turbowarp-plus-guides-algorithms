@@ -180,7 +180,12 @@
           "anchor": "heap-feature-2",
           "styles": [
             "pura"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_heap",
+            "alt": "最小ヒープ2、5、4、9、8の末尾、位置6に1を加えたところ。親は6÷2の位置3にある4。1が4より小さいので交換して上へ進む。",
+            "caption": "末尾に足した値を、親と比べる"
+          }
         }
       },
       {
@@ -371,6 +376,13 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_heap": {
+      "kind": "image",
+      "file": "figures/heap.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
     }
   },
   "actors": {

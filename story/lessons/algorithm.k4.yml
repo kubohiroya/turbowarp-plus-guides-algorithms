@@ -321,7 +321,12 @@
           "anchor": "algorithm-more-1",
           "styles": [
             "moko"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_algorithm",
+            "alt": "合計は0から始まり、3を足して3、1を足して4、4を足して8になる。数列の長さと同じ3回で止まる。",
+            "caption": "合計は、そこまでの値の和"
+          }
         }
       },
       {
@@ -371,6 +376,13 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_algorithm": {
+      "kind": "image",
+      "file": "figures/algorithm.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
     }
   },
   "actors": {

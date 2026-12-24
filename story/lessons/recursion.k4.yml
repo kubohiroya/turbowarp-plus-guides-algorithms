@@ -180,7 +180,12 @@
           "anchor": "recursion-feature-2",
           "styles": [
             "pura"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_recursion",
+            "alt": "階乗4は3、2、1の順に呼び出される。1で止まり、戻りながら1、2×1=2、3×2=6、4×6=24を計算する。",
+            "caption": "呼び出して小さくし、戻りながら掛ける"
+          }
         }
       },
       {
@@ -371,6 +376,13 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_recursion": {
+      "kind": "image",
+      "file": "figures/recursion.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
     }
   },
   "actors": {

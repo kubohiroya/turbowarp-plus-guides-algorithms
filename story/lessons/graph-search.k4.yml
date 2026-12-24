@@ -321,7 +321,12 @@
           "anchor": "graph-search-more-1",
           "styles": [
             "moko"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_graph_search",
+            "alt": "同じグラフの訪問順。幅優先探索は1、2、3、4、5。深さ優先探索は1、3、5、4、2。",
+            "caption": "候補の取り出し方で、訪問順が変わる"
+          }
         }
       },
       {
@@ -371,6 +376,13 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_graph_search": {
+      "kind": "image",
+      "file": "figures/graph-search.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
     }
   },
   "actors": {

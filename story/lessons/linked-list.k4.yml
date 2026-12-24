@@ -180,7 +180,12 @@
           "anchor": "linked-list-feature-2",
           "styles": [
             "pura"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_linked_list",
+            "alt": "位置1は値10で次が3、位置2は値30で次が0、位置3は値20で次が2。headの位置1から3、2とたどると10、20、30の順になる。",
+            "caption": "場所の順と、たどる順は別"
+          }
         }
       },
       {
@@ -371,6 +376,13 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_linked_list": {
+      "kind": "image",
+      "file": "figures/linked-list.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
     }
   },
   "actors": {

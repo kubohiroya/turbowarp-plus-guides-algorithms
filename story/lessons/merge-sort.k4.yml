@@ -170,7 +170,12 @@
           "anchor": "merge-sort-feature-1",
           "styles": [
             "moko"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_merge_sort",
+            "alt": "7、2、5、2、9、1、4、3を幅1、2、4の順に合わせる。3周で1、2、2、3、4、5、7、9になる。",
+            "caption": "整列済みの2列を、幅を倍にして合わせる"
+          }
         }
       },
       {
@@ -371,6 +376,13 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_merge_sort": {
+      "kind": "image",
+      "file": "figures/merge-sort.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
     }
   },
   "actors": {

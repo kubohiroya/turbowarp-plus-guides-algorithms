@@ -180,7 +180,12 @@
           "anchor": "arrays-feature-2",
           "styles": [
             "pura"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_arrays",
+            "alt": "10、20、30の2番目に15を入れると、20と30の位置が一つずつ後ろへずれる。4番目を削除すると30だけが消え、10、15、20が残る。",
+            "caption": "途中に入れると、後ろの位置がずれる"
+          }
         }
       },
       {
@@ -371,6 +376,13 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_arrays": {
+      "kind": "image",
+      "file": "figures/arrays.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
     }
   },
   "actors": {

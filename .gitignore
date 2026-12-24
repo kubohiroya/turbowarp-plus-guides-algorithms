@@ -16,3 +16,5 @@ docs/talk-lessons/*.sb3
 !docs/talk-lessons/binary-search.sb3
 !docs/talk-lessons/bubble-sort.sb3
 docs/theory/*.sb3
+docs/observation-*.svg
+docs/observation-open.png

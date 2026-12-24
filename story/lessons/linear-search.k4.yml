@@ -180,7 +180,12 @@
           "anchor": "linear-search-feature-2",
           "styles": [
             "pura"
-          ]
+          ],
+          "figure": {
+            "asset": "figure_linear_search",
+            "alt": "7、2、9、4を先頭から比べる。1回目の7、2回目の2は違い、3回目に位置3の9が見つかる。4は調べない。",
+            "caption": "先頭から順に、9と比べる"
+          }
         }
       },
       {
@@ -371,6 +376,13 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "figure_linear_search": {
+      "kind": "image",
+      "file": "figures/linear-search.svg",
+      "delivery": "embedded",
+      "loading": "eager",
+      "retention": "story"
     }
   },
   "actors": {
