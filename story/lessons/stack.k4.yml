@@ -101,7 +101,7 @@
       },
       {
         "Pura.say": {
-          "text": "一番上から取るよ。LIFO（後入れ先出し）という。容量3の領域と、使用数topで実装する。",
+          "text": "一番上から取るよ。LIFO（後入れ先出し）という。容量3の領域と、使用数topで実装する。ここからは標準Scratchリストに戻るので、位置は1始まりだよ。",
           "waitFor": "advance",
           "anchor": "stack-motivation-2",
           "styles": [
