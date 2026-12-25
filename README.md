@@ -49,15 +49,13 @@
 
 - 二分探索とバブルソートは「データ構造の観察」の画面も写します。`panel` に、写すタブ（`tab`）、選ぶ履歴の番号（`row`）、赤い枠を付ける文字（`mark`）、見出し（`label`）を書きます。画面からSVGへの写し取りは `scripts/ui-svg.mjs` です。
 
-共通テンプレート0.5.2までは、観察つきの単元で図を使うとビルドが止まります。直した版が出るまで、ビルドの最初に `scripts/patch-template.mjs` で補います。
-
 ## 教材の更新と公開
 
 - 台本・順序: `story/lessons/*.k4.yml`、`story/course.json`
 - 実習・到達目標: `story/lessons/*.presentation.json`、`scripts/practice.py`
 - 確認問題・評価: `story/activities.json`
 - 二分探索・バブルソートの実習単体SB3は共通テンプレート0.5.0の生成物。
-- ビルドではnpm公開版 guides-template 0.5.0と kamishibai-app 4.0.125を固定。
+- ビルドではnpm公開版 guides-template 0.5.3と kamishibai-app 4.0.125を固定。
   ランタイムは版・ハッシュで参照する。将来のランタイム公開に自動追従しない。
 - GitHub Pagesではビルド結果を配布。大きな生成物や同じランタイムの複製をGit履歴に保存しない。
   `docs/work` と生成HTMLは再ビルドする。
