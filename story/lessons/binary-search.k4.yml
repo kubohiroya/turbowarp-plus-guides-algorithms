@@ -271,6 +271,63 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "数列を読むのは、このブロック。記録が終わったら「履歴」を開いて、「読取」の [ ] の中の位置を、上から順に見てね。",
+          "waitFor": "advance",
+          "anchor": "binary-search-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "lab15"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "位置は 3 → 5 → 4。3回読んだら9が見つかったよ。1番の「書込」は、数列を作った記録だから数えないんだね。",
+          "waitFor": "advance",
+          "anchor": "binary-search-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "観察パネルの「履歴」。1番は書込、2番は位置3、3番は位置5、4番は位置4の読取。2〜4番が赤い枠。",
+            "caption": "9を探したときの履歴"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "もし数列が整列していなかったら？ 白い欄で、9だけをいちばん前に動かして [9,1,3,5,7,11,13,15] にしよう。記録して、もう一度実行してね。",
+          "waitFor": "advance",
+          "anchor": "binary-search-guide-2-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "lab1",
+            "input": "TEXT"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "result は−1。9は先頭にあるのに「見つからない」になっちゃった！ 真ん中だけを見て半分を外すから、整列済みが前提なんだね。数列は元に戻しておこう。",
+          "waitFor": "advance",
+          "anchor": "binary-search-guide-2-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult2",
+            "alt": "parse JSON の数列が9から始まり、赤い枠。resultは−1。観察パネルの「データ」では、9は位置0にあり、最後に読んだのは位置4の7。",
+            "caption": "整列していない数列で探したとき"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -381,6 +438,14 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/binary-search-1.svg"
+    },
+    "guideResult2": {
+      "kind": "image",
+      "file": "figures/guide/binary-search-2.svg"
     }
   },
   "actors": {
