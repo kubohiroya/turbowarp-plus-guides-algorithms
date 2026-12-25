@@ -3,6 +3,7 @@
 //
 // story/guide.json の figure を、実際の Plus Editor で操作して描く。
 //   edit: 変更（set/remove/add） parts・highlight: 写すブロックと赤い枠  do: 操作。snap がステージの一場面。
+//   panel: 「データ構造の観察」を開き、記録しながら実行して、終わった後のタブを写す（tab：タブ名、row：選ぶ履歴の番号、mark：赤い枠を付ける文字）。
 // ステージは実行後のVMの値（位置・吹き出し・変数・リスト）から描くので、結果を手で書かない。
 // 先に npm i --no-save playwright が要る。PLUS_EDITOR_URL と CHROMIUM で使うものを変えられる。
 import fs from 'node:fs/promises';
@@ -10,6 +11,7 @@ import {createRequire} from 'node:module';
 import {unzipSync,zipSync,strToU8} from 'fflate';
 import {readProject,select,edit} from './guide.mjs';
 import {render} from './block-svg.mjs';
+import {screen} from './ui-svg.mjs';
 const {chromium}=await import('playwright').catch(()=>createRequire(import.meta.url)('playwright'));
 const editor=process.env.PLUS_EDITOR_URL||'https://kubohiroya.github.io/turbowarp-plus-editor/editor.html';
 const guide=JSON.parse(await fs.readFile('story/guide.json','utf8'));
@@ -62,10 +64,31 @@ function stageSvg({sprites,monitors,label}){
  }
  return {height:height+62,svg:`<g>${text(2,16,label,17,'font-weight="bold"')}<rect x="0" y="26" width="484" height="${height+34}" rx="8" fill="#e5f0ff" stroke="#9fb0bf" stroke-width="2"/><path d="M12 34 V50 M12 35 C18 31 22 39 29 35 V45 C22 49 18 41 12 45" fill="#4cbf56" stroke="#45993d" stroke-width="2"/><path d="M42 34 h8 l5 5 v7 l-5 5 h-8 l-5 -5 v-7 z" fill="#ec5959"/><svg x="2" y="58" width="480" height="${height}" viewBox="0 0 480 ${height}"><rect width="480" height="${height}" fill="#ffffff"/>${s}</svg></g>`};
 }
-const browser=await chromium.launch(process.env.CHROMIUM?{executablePath:process.env.CHROMIUM}:{});
+/** 観察パネルを開いて記録を始める。 */
+async function observe(page){
+ await page.setViewportSize({width:1440,height:900});
+ for(const name of ['コード','データ構造の観察','タブで表示']){await page.getByText(name,{exact:name==='コード'}).first().click();await page.waitForTimeout(700)}
+ await page.setViewportSize({width:980,height:900});await page.waitForTimeout(1000);
+ await page.getByText('記録開始',{exact:true}).first().click();await page.waitForTimeout(500);
+}
+/** 観察パネルの一つのタブ。タブの見出しから、再生の行までを写す。 */
+async function panelShot(page,{tab,row,mark=[],label}){
+ await page.getByText(tab,{exact:true}).first().click();await page.waitForTimeout(500);
+ if(row){await page.locator('option',{hasText:new RegExp('^'+row+' ')}).evaluate(o=>{o.parentElement.value=o.value;o.parentElement.dispatchEvent(new Event('input',{bubbles:true}));o.parentElement.dispatchEvent(new Event('change',{bubbles:true}))});await page.waitForTimeout(500)}
+ const box=l=>l.boundingBox(),head=await box(page.getByText('データ',{exact:true}).first()),last=await box(page.getByText('計測',{exact:true}).first()),end=await box(page.getByText('最新',{exact:true}).first());
+ const clip={x:head.x-6,y:head.y-6,width:last.x+last.width-head.x+12,height:end.y+end.height-head.y+14};
+ const marks=[];for(const m of mark){ // 配列で二つ書くと、始めから終わりまでを一つの枠で囲む。
+  const [a,b]=await Promise.all([m].flat().map(t=>box(page.getByText(new RegExp(t)).first())));marks.push(b?{...a,height:b.y+b.height-a.y}:a);
+ }
+ const r=await page.evaluate(screen,{clip,marks});if(r.skipped.length)console.log('  写せない部品:',r.skipped.join(' / '));
+ if(process.env.FIGURE_CHECK)await page.screenshot({path:process.env.FIGURE_CHECK+'/panel-'+tab+'.png'});
+ return {...r,label};
+}
+const browser=await chromium.launch({args:['--no-sandbox'],...(process.env.CHROMIUM?{executablePath:process.env.CHROMIUM}:{})});
 try{
  const page=await browser.newPage({viewport:{width:1700,height:1100},locale:'ja'});
  let bytes;
+ if(process.env.FIGURE_ROUTES)await (await import(process.env.FIGURE_ROUTES)).routes(page.context());
  await page.route('https://guide-figure.invalid/**',route=>route.fulfill({body:Buffer.from(bytes),headers:{'access-control-allow-origin':'*'}}));
  for(const [unit,steps] of Object.entries(guide)){
   if(only.size&&!only.has(unit))continue;
@@ -82,8 +105,10 @@ try{
    for(const t of project.targets)for(const k of Object.keys(t.blocks))if(!before.has(k))marks.push({sprite:t.name,id:k});
    const files=unzipSync(await fs.readFile('docs/'+path));files['project.json']=strToU8(JSON.stringify(project));bytes=zipSync(files);
    const url=new URL(editor);url.searchParams.set('lang','ja');url.searchParams.set('project_url','https://guide-figure.invalid/project.sb3');
+   await page.setViewportSize({width:1700,height:1100});
    await page.goto(url.href,{waitUntil:'domcontentloaded'});
    const sprite=project.targets.find(t=>!t.isStage).name;
+   if(project.extensions?.length)await page.getByText('すべて有効にして実行').click({timeout:180000});
    await page.waitForFunction(n=>window.vm?.editingTarget&&vm.runtime.targets.some(t=>t.getName()===n)&&document.querySelector('.injectionDiv > svg.blocklySvg .blocklyBlockCanvas > .blocklyDraggable'),sprite,{timeout:180000});
    await page.waitForTimeout(1500);
    const blocks=[];let drawn=0;
@@ -100,6 +125,7 @@ try{
     blocks.push({...await page.evaluate(render,{parts:[part.script?{script:part.id}:{block:part.id,count:part.count}],highlight:inside.map(m=>m.id)}),sprite:part.sprite});
    }
    if(parts.length&&drawn<marks.length)throw Error(`${name}: ${drawn} of ${marks.length} highlights`);
+   if(figure.panel)await observe(page);
    const shots=[];
    for(const [op,a,b] of figure.do??[['flag'],['wait',1500],['snap','実行した結果']]){
     if(op==='flag')await page.evaluate(()=>vm.greenFlag());
@@ -116,6 +142,8 @@ try{
     }else throw Error('Unknown '+op);
     if(op!=='snap'&&op!=='wait')await page.waitForTimeout(120);
    }
+   const panels=[];
+   if(figure.panel){await page.getByText('記録終了',{exact:true}).first().click();await page.waitForTimeout(700);for(const f of figure.panel)panels.push(await panelShot(page,f))}
    await page.evaluate(()=>vm.stopAll());
    // 上にブロック、下にステージ。会話の欄は幅が狭いので縦に並べる。
    let y=10,w=300,body='';
@@ -126,6 +154,7 @@ try{
     y+=b.height*k+4;w=Math.max(w,b.width*k+8);
    }
    for(const s of shots){const r=stageSvg(s);body+=`<g transform="translate(12,${round(y+4)})">${r.svg}</g>`;y+=r.height+12;w=Math.max(w,512)}
+   for(const p of panels){body+=text(14,y+20,p.label,17,'font-weight="bold"')+p.svg.replace(/^<svg xmlns="[^"]*" /,`<svg x="8" y="${round(y+28)}" `);y+=p.height+40;w=Math.max(w,p.width+16)}
    w=Math.ceil(w);y=Math.ceil(y);
    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${y}" viewBox="0 0 ${w} ${y}" role="img" aria-label="${esc(figure.alt)}"><title>${esc(figure.title)}</title><rect width="${w}" height="${y}" fill="#f9f9f9"/>${body}</svg>\n`;
    if(/url\(|<style|<script|data:|<image/.test(svg))throw Error(name+': unsupported SVG content');

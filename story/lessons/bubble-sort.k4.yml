@@ -271,6 +271,63 @@
         }
       },
       {
+        "Pura.say": {
+          "text": "隣同士を入れ替えるのは、このブロック。記録が終わったら「履歴」を開いて、最初の「交換」の行を選ぼう。",
+          "waitFor": "advance",
+          "anchor": "bubble-sort-guide-1-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "lab13"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "4番が最初の交換だ。位置0と1を入れ替えて、数列は 1, 3, 3, 2 になったよ。行を選んで「データ」を見ると、そのときの並びが分かるんだね。",
+          "waitFor": "advance",
+          "anchor": "bubble-sort-guide-1-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult1",
+            "alt": "上は「履歴」で4番の交換（位置0と1）が赤い枠。下は「データ」で、並びは1、3、3、2。",
+            "caption": "最初の交換の行を選んだとき"
+          }
+        }
+      },
+      {
+        "Pura.say": {
+          "text": "初めから並んでいたら、どうなるかな？ 白い欄を [1,2,3,3] にして、記録しながらもう一度実行しよう。次は「計測」を開いてね。",
+          "waitFor": "advance",
+          "anchor": "bubble-sort-guide-2-ask",
+          "styles": [
+            "pura"
+          ],
+          "point": {
+            "block": "lab1",
+            "input": "TEXT"
+          }
+        }
+      },
+      {
+        "Moko.say": {
+          "text": "交換は0回。でも読取は13回のままだよ。並び終わっていても、この手順は最後まで比べるんだね。",
+          "waitFor": "advance",
+          "anchor": "bubble-sort-guide-2-result",
+          "styles": [
+            "moko"
+          ],
+          "figure": {
+            "asset": "guideResult2",
+            "alt": "parse JSON の数列が1、2、3、3で赤い枠。観察パネルの「計測」で、交換は0、読取は13。",
+            "caption": "初めから並んでいたとき"
+          }
+        }
+      },
+      {
         "goto": "more"
       }
     ],
@@ -381,6 +438,14 @@
       "kind": "costume",
       "target": "Heading",
       "name": "Heading"
+    },
+    "guideResult1": {
+      "kind": "image",
+      "file": "figures/guide/bubble-sort-1.svg"
+    },
+    "guideResult2": {
+      "kind": "image",
+      "file": "figures/guide/bubble-sort-2.svg"
     }
   },
   "actors": {

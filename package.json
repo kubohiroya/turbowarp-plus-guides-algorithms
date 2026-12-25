@@ -2,7 +2,7 @@
   "name": "turbowarp-plus-guides-algorithms",
   "private": true,
   "scripts": {
-    "build": "python3 scripts/build.py && node scripts/guide.mjs && pura-guides prepare && pura-guides build && python3 scripts/glossary.py",
+    "build": "node scripts/patch-template.mjs && python3 scripts/build.py && node scripts/guide.mjs && pura-guides prepare && pura-guides build && python3 scripts/glossary.py",
     "figures:guide": "node scripts/render-guide-figures.mjs",
     "test": "python3 scripts/test.py"
   },
