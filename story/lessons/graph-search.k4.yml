@@ -249,7 +249,7 @@
       },
       {
         "Pura.say": {
-          "text": "実習を実行して訪問順を確認。方式の初期値BFSをDFSに変えて実行し、同じ到達集合か照合する。",
+          "text": "実習を実行し、上の「変数」を押して訪問順を確認。方式の初期値BFSをDFSに変えて実行し、同じ到達集合か照合する。",
           "waitFor": "advance",
           "anchor": "graph-search-practice-2",
           "styles": [
