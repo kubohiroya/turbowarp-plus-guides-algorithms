@@ -57,7 +57,7 @@
 - 実習・到達目標: `story/lessons/*.presentation.json`、`scripts/practice.py`
 - 確認問題・評価: `story/activities.json`
 - 二分探索・バブルソートの実習単体SB3は共通テンプレート0.5.0の生成物。
-- ビルドではnpm公開版 guides-template 0.8.0と kamishibai-app 4.0.125を固定。
+- ビルドではguides-template（版は package.json を参照）と kamishibai-app 4.0.125を固定。
   ランタイムは版・ハッシュで参照する。将来のランタイム公開に自動追従しない。
 - GitHub Pagesではビルド結果を配布。大きな生成物や同じランタイムの複製をGit履歴に保存しない。
   `docs/work` と生成HTMLは再ビルドする。
@@ -69,6 +69,8 @@ npm ci --ignore-scripts
 npm run build
 npm test
 ```
+
+`npm test` は共通の `npm run check:variable-panel` を実行します。実習単体と会話付き作品を照合し、変数・リストの表示対象がある15単元に「変数」ボタンの案内があることも確認します。
 
 テストは15実習のScratchブロック接続と命令の限定的な解釈、入力変更、
 単元・課題の契約をチェックする。公開Editor上の描画・実操作・記録UIの実機検証とは区別する。
