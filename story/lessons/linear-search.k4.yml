@@ -254,7 +254,7 @@
       },
       {
         "Pura.say": {
-          "text": "実習を実行し、keyの初期値を9から8へ変更して再実行。結果と比較回数を比較しよう。",
+          "text": "実習を実行し、keyの初期値を9から8へ変更して再実行。上の「変数」を押して、結果と比較回数がどう変わったか見よう。",
           "waitFor": "advance",
           "anchor": "linear-search-practice-2",
           "styles": [

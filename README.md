@@ -25,7 +25,9 @@
 4・5では共通テンプレートの「観察を開く」機能を使用。対応する公開Editorが必要。
 開かない場合は「コード → データ構造の観察」、それも利用できなければ紙で追う。
 観察の記録・描画は任意。初期化の書込を含めた回数と探索のみの書込0回を区別する。
-その他13単元では標準Scratchリストのモニターを使う。木・グラフの専用観察表示や
+会話付き作品では上部の「変数」を押して変数一覧を開く。4・5の result もここで確認し、
+数列の変化は「データ構造の観察」で追う。「会話に戻る」で続きを読める。
+実習単体のSB3では従来どおりステージに値が表示される。木・グラフの専用観察表示や
 名前付き関数の呼出し履歴は未統合であり、学習者の独力実装の評価も今後の課題。
 関連: [#245](https://github.com/kubohiroya/turbowarp-plus-packages/issues/245)
 ・[#253](https://github.com/kubohiroya/turbowarp-plus-packages/issues/253)
@@ -55,7 +57,7 @@
 - 実習・到達目標: `story/lessons/*.presentation.json`、`scripts/practice.py`
 - 確認問題・評価: `story/activities.json`
 - 二分探索・バブルソートの実習単体SB3は共通テンプレート0.5.0の生成物。
-- ビルドではnpm公開版 guides-template 0.5.3と kamishibai-app 4.0.125を固定。
+- ビルドではnpm公開版 guides-template 0.8.0と kamishibai-app 4.0.125を固定。
   ランタイムは版・ハッシュで参照する。将来のランタイム公開に自動追従しない。
 - GitHub Pagesではビルド結果を配布。大きな生成物や同じランタイムの複製をGit履歴に保存しない。
   `docs/work` と生成HTMLは再ビルドする。
