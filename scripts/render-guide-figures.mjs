@@ -67,7 +67,7 @@ function stageSvg({sprites,monitors,label}){
 /** 観察パネルを開いて記録を始める。 */
 async function observe(page){
  await page.setViewportSize({width:1440,height:900});
- for(const name of ['コード','データ構造の観察','タブで表示']){await page.getByText(name,{exact:name==='コード'}).first().click();await page.waitForTimeout(700)}
+ for(const item of [page.locator('[class*="menu-bar_menu-bar-item"]').filter({hasText:/^パネル$/}),page.locator('button[aria-expanded]').filter({hasText:'データ構造の観察'}),page.getByRole('menuitemradio',{name:'タブで表示',exact:true})]){await item.click();await page.waitForTimeout(700)}
  await page.setViewportSize({width:980,height:900});await page.waitForTimeout(1000);
  await page.getByText('記録開始',{exact:true}).first().click();await page.waitForTimeout(500);
 }
@@ -108,7 +108,8 @@ try{
    await page.setViewportSize({width:1700,height:1100});
    await page.goto(url.href,{waitUntil:'domcontentloaded'});
    const sprite=project.targets.find(t=>!t.isStage).name;
-   if(project.extensions?.length)await page.getByText('すべて有効にして実行').click({timeout:180000});
+   // 公式の機能拡張は確認なしで開く。確認が出たときだけ押し、作品が開くのを次の行で待つ。
+   if(project.extensions?.length)page.getByText('すべて有効にして実行').click({timeout:180000}).catch(()=>{});
    await page.waitForFunction(n=>window.vm?.editingTarget&&vm.runtime.targets.some(t=>t.getName()===n)&&document.querySelector('.injectionDiv > svg.blocklySvg .blocklyBlockCanvas > .blocklyDraggable'),sprite,{timeout:180000});
    await page.waitForTimeout(1500);
    const blocks=[];let drawn=0;
