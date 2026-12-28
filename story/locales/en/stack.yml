@@ -1,0 +1,79 @@
+strings:
+- ja: "スタック：最後に入れたものから"
+  en: "Stack: last in, first out"
+- ja: "固定長領域とtopで追加・削除を説明する。"
+  en: "Explain adding and removing with a fixed area and top."
+- ja: "スタック"
+  en: "stack"
+- ja: "最後に追加した要素から取り出すLIFOの構造。"
+  en: "A LIFO structure: the item added last comes out first."
+- ja: "実習を実行して取り出し順を確認。容量を4にするなら、初期領域に0を追加して再実行しよう。"
+  en: "Run the practice and check the order out. For a capacity of 4, add one more 0 to the starting area and run it again."
+- ja: "11、22、33、44の順に入れて、4回取り出すと？"
+  en: "Put in 11, 22, 33, 44 in that order, then take out 4 times. What comes out?"
+- ja: "topの不変条件0〜容量を示し、空と満杯の試験を説明する。"
+  en: "Show that top always stays from 0 to the capacity. Explain your tests for empty and full."
+- ja: "容量3の空スタックに11、22、33、44を順に入れ、満杯時は拒否。最初のpopで出る値は？"
+  en: "Put 11, 22, 33, 44 in that order into an empty stack of capacity 3. It refuses when full. What does the first pop give?"
+- ja: "この入力の答えは33。配列の使っていない場所の0は空を表すのではない。topが使用範囲を決める。値0も格納できるよ。"
+  en: "The answer for this input is 33. A 0 in a place that isn't used doesn't mean \"empty\". top decides which part is in use. So you can store the value 0 too."
+lines:
+  stack-motivation-1:
+    ja: "積んだ皿を取り出すときは、一番下から？"
+    en: "When I take a plate from a pile, do I take the bottom one?"
+  stack-motivation-2:
+    ja: "一番上から取るよ。LIFO（後入れ先出し）という。容量3の領域と、使用数topで実装する。ここからは標準Scratchリストに戻るので、位置は1始まりだよ。"
+    en: "You take the top one. That's called LIFO: last in, first out. We'll build it with an area of capacity 3 and top, the number in use. We're back to Scratch lists, so positions start at 1."
+  stack-feature-1:
+    ja: "満杯で44を入れるとどうなる？"
+    en: "What if I put in 44 when it's full?"
+  stack-feature-2:
+    ja: "topが容量未満のときだけ増やして書く。取り出しはtopが0より大きいときだけ。空・満杯で範囲外を書かない。"
+    en: "Raise top and write only when top is less than the capacity. Take out only when top is more than 0. So it never writes outside the area, empty or full."
+    figure:
+      alt: {ja: "容量3のスタック。下から11、22、33が入り、topは3を指す。満杯なので44は拒否する。topが0なら空である。", en: "A stack of capacity 3. From the bottom it holds 11, 22, 33, and top points at 3. It's full, so 44 is refused. If top is 0, it's empty."}
+      caption: {ja: "入れるのも出すのも、topの側だけ", en: "In and out, only at the top"}
+  stack-practice-1:
+    ja: "11、22、33、44の順に入れて、4回取り出すと？"
+    en: "Put in 11, 22, 33, 44 in that order, then take out 4 times. What comes out?"
+  stack-practice-2:
+    ja: "実習を実行し、上の「変数」を押して取り出し順を確認。容量を4にするなら、初期領域に0を追加して再実行しよう。"
+    en: "Run the practice, click \"Variables\" at the top and check the order out. For a capacity of 4, add one more 0 to the starting area and run it again."
+  stack-guide-1-ask:
+    ja: "容量を4にしよう。ここの「領域に0を追加する」を複製して、もう一つつないでね。"
+    en: "Let's make the capacity 4. Duplicate \"add 0 to area\" here and join one more."
+  stack-guide-1-result:
+    ja: "44も入って、44、33、22、11の順に出てきた！ 領域の長さがそのまま容量になっているんだね。"
+    en: "44 went in too, and they came out as 44, 33, 22, 11! The length of the area is the capacity."
+    figure:
+      alt: {ja: "「領域に0を追加する」が一つ増えて赤い枠。取り出し順は44、33、22、11、topは0。", en: "There is one more \"add 0 to area\", in a red frame. The order out is 44, 33, 22, 11, and top is 0."}
+      caption: {ja: "容量を4にした後", en: "After making the capacity 4"}
+  stack-guide-2-ask:
+    ja: "容量を3に戻したら、11を入れる所の「topを1増やす」を外してみて。何が出てくるかな？"
+    en: "Set the capacity back to 3. Then, where 11 goes in, take out the block that raises top by 1. What comes out?"
+  stack-guide-2-result:
+    ja: "11が消えて、44、33、22になった。topが0のままで、書く場所がなかったんだ。先にtopを進めてから書く順番が大事だね。"
+    en: "11 is gone, and we got 44, 33, 22. top was still 0, so there was no place to write. The order matters: raise top first, then write."
+    figure:
+      alt: {ja: "最初の「もし」の中に「topを1増やす」がなく、「領域のtop番目を11で置き換える」だけになっている。取り出し順は44、33、22。", en: "The first \"if\" has no block that raises top, only \"replace item top of area with 11\". The order out is 44, 33, 22."}
+      caption: {ja: "topを増やし忘れた場合", en: "When top isn't raised"}
+  stack-more-1:
+    ja: "容量3では33、22、11。4なら44も入るね。"
+    en: "With capacity 3 it's 33, 22, 11. With 4, 44 fits too."
+  stack-more-2:
+    ja: "配列の使っていない場所の0は空を表すのではない。topが使用範囲を決める。値0も格納できるよ。"
+    en: "A 0 in a place that isn't used doesn't mean \"empty\". top decides which part is in use. So you can store the value 0 too."
+figures:
+  figures/stack.svg:
+    - ja: "入れるのも出すのも、topの側だけ"
+      en: "In and out, only at the top"
+    - ja: "容量3で満杯。"
+      en: "Full: capacity 3."
+    - ja: "topを増やさず拒否"
+      en: "Refused"
+    - ja: "使用中の範囲は 1〜top"
+      en: "In use: 1 to top"
+    - ja: "top = 0 なら空"
+      en: "top = 0 is empty"
+    - ja: "先に入れた値ほど下"
+      en: "Older values are lower"

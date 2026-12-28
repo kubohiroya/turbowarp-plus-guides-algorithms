@@ -1,0 +1,7 @@
+title: {ja: "プラとモコのアルゴリズムとデータ構造講座", en: "Pura and Moko's Algorithms and Data Structures"}
+summary: {ja: "探索・整列・データ構造を予想し、実際のブロックを動かして確かめる。", en: "Predict searching, sorting and data structures, then run real blocks and check."}
+strings:
+- ja: "計算と式の実験室"
+  en: "Lab for calculation and expressions"
+- ja: "観察パネルの使い方"
+  en: "How to use the inspector"

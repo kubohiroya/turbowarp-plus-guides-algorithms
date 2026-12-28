@@ -1,0 +1,71 @@
+strings:
+- ja: "グラフ：関係を表す"
+  en: "Graph: show how things connect"
+- ja: "頂点・辺・表現方法を区別する。"
+  en: "Tell apart vertices, edges and ways to store them."
+- ja: "行と列の頂点間に辺があるか表す行列。"
+  en: "A matrix that shows whether there is an edge between the vertex of the row and the vertex of the column."
+- ja: "実習を実行して隣接点を確認。始点を2に変えよう。辺を増やす場合は対称の2か所を変える。"
+  en: "Run the practice and check the neighbors. Change the start to 2. To add an edge, change the 2 matching places."
+- ja: "3の行だけ確認すればよさそう。"
+  en: "It looks like I only need to check row 3."
+- ja: "グラフと隣接行列を相互に変換し、隣接する点と対称性を説明する。"
+  en: "Turn a graph into an adjacency matrix and back. Explain the neighbors and the symmetry."
+- ja: "頂点5個の隣接行列に必要な要素数は？"
+  en: "How many items does the adjacency matrix of 5 vertices need?"
+- ja: "この入力の答えは25個。行列は辺の有無を直接調べられるが、頂点数の二乗の領域を使う。疎なグラフなら隣接リストが便利な場合がある。"
+  en: "The answer for this input is 25. A matrix tells you directly whether an edge exists, but it needs space for the number of vertices squared. With few edges, an adjacency list can be handier."
+lines:
+  graph-motivation-1:
+    ja: "街の道を木のように表せる？ ぐるっと回れる道もあるよ。"
+    en: "Can I show the roads of a town as a tree? Some roads go around in a circle."
+  graph-motivation-2:
+    ja: "グラフなら閉路も表せる。頂点1〜5の辺は1–2、1–3、2–4、3–4、3–5。無向なので行列は対称。"
+    en: "A graph can show loops too. The edges between vertices 1 to 5 are 1–2, 1–3, 2–4, 3–4 and 3–5. They have no direction, so the matrix is symmetric."
+  graph-feature-1:
+    ja: "3から直接行ける場所を知りたい。"
+    en: "I want to know where I can go directly from 3."
+  graph-feature-2:
+    ja: "5×5行列を1つのリストに行順で置く。行i・列jの位置は(i−1)×5+j。1なら辺がある。"
+    en: "Put the 5×5 matrix in one list, row by row. Row i, column j is at (i−1)×5+j. A 1 means there is an edge."
+    figure:
+      alt: {ja: "頂点1から5と辺1–2、1–3、2–4、3–4、3–5のグラフと、対応する5行5列の行列。辺2–4は2行4列と4行2列の1に当たる。", en: "A graph with vertices 1 to 5 and the edges 1–2, 1–3, 2–4, 3–4 and 3–5, and its matrix with 5 rows and 5 columns. The edge 2–4 is the 1 in row 2, column 4 and in row 4, column 2."}
+      caption: {ja: "同じ関係を、図と行列で表す", en: "The same links as a drawing and a matrix"}
+  graph-practice-1:
+    ja: "3の行だけ確認すればよさそう。"
+    en: "It looks like I only need to check row 3."
+  graph-practice-2:
+    ja: "実習を実行し、上の「変数」を押して隣接点を確認。始点を2に変えよう。辺を増やす場合は対称の2か所を変える。"
+    en: "Run the practice, click \"Variables\" at the top and check the neighbors. Change the start to 2. To add an edge, change the 2 matching places."
+  graph-guide-1-ask:
+    ja: "始点をここで3から2に変えて実行しよう。"
+    en: "Change the start here from 3 to 2 and run it."
+  graph-guide-1-result:
+    ja: "2からは1と4。行列の2行目だけを読んだんだね。"
+    en: "From 2 it's 1 and 4. It only read row 2 of the matrix."
+    figure:
+      alt: {ja: "「始点を2にする」が赤い枠。隣接点は1、4。", en: "\"set start to 2\" is in a red frame. The neighbors are 1 and 4."}
+      caption: {ja: "始点を2に変えた後", en: "After changing the start to 2"}
+  graph-guide-2-ask:
+    ja: "2と5を結ぶ辺を足すよ。2行5列だから、(2−1)×5+5で10番目。ここを1に変えて、5のほうから調べてみよう。始点も5だよ。"
+    en: "Let's add an edge between 2 and 5. Row 2, column 5 is (2−1)×5+5, the 10th. Change this one to 1 and look from 5. The start is 5 too."
+  graph-guide-2-result:
+    ja: "あれ、5の隣は3だけ。2へ行けない！ 5行2列の22番目も1にしないと、片方からしか通れない道になるんだ。"
+    en: "Huh, 5 has only 3 as a neighbor. It can't go to 2! If the 22nd, row 5, column 2, isn't 1 as well, the road works only one way."
+    figure:
+      alt: {ja: "行列の10番目だけを1に変え、始点は5。隣接点は3だけ。", en: "Only the 10th item of the matrix is changed to 1, and the start is 5. The only neighbor is 3."}
+      caption: {ja: "片側だけ辺を足した場合", en: "When the edge is added on one side only"}
+  graph-more-1:
+    ja: "3からは1、4、5。2からは1、4だね。"
+    en: "From 3 it's 1, 4 and 5. From 2 it's 1 and 4."
+  graph-more-2:
+    ja: "行列は辺の有無を直接調べられるが、頂点数の二乗の領域を使う。疎なグラフなら隣接リストが便利な場合がある。"
+    en: "A matrix tells you directly whether an edge exists, but it needs space for the number of vertices squared. With few edges, an adjacency list can be handier."
+figures:
+  figures/graph.svg:
+    - ja: "同じ関係を、図と行列で表す"
+      en: "The same links as a drawing and a matrix"
+    - ja: "2行4列は (2−1)×5+4 = 9番目"
+      en: "Row 2, col 4: (2−1)×5+4 = 9th"
+    - ja: "辺 2–4"
+      en: "Edge 2–4"

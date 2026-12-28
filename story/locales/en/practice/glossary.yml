@@ -1,0 +1,109 @@
+terms:
+  algorithm:
+    name: {ja: "アルゴリズム", en: "algorithm"}
+    definition: {ja: "入力から結果を求める有限の明確な手順。", en: "A finite, clear set of steps that turns an input into a result."}
+  array:
+    name: {ja: "配列", en: "array"}
+    definition: {ja: "添字によって要素を取り出す順序付きのデータ構造。", en: "An ordered data structure where you get an item by its index."}
+  list:
+    name: {ja: "リスト", en: "list"}
+    definition: {ja: "複数の値を順序付きで保持する入れ物。この教材のScratchリストは1始まりで、長さを変更できる。", en: "A container that keeps several values in order. The Scratch lists in this course start at 1, and their length can change."}
+  index:
+    name: {ja: "添字", en: "index"}
+    definition: {ja: "配列やリストの位置を指定する番号。JSON配列では0始まり、Scratchのリストでは1始まり。", en: "The number of a position in an array or a list. It starts at 0 in a JSON array and at 1 in a Scratch list."}
+  initialization:
+    name: {ja: "初期化", en: "initialization"}
+    definition: {ja: "処理開始前に変数やデータを決めた状態にすること。", en: "Setting variables and data to a known state before the work starts."}
+  linear-search:
+    name: {ja: "線形探索", en: "linear search"}
+    definition: {ja: "先頭から順に目的値と照合する探索。", en: "A search that compares each item with the target, in order from the start."}
+  binary-search:
+    name: {ja: "二分探索", en: "binary search"}
+    definition: {ja: "整列済みの候補範囲をほぼ半分ずつ除外する探索。", en: "A search that rules out about half of a sorted range each time."}
+  bubble-sort:
+    name: {ja: "バブルソート", en: "bubble sort"}
+    definition: {ja: "隣接要素を比較し必要なら交換する整列。", en: "A sort that compares neighbors and swaps them if needed."}
+  sort:
+    name: {ja: "整列", en: "sort"}
+    definition: {ja: "数値等を指定された順序に並べ替えること。", en: "Putting numbers or other items into a given order."}
+  comparison-count:
+    name: {ja: "比較回数", en: "comparison count"}
+    definition: {ja: "定義した比較操作を何回実行したかを数えた値。実時間や条件式の数とは異なる。", en: "How many times a defined comparison ran. It differs from the real time and from the number of conditions."}
+  stack:
+    name: {ja: "スタック", en: "stack"}
+    definition: {ja: "最後に追加した要素から取り出す後入れ先出し（LIFO）の構造。", en: "A last in, first out (LIFO) structure: the item added last comes out first."}
+  lifo:
+    name: {ja: "LIFO", en: "LIFO"}
+    definition: {ja: "後入れ先出し。最後に入れた要素を先に取り出す規則。", en: "Last in, first out. The rule that the last item put in is the first taken out."}
+  queue:
+    name: {ja: "キュー", en: "queue"}
+    definition: {ja: "先に追加した要素から取り出す先入れ先出し（FIFO）の構造。", en: "A first in, first out (FIFO) structure: the item added first comes out first."}
+  fifo:
+    name: {ja: "FIFO", en: "FIFO"}
+    definition: {ja: "先入れ先出し。先に入れた要素を先に取り出す規則。", en: "First in, first out. The rule that the first item put in is the first taken out."}
+  ring-queue:
+    name: {ja: "リングキュー", en: "ring queue"}
+    definition: {ja: "固定長領域を循環させ先入れ先出しを実現する構造。", en: "A fixed area used in a circle, so that the first in is the first out."}
+  capacity:
+    name: {ja: "容量", en: "capacity"}
+    definition: {ja: "この教材では固定長の格納領域に収容できる最大要素数。", en: "In this course, the most items that a fixed storage area can hold."}
+  linked-list:
+    name: {ja: "連結リスト", en: "linked list"}
+    definition: {ja: "各ノードが次の位置を保持して論理順序を表す構造。", en: "A structure where each node holds the position of the next one, which gives the order."}
+  node:
+    name: {ja: "ノード", en: "node"}
+    definition: {ja: "連結構造や木を構成するデータの単位。", en: "A unit of data in a linked structure or a tree."}
+  traversal:
+    name: {ja: "走査", en: "traversal"}
+    definition: {ja: "データ構造の要素をある規則で順にたどること。", en: "Visiting the items of a data structure in order, following a rule."}
+  binary-search-tree:
+    name: {ja: "二分探索木", en: "binary search tree"}
+    definition: {ja: "各ノードを基準に左部分木は小さく右部分木は大きいという条件を持つ木。同値の扱いは別に決める。", en: "A tree where, for each node, everything in the left subtree is smaller and everything in the right subtree is larger. How to treat equal values is decided separately."}
+  min-heap:
+    name: {ja: "最小ヒープ", en: "min-heap"}
+    definition: {ja: "親が子以下という順序条件を持つ完全二分木。根に最小値がある。", en: "A complete binary tree where each parent is less than or equal to its children. The smallest value is at the root."}
+  complete-binary-tree:
+    name: {ja: "完全二分木", en: "complete binary tree"}
+    definition: {ja: "最後の段以外はすべて埋まり、最後の段は左から詰まっている二分木。", en: "A binary tree where every level except the last is full, and the last level is filled from the left."}
+  recursion:
+    name: {ja: "再帰", en: "recursion"}
+    definition: {ja: "関数や手続きが自分自身をより小さな問題で呼び出すこと。", en: "When a function or procedure calls itself with a smaller problem."}
+  base-case:
+    name: {ja: "基底条件", en: "base case"}
+    definition: {ja: "再帰呼び出しを追加せず、直接結果を求めて終了する条件。", en: "The condition where recursion gives the result directly and ends, without another call."}
+  graph:
+    name: {ja: "グラフ", en: "graph"}
+    definition: {ja: "頂点と辺で対象間の関係を表すデータ構造。", en: "A data structure that shows how things are connected, with vertices and edges."}
+  vertex:
+    name: {ja: "頂点", en: "vertex"}
+    definition: {ja: "グラフを構成する点。対象を表す。", en: "A point of a graph. It stands for a thing."}
+  edge:
+    name: {ja: "辺", en: "edge"}
+    definition: {ja: "グラフの頂点間の関係を表すつながり。", en: "A link that shows a relation between vertices of a graph."}
+  adjacency-matrix:
+    name: {ja: "隣接行列", en: "adjacency matrix"}
+    definition: {ja: "行と列の頂点間に辺があるか表す行列。", en: "A matrix that shows whether there is an edge between the vertex of the row and the vertex of the column."}
+  adjacency-list:
+    name: {ja: "隣接リスト", en: "adjacency list"}
+    definition: {ja: "各頂点から直接つながる頂点を列挙した表現。", en: "A way to store a graph that lists, for each vertex, the vertices it is directly linked to."}
+  graph-search:
+    name: {ja: "グラフ探索", en: "graph search"}
+    definition: {ja: "頂点と辺をたどり、到達できる頂点などを調べる処理。", en: "Following vertices and edges to find, for example, which vertices you can reach."}
+  bfs:
+    name: {ja: "幅優先探索", en: "breadth-first search"}
+    definition: {ja: "始点に近い層から順に探索する方法。キューを用いる（BFS）。", en: "A search that goes layer by layer from the start, nearest first. It uses a queue (BFS)."}
+  dfs:
+    name: {ja: "深さ優先探索", en: "depth-first search"}
+    definition: {ja: "可能な限り深い方向へ探索し、行き止まりで戻る方法。スタックを用いる（DFS）。", en: "A search that goes as deep as it can and comes back at a dead end. It uses a stack (DFS)."}
+  merge-sort:
+    name: {ja: "マージソート", en: "merge sort"}
+    definition: {ja: "整列済みの部分列を繰り返し併合して全体を整列する方法。", en: "A way to sort everything by merging sorted runs again and again."}
+  stability:
+    name: {ja: "安定性", en: "stability"}
+    definition: {ja: "整列で比較用の値が同じ要素について元の相対順序を保つ性質。", en: "In sorting, keeping items with equal values in their original order."}
+  complexity:
+    name: {ja: "計算量", en: "complexity"}
+    definition: {ja: "入力規模に対して必要な操作数や領域がどのように増えるかを表す考え方。", en: "A way to describe how the steps or the space needed grow with the size of the input."}
+  big-o:
+    name: {ja: "O記法", en: "big O notation"}
+    definition: {ja: "入力規模が大きくなるときの計算量の増え方の上界を定数倍の違いを除いて表す記法。", en: "A way to write an upper bound on how complexity grows as the input gets large, ignoring constant factors."}

@@ -2,6 +2,7 @@
 
 [講座の目次](https://kubohiroya.github.io/turbowarp-plus-guides-algorithms/talk-lessons/)
 ・[学習パス](https://kubohiroya.github.io/turbowarp-plus-guides-algorithms/learning-path.html)
+・[英語版](https://kubohiroya.github.io/turbowarp-plus-guides-algorithms/en/)
 ・[全講座一覧](https://kubohiroya.github.io/turbowarp-plus-packages/courses.html)
 
 全15単元。予想 → しくみ → 実行 → 説明の4場面で、学習者が実際のブロックを編集し、
@@ -51,6 +52,19 @@
 
 - 二分探索とバブルソートは「データ構造の観察」の画面も写します。`panel` に、写すタブ（`tab`）、選ぶ履歴の番号（`row`）、赤い枠を付ける文字（`mark`）、見出し（`label`）を書きます。画面からSVGへの写し取りは `scripts/ui-svg.mjs` です。
 
+## 英語版
+
+[英語版を開く](https://kubohiroya.github.io/turbowarp-plus-guides-algorithms/en/)
+
+英語版は、日本語の正本に `story/locales/en/` の訳を当てて作ります。`docs/en/` を直接編集しません。
+
+- `<単元ID>.yml`: 会話、実習の作品、目標、課題、図解の中の文の訳。`common.yml` は全単元で共通の訳、`course.yml` は講座名と追加ページの名前。
+- `practice/glossary.yml`: 用語索引。`practice/theory.yml`: 発展実習のページの出力とブロック作品。`practice/figures.yml`: 操作結果の図の見出しと、観察パネルのページの図。
+- `pages/`: 手書きの発展実習「計算と式の実験室」と「観察パネルの使い方」。`observation-open.png` は英語のエディターの実画面です。
+- `figures/guide/`: 英語の操作結果の図。`npm run figures:guide -- 単元ID --locale=en` が英語のエディターから作ります。コミットします。図解 `story/lessons/figures/<単元ID>.svg` の英語版は、ビルドが日本語の図の文を置き換えて作るので、置きません。
+
+どの訳にも原文 `ja` と訳文 `en` を書きます。日本語の原文を変えたのに訳を直していないと、ビルドが止まります。`npm run check:locales` は、日本語版とのブロック構造の一致、残った日本語、リンクを検査します。用語索引などこの講座だけの部分は `scripts/locales.mjs` が仕上げます。
+
 ## 教材の更新と公開
 
 - 台本・順序: `story/lessons/*.k4.yml`、`story/course.json`
@@ -67,6 +81,7 @@ Node.js 24・Python 3.12:
 ```sh
 npm ci --ignore-scripts
 npm run build
+npm run check:locales
 npm test
 ```
 
