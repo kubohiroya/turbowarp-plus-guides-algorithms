@@ -18,3 +18,5 @@ docs/talk-lessons/*.sb3
 docs/theory/*.sb3
 docs/observation-*.svg
 docs/observation-open.png
+docs/en/
+.tmp/

@@ -1,0 +1,85 @@
+strings:
+- ja: "計算量とアルゴリズムの比較"
+  en: "Complexity: comparing algorithms"
+- ja: "論理操作数と実測時間、最悪と個別入力を区別する。"
+  en: "Tell apart counted steps and measured time, and the worst case and one input."
+- ja: "計算量"
+  en: "complexity"
+- ja: "入力規模に対して必要な操作数がどのように増えるかを表す考え方。"
+  en: "A way to describe how the number of steps grows with the size of the input."
+- ja: "実習でnを8→16→32、keyを各n+1に変更して比較しよう。結果が両方0になることも確認する。"
+  en: "In the practice, change n to 8 → 16 → 32 and key to n+1 each time, and compare. Check that both results are 0."
+- ja: "入力を大きくすると違いはどうなる？"
+  en: "How does the difference change with a larger input?"
+- ja: "入力規模別に回数を比較し、時間との違い、前提条件と最悪・個別入力を説明する。"
+  en: "Compare the counts for each input size. Explain how they differ from time, what is assumed, and the worst case and one input."
+- ja: "1〜32の整列済み数列から33を二分探索する。左寄りの中央を読むと照合回数は？"
+  en: "Do a binary search for 33 in the sorted numbers 1 to 32. If you read the left of the two middle ones, how many checks are there?"
+- ja: "この入力の答えは6回。これは未発見時の例。早い位置にあれば線形が少ない場合もある。未整列入力を整列する費用、記録・描画時間、比較の前提も説明しよう。"
+  en: "The answer for this input is 6. That's when the value isn't there. If it's near the front, linear can take fewer. Explain the cost of sorting first, the time for recording and drawing, and what the comparison assumes, too."
+lines:
+  complexity-motivation-1:
+    ja: "同じ数を探すのにどちらが速いか、時間だけで決めていい？"
+    en: "To say which one finds a number faster, can I just measure the time?"
+  complexity-motivation-2:
+    ja: "まず同じ整列済み入力でキーの照合回数を数えよう。線形探索は最悪n回、二分探索は候補を半減してO(log n)回。"
+    en: "First count the key checks on the same sorted input. Linear search takes n checks at worst. Binary search halves the candidates, so it takes O(log n)."
+  complexity-feature-1:
+    ja: "n=8、キー9なら見つからないね。"
+    en: "With n=8 and key 9, it isn't there."
+  complexity-feature-2:
+    ja: "線形は8回、二分は4回のキー照合。ここでは1回の候補検査を1と数え、内部の条件式の個数とは区別する。"
+    en: "Linear takes 8 key checks and binary takes 4. Here checking one candidate counts as 1, however many conditions are inside."
+  complexity-practice-1:
+    ja: "入力を大きくすると違いはどうなる？"
+    en: "How does the difference change with a larger input?"
+  complexity-practice-2:
+    ja: "実習でnを8→16→32、keyを各n+1に変更しよう。上の「変数」を押して、線形比較と二分比較を比べよう。結果が両方0になることも確認する。"
+    en: "In the practice, change n to 8 → 16 → 32 and key to n+1 each time. Click \"Variables\" at the top and compare \"linear checks\" and \"binary checks\". Check that both results are 0."
+  complexity-guide-1-ask:
+    ja: "データの数はここ。8を16に変えて、keyも17に変えよう。二か所そろえて、見つからない条件にするよ。"
+    en: "The amount of data is here. Change 8 to 16, and key to 17. Change both, so that the value isn't there."
+  complexity-guide-1-result:
+    ja: "線形は16回、二分は5回。データが2倍になっても、二分探索は1回増えただけだ！"
+    en: "Linear takes 16 and binary takes 5. The data doubled, but binary search took only one more!"
+    figure:
+      alt: {ja: "「nを16にする」「keyを17にする」が赤い枠。線形比較は16、二分比較は5、結果はどちらも0。", en: "\"set n to 16\" and \"set key to 17\" are in red frames. There are 16 linear checks and 5 binary checks, and both results are 0."}
+      caption: {ja: "16個から探したとき", en: "Searching 16 items"}
+  complexity-guide-2-ask:
+    ja: "では、いつも二分探索が少ないのかな？ nを8、keyを1にして確かめよう。"
+    en: "So does binary search always take fewer? Set n to 8 and key to 1 to find out."
+  complexity-guide-2-result:
+    ja: "線形は1回、二分は3回。先頭にあるときは線形のほうが少ない！ どこにあるかで変わるから、条件をそろえて比べるんだね。"
+    en: "Linear takes 1 and binary takes 3. When it's at the front, linear takes fewer! It depends on where the value is, so compare under the same conditions."
+    figure:
+      alt: {ja: "「keyを1にする」が赤い枠。線形比較は1、二分比較は3、結果はどちらも1。", en: "\"set key to 1\" is in a red frame. There is 1 linear check and there are 3 binary checks, and both results are 1."}
+      caption: {ja: "先頭の値を探したとき", en: "Looking for the first value"}
+  complexity-more-1:
+    ja: "線形8、16、32回。二分4、5、6回。"
+    en: "Linear: 8, 16, 32. Binary: 4, 5, 6."
+    figure:
+      alt: {ja: "値が見つからないときの比較回数。nが8、16、32のとき、線形探索は8、16、32回、二分探索は4、5、6回。", en: "The number of comparisons when the value isn't there. For n of 8, 16 and 32, linear search takes 8, 16 and 32, and binary search takes 4, 5 and 6."}
+      caption: {ja: "見つからないときの比較回数", en: "Comparisons when the value isn't there"}
+  complexity-more-2:
+    ja: "これは未発見時の例。早い位置にあれば線形が少ない場合もある。未整列入力を整列する費用、記録・描画時間、比較の前提も説明しよう。"
+    en: "That's when the value isn't there. If it's near the front, linear can take fewer. Explain the cost of sorting first, the time for recording and drawing, and what the comparison assumes, too."
+figures:
+  figures/complexity.svg:
+    - ja: "見つからないときの比較回数"
+      en: "Comparisons when the value isn't there"
+    - ja: "8回"
+      en: "8"
+    - ja: "4回"
+      en: "4"
+    - ja: "16回"
+      en: "16"
+    - ja: "5回"
+      en: "5"
+    - ja: "32回"
+      en: "32"
+    - ja: "6回"
+      en: "6"
+    - ja: "線形探索"
+      en: "Linear search"
+    - ja: "二分探索（整列済みが前提）"
+      en: "Binary search (sorted data)"

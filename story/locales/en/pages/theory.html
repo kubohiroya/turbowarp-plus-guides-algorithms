@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab for calculation and expressions | Pura and Moko</title>
+<style>
+body{margin:0;background:#eff5f6;color:#15314c;font:1rem/1.8 system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:1760px;margin:auto;padding:1rem}
+section,header{background:white;border-radius:1rem;padding:clamp(1rem,4vw,2rem);margin:1rem 0}
+h1,h2{line-height:1.4;margin-top:0}a,summary{color:#075793}
+button,.go{display:inline-block;background:#155971;color:white;border:0;border-radius:.4rem;padding:.5rem 1rem;cursor:pointer}
+select,input,button{box-sizing:border-box;font:inherit;max-width:100%;margin:.4rem 0}
+input{width:100%}output{display:block;background:#102f49;color:#c5f9e4;padding:1rem;white-space:pre-wrap;margin:1rem 0}
+summary{cursor:pointer;font-weight:bold}b{color:#09685e}details{border-left:4px solid #d09833;padding-left:1rem}
+</style><script type="module" src="theory/lab.mjs"></script></head>
+<body><main>
+<header><p><a href="talk-lessons/index.html">Algorithms and Data Structures</a> / Extra practice</p>
+<h1>Lab for calculation and expressions</h1>
+<p>For after units 11, 14 and 15. Each time, write down one difference between your prediction and the result, and explain it to a partner with your reasons.</p>
+<nav><a href="#stairs">01 Stairs</a> <a href="#dfa">02 Signals</a> <a href="#expr">03 Expressions</a> <a href="#blocks">04 Blocks</a></nav></header>
+<section id="stairs"><h2>01 8 steps: how many ways?</h2>
+<p><b>Moko</b> I go up 1 or 2 steps at a time. If I split the ways by the last move, do I miss any?<br>
+<b>Pura</b> For 0 steps there is 1 way: don't move. Draw 3 steps on paper, then predict what grows, and how much, between 8 and 16 steps.</p>
+<label>Steps <select id="n"></select></label> <button>Count in 3 ways</button>
+<output>The left end of the table is 0 steps. The visits of the recursion show how many times each step was worked out.</output>
+<p>Divide and conquer can reuse the answer for one half, unlike the two halves of a merge sort. Multiply by the matrix Q = [[1,1],[1,0]], and the two numbers (a,b) in a column become (a+b,a). Read the top left of Q to the power n.</p>
+<details><summary>Sample answer: why the 3 agree, and their complexity</summary>
+<p>The ways that end with 1 step and those that end with 2 steps don't overlap, and together they cover everything. W(0)=W(1)=1, and after that W(n)=W(n−1)+W(n−2). If the smaller steps are right, then this sum makes the next step right too, both in the recursion and in the dynamic programming that fills the table. For 8 steps there are 34 ways.</p>
+<p>The first column of the identity matrix is (1,0). Multiply by Q once and you get (1,1). After that the same rule gives (W(n),W(n−1)). If n=2k, work out Q to the power k once and square it. If n is odd, multiply by Q once more.</p>
+<p>Say that each arithmetic operation takes constant time. In plain recursion the calls grow in the same way, so the time is exponential and the stack is O(n). The table takes O(n) time and space. The matrix halves the exponent, so the time and the stack are O(log n) (n≥2). One matrix product has 8 multiplications and 4 additions, so you can't compare the speed by the counts shown here alone. If you want every step, choose the table. If you only want the last one, choose the matrix, or keep just the last two terms.</p></details></section>
+<section id="dfa"><h2>02 How much of the signal do you remember?</h2>
+<p><b>Pura</b> The door opens if the number of 1s is even. Does it open for an empty signal too?<br>
+<b>Moko</b> Start at even. 1 switches between even and odd, and 0 doesn't move. Let's try 101, 1011, an empty box and 102.</p>
+<label>Signal (0s and 1s)<input id="bits" value="101" maxlength="40"></label><button>Follow the states</button><output>Accepted if it ends at even.</output>
+<details><summary>Sample answer: the limit of states, and the halting problem</summary>
+<p>An empty string has 0 ones. After each character, the state matches whether the number of 1s is even or odd, so 101 and the empty string are accepted, and 1011 is rejected. 102 breaks the input rule.</p>
+<p>What about strings with n a's followed by exactly n b's? With m states, two of the moments after reading 0 to m a's are in the same state. Add as many b's as the shorter one has: only one of them should be accepted, but the machine can't tell them apart. A finite automaton can't do it, but a machine with memory that checks the order and counts can.</p>
+<p>Suppose there is an H that always answers correctly whether any program stops on any input. Let D(p) loop forever if H(p,p) predicts a stop, and stop otherwise. Give D its own code, and either prediction is a contradiction. So a universal halting checker doesn't exist. You can still prove that one particular program stops, and running out of time alone doesn't prove that it never stops.</p></details></section>
+<section id="expr"><h2>03 Where did the expression go wrong?</h2>
+<p><b>Moko</b> There are two x's with the same name. Is it still 5 outside the inner parentheses?<br>
+<b>Pura</b> Predict the last x, then read the order of lookups in example 2. At which stage do examples 3 to 7 stop?</p>
+<label>Example <select id="cases"></select></label>
+<label>Edit and try an expression<input id="source" maxlength="160" autocomplete="off" spellcheck="false"></label>
+<button>Follow it from tokens to the answer</button><output>In each pair of parentheses of the syntax tree, the first is the parent and the rest are its children.</output>
+<p>An expression is "let name = expression in expression" or a sum. A sum joins products with +, and a product joins terms with * or /, from the left. A term is a whole number (digits 0 to 9), true, false, a name in small letters, or an expression in parentheses. let, in, true and false are reserved words. Numbers are JavaScript double precision, so they can be rounded.</p>
+<details><summary>Sample answer: point out what to fix</summary>
+<p>In example 1 the multiplication comes first, so it's 14. In example 2, the inside doubles 5, and adding the outer 2 makes 12. A name bound with let can be used only in the body after in. Example 3 passes the type check and then divides by zero. The @ in example 4 is a lexical error, the missing closing parenthesis in example 5 is a syntax error, the x in example 6 is a name error and the true in example 7 is a type error. Fix one place in each and run it again.</p></details></section>
+<section id="blocks"><h2>04 Do blocks give the same result?</h2>
+<p><b>Pura</b> Which hole of the addition does the multiplication go into?<br>
+<b>Moko</b> Predict the answer when example 1 becomes (2 + 3) * 4, too, and try it in both.</p>
+<a class="go" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-algorithms%2Fen%2Ftheory%2Fexamples.sb3" target="_blank" rel="noopener">Open in the public editor ↗</a> <a href="theory/examples.sb3">Save the project</a>
+<p>Choose the stage and look at how the blocks are nested. Open the run view, press the green flag, then press the number keys 1 to 4 in order and write down "answer". 1 to 3 are the first examples of the expressions above, and 4 is the 8 steps. What you edit isn't synced automatically.</p>
+<details><summary>Sample answer: why you need variables and branches</summary>
+<p>1 is 14 (20 when rearranged), 2 is 12, 3 is "Division by zero" and 4 is 34. In 2, separate variables stand for the inner and the outer x. In 3, it checks the denominator before dividing, to follow the rule of this lab. In 4, "previous" and "next" are always neighboring terms, and after 7 updates "next" is step 8. It doesn't keep the whole table, so the extra space is O(1).</p></details>
+<p>Go on to the <a href="https://kubohiroya.github.io/turbowarp-plus-guides-functions/map/" hreflang="ja">practice with functions (Japanese)</a>. Real named functions pass arguments and results as JSON, and runtime-expression checks conditions while the project runs. The small language on this page is separate. It doesn't run a Kamishibai script or the expressions of a real project.</p></section>
+</main></body></html>

@@ -1,0 +1,75 @@
+strings:
+- ja: "配列とリスト"
+  en: "Arrays and lists"
+- ja: "挿入で要素の位置が変わることを説明する。"
+  en: "Explain how inserting an item changes positions."
+- ja: "配列"
+  en: "array"
+- ja: "添字を指定して要素を取り出す順序付きの構造。"
+  en: "An ordered structure where you get an item by its index."
+- ja: "実習を実行して数列、長さ、2番目を確認。削除位置を4から3に変えて予想と照らし合わせよう。"
+  en: "Run the practice and check the numbers, the length and item 2. Change the position to delete from 4 to 3 and compare with your prediction."
+- ja: "削除する位置を間違えるとどうなるかな。"
+  en: "What happens if you delete the wrong position?"
+- ja: "挿入・削除前後の位置と値を表で示し、添字の始点を区別する。"
+  en: "Show the positions and values before and after inserting and deleting in a table. Say where the index starts."
+- ja: "10、20、30の2番目に15を挿入し、4番目を削除。残る長さは？"
+  en: "Insert 15 at position 2 of 10, 20, 30, then delete position 4. What length is left?"
+- ja: "この入力の答えは3個。同じ値が2個あっても位置は別。固定長の配列と長さを変えられるリストも区別しよう。"
+  en: "The answer for this input is 3. Two equal values still have different positions. Also tell apart an array of fixed length and a list whose length can change."
+lines:
+  arrays-motivation-1:
+    ja: "買い物リストの2番目に品物を追加したら、元の2番目はどこへ？"
+    en: "If I put something second on my shopping list, where does the old second one go?"
+  arrays-motivation-2:
+    ja: "順序のあるデータでは位置が大切。Scratchのリストは1番から、JSON配列では0番から数える。"
+    en: "In ordered data, the position matters. A Scratch list counts from 1, and a JSON array counts from 0."
+  arrays-feature-1:
+    ja: "値と位置は違うんだね。"
+    en: "So a value and its position are different things."
+  arrays-feature-2:
+    ja: "10、20、30の2番目に15を挿入すると10、15、20、30になる。末尾を削除すれば10、15、20だよ。"
+    en: "Insert 15 at position 2 of 10, 20, 30 and you get 10, 15, 20, 30. Delete the last one and you have 10, 15, 20."
+    figure:
+      alt: {ja: "10、20、30の2番目に15を入れると、20と30の位置が一つずつ後ろへずれる。4番目を削除すると30だけが消え、10、15、20が残る。", en: "Putting 15 at position 2 of 10, 20, 30 moves 20 and 30 one place back. Deleting position 4 removes only 30 and leaves 10, 15, 20."}
+      caption: {ja: "途中に入れると、後ろの位置がずれる", en: "Inserting in the middle moves the rest"}
+  arrays-practice-1:
+    ja: "削除する位置を間違えるとどうなるかな。"
+    en: "What happens if you delete the wrong position?"
+  arrays-practice-2:
+    ja: "実習を実行し、上の「変数」を押して数列、長さ、2番目を確認。削除位置を4から3に変えて予想と照らし合わせよう。"
+    en: "Run the practice. Click \"Variables\" at the top and check the numbers, the length and item 2. Change the position to delete from 4 to 3 and compare with your prediction."
+  arrays-guide-1-ask:
+    ja: "削除する位置を、ここで4から3に変えて実行しよう。"
+    en: "Change the position to delete here, from 4 to 3, and run it."
+  arrays-guide-1-result:
+    ja: "残ってほしかった20が消えて、30が残った。長さは同じ3だから、中身まで見ないと間違いに気づけないね。"
+    en: "The 20 that I wanted to keep is gone, and 30 is still there. The length is still 3, so you only notice if you look inside."
+    figure:
+      alt: {ja: "「数列の3番目を削除する」が赤い枠。数列は10、15、30、長さは3。", en: "\"delete 3 of numbers\" is in a red frame. The numbers are 10, 15, 30 and the length is 3."}
+      caption: {ja: "削除位置を3に変えた後", en: "After changing the deleted position to 3"}
+  arrays-guide-2-ask:
+    ja: "削除を4に戻して、今度は15を入れる位置を2から1に変えよう。後ろの値はどう動くかな？"
+    en: "Set the delete back to 4. Now change where 15 goes in, from 2 to 1. How do the other values move?"
+  arrays-guide-2-result:
+    ja: "15が先頭に入って、10も20も一つずつ後ろへずれた。だから「2番目」は10になったよ。"
+    en: "15 went in first, and 10 and 20 each moved one place back. So item 2 is now 10."
+    figure:
+      alt: {ja: "「15を数列の1番目に挿入する」が赤い枠。数列は15、10、20、2番目は10。", en: "\"insert 15 at 1 of numbers\" is in a red frame. The numbers are 15, 10, 20 and item 2 is 10."}
+      caption: {ja: "挿入位置を1に変えた後", en: "After changing the insert position to 1"}
+  arrays-more-1:
+    ja: "元の30ではなく20が消えるね。"
+    en: "The 20 goes away instead of the 30."
+  arrays-more-2:
+    ja: "同じ値が2個あっても位置は別。固定長の配列と長さを変えられるリストも区別しよう。"
+    en: "Two equal values still have different positions. Also tell apart an array of fixed length and a list whose length can change."
+figures:
+  figures/arrays.svg:
+    - ja: "途中に入れると、後ろの位置がずれる"
+      en: "Inserting in the middle moves the rest"
+    - ja: "最初"
+      en: "At first"
+    - ja: "2番目に15を挿入"
+      en: "Insert 15 at 2"
+    - ja: "4番目を削除"
+      en: "Delete item 4"

@@ -1,0 +1,85 @@
+strings:
+- ja: "線形探索"
+  en: "Linear search"
+- ja: "発見時・未発見時の比較回数を求める。"
+  en: "Find the number of comparisons when the value is there and when it isn't."
+- ja: "先頭から順に目的値と照合する探索。"
+  en: "A search that compares each item with the target, in order from the start."
+- ja: "実習を実行し、keyの初期値を9から8へ変更して再実行。結果と比較回数を比較しよう。"
+  en: "Run the practice. Change the starting value of key from 9 to 8 and run it again. Compare the result and the comparisons."
+- ja: "探す値を変えて試せる？"
+  en: "Can I try another value to look for?"
+- ja: "発見・未発見・空の入力について、停止条件と比較回数を説明する。"
+  en: "Explain the stop condition and the number of comparisons for a value that is there, one that isn't, and an empty input."
+- ja: "7、2、9、4の中に8はない。比較回数は？"
+  en: "8 isn't in 7, 2, 9, 4. How many comparisons does it take?"
+- ja: "この入力の答えは4回。同じ9が複数あると最初の位置を返す。順序は前提にしないが、最悪でn回必要だよ。"
+  en: "The answer for this input is 4. If there are several 9s, it returns the first position. The order doesn't matter, but in the worst case it takes n comparisons."
+- ja: "完成例の実習コードを隠し、空のスプライトで線形探索を組み立てよう。重複値・空リスト・未発見でも動作するか確かめてから、完成例と比較する。"
+  en: "Hide the finished code and build a linear search in an empty sprite. Make sure it works with repeated values, an empty list and a value that isn't there. Then compare it with the finished one."
+- ja: "未発見は0、最初の一致の位置を返し、比較回数を数える。独力実装か完成例の変更かを区別して記録する。"
+  en: "It returns 0 when the value isn't there and the first matching position when it is, and it counts the comparisons. Record whether you built it yourself or changed the finished one."
+lines:
+  linear-search-motivation-1:
+    ja: "7、2、9、4から9を見つけたい。並べ替えずに探せる？"
+    en: "I want to find 9 in 7, 2, 9, 4. Can I do it without sorting?"
+  linear-search-motivation-2:
+    ja: "先頭から順番に目的値と比べる。見つかったらその位置を返し、末尾まで見つからなければ0を返す約束にしよう。"
+    en: "Compare with the target in order from the start. If you find it, return its position. If you reach the end without it, return 0. That's our rule."
+  linear-search-feature-1:
+    ja: "9なら3回かな。"
+    en: "For 9, is it 3 comparisons?"
+  linear-search-feature-2:
+    ja: "そう。毎回iを1増やす。結果が0でiが長さ以下の間だけ比べれば、空のリストにも対応できる。"
+    en: "Right. Raise i by 1 each time. Compare only while the result is 0 and i is within the length, and it works for an empty list too."
+    figure:
+      alt: {ja: "7、2、9、4を先頭から比べる。1回目の7、2回目の2は違い、3回目に位置3の9が見つかる。4は調べない。", en: "Compare 7, 2, 9, 4 from the start. The first, 7, and the second, 2, are different. The third finds 9 at position 3. It never checks 4."}
+      caption: {ja: "先頭から順に、9と比べる", en: "Compare with 9 in order from the start"}
+  linear-search-practice-1:
+    ja: "探す値を変えて試せる？"
+    en: "Can I try another value to look for?"
+  linear-search-practice-2:
+    ja: "実習を実行し、keyの初期値を9から8へ変更して再実行。上の「変数」を押して、結果と比較回数がどう変わったか見よう。"
+    en: "Run the practice. Change the starting value of key from 9 to 8 and run it again. Click \"Variables\" at the top to see how the result and the comparisons changed."
+  linear-search-guide-1-ask:
+    ja: "探す値はここ。9を8に変えて、もう一度実行しよう。"
+    en: "The value to look for is here. Change 9 to 8 and run it again."
+  linear-search-guide-1-result:
+    ja: "結果は0、比較は4回。末尾まで全部比べて、やっと「ない」と分かるんだね。"
+    en: "The result is 0 after 4 comparisons. You have to compare all the way to the end to know that it isn't there."
+    figure:
+      alt: {ja: "「keyを8にする」が赤い枠。結果は0、比較回数は4。", en: "\"set key to 8\" is in a red frame. The result is 0 and there are 4 comparisons."}
+      caption: {ja: "8を探したとき", en: "Looking for 8"}
+  linear-search-guide-2-ask:
+    ja: "keyを9に戻して、数列の2番目の2も9に変えてみよう。9が二つあるとき、どちらの位置が返る？"
+    en: "Set key back to 9, and change the second number, 2, to 9 as well. With two 9s, which position comes back?"
+  linear-search-guide-2-result:
+    ja: "結果は2。最初に見つけた9で止まるから、3番目の9とは比べていないよ。比較も2回だ。"
+    en: "The result is 2. It stops at the first 9 that it finds, so it never compares the 9 in position 3. That's only 2 comparisons."
+    figure:
+      alt: {ja: "数列は7、9、9、4。結果は2、比較回数は2。", en: "The numbers are 7, 9, 9, 4. The result is 2 and there are 2 comparisons."}
+      caption: {ja: "同じ値が二つあるとき", en: "When the same value is there twice"}
+  linear-search-more-1:
+    ja: "9なら位置3・3回、8なら0・4回だね。"
+    en: "For 9 it's position 3 in 3 comparisons. For 8 it's 0 in 4."
+  linear-search-more-2:
+    ja: "同じ9が複数あると最初の位置を返す。順序は前提にしないが、最悪でn回必要だよ。"
+    en: "If there are several 9s, it returns the first position. The order doesn't matter, but in the worst case it takes n comparisons."
+figures:
+  figures/linear-search.svg:
+    - ja: "先頭から順に、9と比べる"
+      en: "Compare with 9 in order from the start"
+    - ja: "1回目"
+      en: "1st"
+    - ja: "違う"
+      en: "different"
+    - ja: "2回目"
+      en: "2nd"
+    - ja: "3回目"
+      en: "3rd"
+    - ja: "同じ"
+      en: "same"
+    - ja: "調べない"
+      en: "not checked"
+    - ja: "見つけた位置 3 を返す。末尾まで無ければ 0"
+      en: "Returns the position found, 3, or 0 if it isn't there"

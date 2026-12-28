@@ -1,0 +1,87 @@
+strings:
+- ja: "アルゴリズムとは？"
+  en: "What is an algorithm?"
+- ja: "順番・条件・繰り返しを分けて合計を説明する。"
+  en: "Explain the total by separating order, conditions and repetition."
+- ja: "アルゴリズム"
+  en: "algorithm"
+- ja: "入力から結果を求める有限の明確な手順。"
+  en: "A finite, clear set of steps that turns an input into a result."
+- ja: "「実習スタートを送る」をクリック。合計と加算回数を見たら、末尾に5を追加する入力ブロックを作って再実行しよう。"
+  en: "Click \"broadcast Start practice\". Look at the total and the number of additions, then add an input block that puts 5 at the end and run it again."
+- ja: "最初に3、1、4を足すとどんな途中経過になるかな。"
+  en: "If you start by adding 3, 1 and 4, what totals do you get along the way?"
+- ja: "入力、初期値、繰返し回数、停止条件を説明し、空入力も確かめる。"
+  en: "Explain the input, the starting values, the number of repeats and the stop condition. Check an empty input too."
+- ja: "3、1、4を1個ずつ加算すると加算回数は？"
+  en: "You add 3, 1 and 4 one at a time. How many additions are there?"
+- ja: "この入力の答えは3回。最初の合計を0から1に変えたらどうなる？ 初期化の意味を説明しよう。"
+  en: "The answer for this input is 3. What if the total starts at 1 instead of 0? Explain why the starting value matters."
+lines:
+  algorithm-motivation-1:
+    ja: "3、1、4の合計をプラに頼むよ。いつまで足せばいいの？"
+    en: "I'll ask Pura to add up 3, 1 and 4. When do you stop adding?"
+  algorithm-motivation-2:
+    ja: "最初の合計を0にし、数列の先頭から1個ずつ足そう。何個処理したかも数える。"
+    en: "Set the total to 0 first, then add one number at a time from the start of the list. Count how many you've added, too."
+  algorithm-feature-1:
+    ja: "どんな値でも同じ手順で合計できるの？"
+    en: "Do the same steps give the total for any numbers?"
+  algorithm-feature-2:
+    ja: "各回の後、合計はそこまでの値の和。数列の長さだけ繰り返せば停止する。空の数列なら0だよ。"
+    en: "After each round, the total is the sum so far. Repeat as many times as the length of the list, and it stops. For an empty list the total is 0."
+  algorithm-practice-1:
+    ja: "最初に3、1、4を足すとどんな途中経過になるかな。"
+    en: "If you start by adding 3, 1 and 4, what totals do you get along the way?"
+  algorithm-practice-2:
+    ja: "「実習スタートを送る」をクリック。上の「変数」を押して合計と加算回数を見たら、末尾に5を追加する入力ブロックを作って再実行しよう。"
+    en: "Click \"broadcast Start practice\". Click \"Variables\" at the top to see the total and the additions. Then make an input block that adds 5 at the end, and run it again."
+  algorithm-guide-1-ask:
+    ja: "5を足してみよう。ここの「数列に4を追加する」を複製して、すぐ下につなぎ、値を5に変えてね。「実習スタートを送る」でもう一度実行だよ。"
+    en: "Let's add 5. Duplicate \"add 4 to numbers\" here, join it just below, and change the value to 5. Run it again with \"broadcast Start practice\"."
+  algorithm-guide-1-result:
+    ja: "数列は4個、合計は13、加算は4回。繰り返しの回数は直していないのに、数列の長さに合わせて増えたね。"
+    en: "There are 4 numbers, the total is 13 and there are 4 additions. I didn't change the repeat count, but it grew with the length of the list."
+    figure:
+      alt: {ja: "「数列に5を追加する」が赤い枠で足されている。数列は3、1、4、5、合計は13、加算回数は4。", en: "\"add 5 to numbers\" has been added, in a red frame. The numbers are 3, 1, 4, 5, the total is 13 and there are 4 additions."}
+      caption: {ja: "5を追加した後のブロックと結果", en: "The blocks and the result after adding 5"}
+  algorithm-guide-2-ask:
+    ja: "間違えやすいのがここ。iを1増やすこのブロックを外すと、どうなると思う？"
+    en: "Here's an easy mistake. What happens if you take out this block, the one that raises i by 1?"
+  algorithm-guide-2-result:
+    ja: "加算回数は3で正しそうなのに、合計は9。ずっと1番目の3だけを足していたんだ。回数だけ見ても気づけないね。"
+    en: "It says 3 additions, which looks right, but the total is 9. It added the first number, 3, every time. The count alone doesn't show the mistake."
+    figure:
+      alt: {ja: "繰り返しの中に「iをi＋1にする」がない。数列は3、1、4なのに、合計は9、加算回数は3。", en: "The repeat has no \"set i to i + 1\". The numbers are 3, 1, 4, but the total is 9 and there are 3 additions."}
+      caption: {ja: "iを増やし忘れた場合", en: "When i is never raised"}
+  algorithm-more-1:
+    ja: "合計8、加算3回。5を足すと13になるね。"
+    en: "The total is 8 with 3 additions. Adding 5 makes 13."
+    figure:
+      alt: {ja: "合計は0から始まり、3を足して3、1を足して4、4を足して8になる。数列の長さと同じ3回で止まる。", en: "The total starts at 0. Adding 3 makes 3, adding 1 makes 4 and adding 4 makes 8. It stops after 3 rounds, the length of the list."}
+      caption: {ja: "合計は、そこまでの値の和", en: "The total is the sum so far"}
+  algorithm-more-2:
+    ja: "最初の合計を0から1に変えたらどうなる？ 初期化の意味を説明しよう。"
+    en: "What if the total starts at 1 instead of 0? Explain why the starting value matters."
+figures:
+  figures/algorithm.svg:
+    - ja: "合計は、そこまでの値の和"
+      en: "The total is the sum so far"
+    - ja: "開始"
+      en: "Start"
+    - ja: "合計を0にする"
+      en: "Total is 0"
+    - ja: "1回目"
+      en: "Round 1"
+    - ja: "3 を足す"
+      en: "Add 3"
+    - ja: "2回目"
+      en: "Round 2"
+    - ja: "1 を足す"
+      en: "Add 1"
+    - ja: "3回目"
+      en: "Round 3"
+    - ja: "4 を足す"
+      en: "Add 4"
+    - ja: "数列 3、1、4 の長さと同じ3回で止まる"
+      en: "It stops after 3 rounds, the length of 3, 1, 4"

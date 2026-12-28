@@ -1,0 +1,85 @@
+strings:
+- ja: "二分探索木"
+  en: "Binary search tree"
+- ja: "全子孫に対する順序条件を説明する。"
+  en: "Explain the order rule for all descendants."
+- ja: "各ノードの左部分木は小さく、右部分木は大きいという条件を持つ木。"
+  en: "A tree where, for each node, everything in the left subtree is smaller and everything in the right subtree is larger."
+- ja: "実習を実行し、経路と結果の位置を確認。keyを7に変えて未発見の経路も試そう。"
+  en: "Run the practice and check the path and the position in the result. Change key to 7 and try the path for a value that isn't there."
+- ja: "6までの経路を予想したよ。"
+  en: "I've predicted the path to 6."
+- ja: "整列配列との違い、未発見時の停止、木全体の順序条件を説明する。"
+  en: "Explain how it differs from a sorted array, when it stops if the value isn't there, and the order rule for the whole tree."
+- ja: "8を根、左に4、4の右に6。6を探すために訪れるノード数は？"
+  en: "The root is 8, 4 is on its left, and 6 is to the right of 4. How many nodes do you visit to find 6?"
+- ja: "この入力の答えは3個。木が片側に偏ると線形探索に近くなる。木の高さを比較しよう。等しい値の扱いは実装時に決める。"
+  en: "The answer for this input is 3. If the tree leans to one side, it's almost a linear search. Compare the heights of trees. You decide how to treat equal values when you build it."
+- ja: "完成例と違う小さな二分探索木を、値・左・右の3リストで構成する。根の位置と大小条件を記録し、存在する値・しない値の探索経路を比較しよう。"
+  en: "Make a small binary search tree that differs from the finished one, with the 3 lists value, left and right. Record the position of the root and the order rule, and compare the search paths for a value that is there and one that isn't."
+- ja: "全子孫に対する大小条件、子がない場合の停止を説明し、手作業で作った木と実行結果を示す。"
+  en: "Explain the order rule for all descendants and stopping when there is no child. Show the tree you made by hand and the result of the run."
+lines:
+  tree-motivation-1:
+    ja: "8から始まる木で6を見つけるには？"
+    en: "How do I find 6 in a tree that starts at 8?"
+  tree-motivation-2:
+    ja: "ノードを値・左・右の3リストで表す。根は位置1の8、左に4、右に12、4の右に6。"
+    en: "We store the nodes in 3 lists: value, left and right. The root is 8 at position 1. On its left is 4, on its right 12, and to the right of 4 is 6."
+  tree-feature-1:
+    ja: "今の値と比べて小さければ左だね。"
+    en: "If the target is smaller than this value, go left."
+  tree-feature-2:
+    ja: "大きければ右。等しければ発見。0は子がないという印。全子孫の範囲がこの規則に合う必要がある。"
+    en: "If it's larger, go right. If it's equal, you've found it. 0 means there is no child. The rule has to hold for all descendants."
+    figure:
+      alt: {ja: "根の8の左に4、右に12。4の左に2、右に6がある二分探索木。右の表は、位置1から5の値と、左の子・右の子の位置を示す。0は子がない。", en: "A binary search tree with the root 8, 4 on its left and 12 on its right. 4 has 2 on its left and 6 on its right. The table on the right shows the values at positions 1 to 5 and the positions of their left and right children. 0 means no child."}
+      caption: {ja: "左は小さく、右は大きい", en: "Smaller to the left, larger to the right"}
+  tree-practice-1:
+    ja: "6までの経路を予想したよ。"
+    en: "I've predicted the path to 6."
+  tree-practice-2:
+    ja: "実習を実行し、上の「変数」を押して経路と結果の位置を確認。keyを7に変えて未発見の経路も試そう。"
+    en: "Run the practice, click \"Variables\" at the top and check the path and the position in the result. Change key to 7 and try the path for a value that isn't there."
+  tree-guide-1-ask:
+    ja: "探す値はここ。6を7に変えて実行しよう。"
+    en: "The value to look for is here. Change 6 to 7 and run it."
+  tree-guide-1-result:
+    ja: "経路は6のときと同じ8、4、6。その右に子がないから、結果は0。「ない」と分かるまでに比べたのも3回だけだ。"
+    en: "The path is 8, 4, 6, the same as for 6. 6 has no right child, so the result is 0. It took only 3 comparisons to know that it isn't there."
+    figure:
+      alt: {ja: "「keyを7にする」が赤い枠。経路は8、4、6、結果は0。", en: "\"set key to 7\" is in a red frame. The path is 8, 4, 6 and the result is 0."}
+      caption: {ja: "7を探したとき", en: "Looking for 7"}
+  tree-guide-2-ask:
+    ja: "規則を破るとどうなるか試そう。値の最後の6を9に変えて、keyも9にしてね。9は8の左側にいることになるよ。"
+    en: "Let's break the rule and see. Change the last value, 6, to 9, and set key to 9 too. Now 9 is on the left side of 8."
+  tree-guide-2-result:
+    ja: "9は確かにあるのに、結果は0！ 8より大きいから右へ進んで、左側は見に行かないんだ。規則を守ることが前提なんだね。"
+    en: "9 is really there, but the result is 0! It's larger than 8, so the search goes right and never looks on the left. It only works if the rule holds."
+    figure:
+      alt: {ja: "値の5番目が9に変わり、keyも9。経路は8、12、結果は0。", en: "The fifth value is now 9, and key is 9 too. The path is 8, 12 and the result is 0."}
+      caption: {ja: "規則を破った木で9を探す", en: "Looking for 9 in a tree that breaks the rule"}
+  tree-more-1:
+    ja: "経路8、4、6、結果は位置5だ。"
+    en: "The path is 8, 4, 6 and the result is position 5."
+  tree-more-2:
+    ja: "木が片側に偏ると線形探索に近くなる。木の高さを比較しよう。等しい値の扱いは実装時に決める。"
+    en: "If the tree leans to one side, it's almost a linear search. Compare the heights of trees. You decide how to treat equal values when you build it."
+figures:
+  figures/tree.svg:
+    - ja: "左は小さく、右は大きい"
+      en: "Smaller to the left, larger to the right"
+    - ja: "小さい"
+      en: "smaller"
+    - ja: "大きい"
+      en: "larger"
+    - ja: "位置"
+      en: "pos."
+    - ja: "値"
+      en: "value"
+    - ja: "左"
+      en: "left"
+    - ja: "右"
+      en: "right"
+    - ja: "左・右は子の位置。0は子がない"
+      en: "left, right: child positions. 0: none"
