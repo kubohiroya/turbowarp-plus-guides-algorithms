@@ -23,50 +23,50 @@ strings:
   en: "Show the 2 matching items you changed, the rule for taking candidates, the visit order and the vertices reached. Record whether you built it yourself or used the finished one."
 lines:
   graph-search-motivation-1:
-    ja: "同じグラフでも調べる順番は一つだけ？"
-    en: "On the same graph, is there only one order to search?"
+    ja: "迷路でお菓子を探すとき、右から行くか左から行くか迷うよね。同じグラフでも、調べる順番って一つだけ？"
+    en: "When you hunt for snacks in a maze, do you go right or left first? On the same graph, is there only one order to search?"
   graph-search-motivation-2:
-    ja: "幅優先探索はキュー、深さ優先探索はスタックを使う。頂点1から始め、BFSでは候補に追加した時点、DFSでは候補から取り出した時点で発見済みにする。"
-    en: "Breadth-first search uses a queue, and depth-first search uses a stack. Start at vertex 1. BFS marks a vertex as found when it's added to the candidates, and DFS when it's taken out."
+    ja: "いいえ、代表的なものが二つあります。幅優先探索はキュー、深さ優先探索はスタックを使います。頂点1から始め、BFSでは候補に追加した時点、DFSでは候補から取り出した時点で発見済みにします。"
+    en: "No, there are two well-known ones. Breadth-first search uses a queue, and depth-first search uses a stack. Start at vertex 1. BFS marks a vertex as found when it is added to the candidates, and DFS when it is taken out."
   graph-search-feature-1:
-    ja: "閉路があっても終わるかな。"
-    en: "Does it end even if there's a loop?"
+    ja: "閉路があったら、ぐるぐる回って帰ってこられなくない？ ちゃんと終わるの？"
+    en: "If there's a loop, won't it go round and round forever? Does it really end?"
   graph-search-feature-2:
-    ja: "BFSは発見済みを再追加しない。DFSでは候補の重複があっても発見済みの取り出しを飛ばす。どちらも各頂点の隣接点を高々1回展開する。"
-    en: "BFS never adds a found vertex again. DFS may have the same candidate twice, but it skips one that is already found. Both expand the neighbors of each vertex at most once."
+    ja: "終わりますよ。BFSは発見済みを再追加しません。DFSでは候補の重複があっても、発見済みの取り出しを飛ばします。どちらも各頂点の隣接点を高々1回展開するだけです。"
+    en: "It does. BFS never adds a found vertex again. DFS may have the same candidate twice, but it skips one that is already found. Both expand the neighbors of each vertex at most once."
   graph-search-practice-1:
-    ja: "まずBFSの訪問順を予想してみるよ。"
-    en: "First I'll predict the visit order of BFS."
+    ja: "じゃあ、まずBFSの訪問順を予想してみる。近いとこから順番かな。"
+    en: "OK, first I'll predict the visit order of BFS. Nearest ones first, maybe?"
   graph-search-practice-2:
-    ja: "実習を実行し、上の「変数」を押して訪問順を確認。方式の初期値BFSをDFSに変えて実行し、同じ到達集合か照合する。"
-    en: "Run the practice, click \"Variables\" at the top and check the visit order. Change the starting value of method from BFS to DFS, run it, and check that it reaches the same vertices."
+    ja: "実習を実行し、上の「変数」を押して訪問順を確認してください。次に、方式の初期値BFSをDFSに変えて実行し、同じ到達集合か照合しましょう。"
+    en: "Please run the practice, click \"Variables\" at the top and check the visit order. Then change the starting value of method from BFS to DFS, run it, and check that it reaches the same vertices."
   graph-search-guide-1-ask:
-    ja: "探し方を決めるのはここ。BFSをDFSに変えて実行しよう。"
-    en: "This decides how to search. Change BFS to DFS and run it."
+    ja: "探し方を決めるのはここです。BFSをDFSに変えて実行してください。"
+    en: "This decides how to search. Please change BFS to DFS and run it."
   graph-search-guide-1-result:
-    ja: "1、3、5、4、2。順番は変わったけれど、訪れた5つの頂点は同じだね。"
-    en: "1, 3, 5, 4, 2. The order is different, but it visited the same 5 vertices."
+    ja: "1、3、5、4、2。順番は変わったけど、行った頂点は同じ5つだ。回り道しても、全員に会えるんだね。"
+    en: "1, 3, 5, 4, 2. The order is different, but it visited the same 5 vertices. Take another route and you still meet everyone."
     figure:
       alt: {ja: "「方式をDFSにする」が赤い枠。訪問順は1、3、5、4、2、候補は空。", en: "\"set method to DFS\" is in a red frame. The visit order is 1, 3, 5, 4, 2 and the candidates are empty."}
       caption: {ja: "DFSに変えた後", en: "After changing to DFS"}
   graph-search-guide-2-ask:
-    ja: "BFSに戻して、出発点を5にしよう。最初の候補の1を5に変えるよ。……直すのは、ここだけでいいかな？"
-    en: "Set it back to BFS, and let's start from 5. Change the first candidate from 1 to 5... Is this the only place to change?"
+    ja: "BFSに戻して、出発点を5にしましょう。最初の候補の1を5に変えてください。……さて、直すのは、ここだけでよいでしょうか？"
+    en: "Let us set it back to BFS, and start from 5. Please change the first candidate from 1 to 5... Now, is this the only place to change?"
   graph-search-guide-2-result:
-    ja: "5、3、4、5、2。1がいなくて、5は2回も出た！ 「発見済み」が1のままで、出発した5が入っていないからだ。そこも5にしないとね。"
+    ja: "5、3、4、5、2。1がいなくて、5は2回も出た！ 「発見済み」が1のままで、出発した5が入ってないからだ。そっちも5にしないとね。"
     en: "5, 3, 4, 5, 2. There's no 1, and 5 came up twice! \"found\" still has 1, and 5, where we started, isn't in it. That has to be 5 too."
     figure:
       alt: {ja: "「候補に5を追加する」と、直し忘れた「発見済みに1を追加する」が赤い枠。訪問順は5、3、4、5、2で、1がなく、5が2回ある。", en: "\"add 5 to candidates\" and the forgotten \"add 1 to found\" are in red frames. The visit order is 5, 3, 4, 5, 2, without 1 and with 5 twice."}
       caption: {ja: "出発点を一か所だけ直した場合", en: "When only one place is changed"}
   graph-search-more-1:
-    ja: "BFSは1、2、3、4、5。DFS方式では1、3、5、4、2。"
-    en: "BFS gives 1, 2, 3, 4, 5. The DFS way gives 1, 3, 5, 4, 2."
+    ja: "1から始めると、BFSは1、2、3、4、5。DFS方式は1、3、5、4、2。BFSの予想、当たってた！"
+    en: "Starting from 1, BFS gives 1, 2, 3, 4, 5. The DFS way gives 1, 3, 5, 4, 2. I got the BFS one right!"
     figure:
       alt: {ja: "同じグラフの訪問順。幅優先探索は1、2、3、4、5。深さ優先探索は1、3、5、4、2。", en: "The visit orders on the same graph. Breadth-first search gives 1, 2, 3, 4, 5. Depth-first search gives 1, 3, 5, 4, 2."}
       caption: {ja: "候補の取り出し方で、訪問順が変わる", en: "How you take candidates changes the order"}
   graph-search-more-2:
-    ja: "DFSは候補の最後から取り出すので深く進む。隣接点を候補に入れる順序によって訪問順は変わる。重みなしの最短距離はBFSの層から求められる。"
-    en: "DFS takes the last candidate, so it goes deep. The order in which you add neighbors changes the visit order. Without weights, the layers of BFS give the shortest distance."
+    ja: "お見事です。DFSは候補の最後から取り出すので深く進みます。隣接点を候補に入れる順序によって、訪問順は変わります。ちなみに、重みなしの最短距離はBFSの層から求められますよ。"
+    en: "Well done. DFS takes the last candidate, so it goes deep. The order in which you add neighbors changes the visit order. By the way, without weights, the layers of BFS give the shortest distance."
 figures:
   figures/graph-search.svg:
     - ja: "候補の取り出し方で、訪問順が変わる"

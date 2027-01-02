@@ -91,7 +91,7 @@
       },
       {
         "Moko.say": {
-          "text": "7、2、9、4から9を見つけたい。並べ替えずに探せる？",
+          "text": "7、2、9、4から9を見つけたい。並べ替えるのはめんどくさいから、このまま探せない？",
           "waitFor": "advance",
           "anchor": "linear-search-motivation-1",
           "styles": [
@@ -101,7 +101,7 @@
       },
       {
         "Pura.say": {
-          "text": "先頭から順番に目的値と比べる。見つかったらその位置を返し、末尾まで見つからなければ0を返す約束にしよう。",
+          "text": "探せますよ。先頭から順番に目的値と比べましょう。見つかったらその位置を返し、末尾まで見つからなければ0を返す約束にします。",
           "waitFor": "advance",
           "anchor": "linear-search-motivation-2",
           "styles": [
@@ -165,7 +165,7 @@
       },
       {
         "Moko.say": {
-          "text": "9なら3回かな。",
+          "text": "7、2、9だから……9なら3回かな。",
           "waitFor": "advance",
           "anchor": "linear-search-feature-1",
           "styles": [
@@ -175,7 +175,7 @@
       },
       {
         "Pura.say": {
-          "text": "そう。毎回iを1増やす。結果が0でiが長さ以下の間だけ比べれば、空のリストにも対応できる。",
+          "text": "正解です。毎回iを1増やします。結果が0でiが長さ以下の間だけ比べれば、空のリストにも対応できるんですよ。",
           "waitFor": "advance",
           "anchor": "linear-search-feature-2",
           "styles": [
@@ -244,7 +244,7 @@
       },
       {
         "Moko.say": {
-          "text": "探す値を変えて試せる？",
+          "text": "探す値、ほかのにも変えられる？ 入ってない数を探したらどうなるの？",
           "waitFor": "advance",
           "anchor": "linear-search-practice-1",
           "styles": [
@@ -254,7 +254,7 @@
       },
       {
         "Pura.say": {
-          "text": "実習を実行し、keyの初期値を9から8へ変更して再実行。上の「変数」を押して、結果と比較回数がどう変わったか見よう。",
+          "text": "試しましょう。実習を実行し、keyの初期値を9から8へ変更して、再実行してください。上の「変数」を押して、結果と比較回数がどう変わったか見ましょう。",
           "waitFor": "advance",
           "anchor": "linear-search-practice-2",
           "styles": [
@@ -267,7 +267,7 @@
       },
       {
         "Pura.say": {
-          "text": "探す値はここ。9を8に変えて、もう一度実行しよう。",
+          "text": "探す値はここです。9を8に変えて、もう一度実行してください。",
           "waitFor": "advance",
           "anchor": "linear-search-guide-1-ask",
           "styles": [
@@ -281,7 +281,7 @@
       },
       {
         "Moko.say": {
-          "text": "結果は0、比較は4回。末尾まで全部比べて、やっと「ない」と分かるんだね。",
+          "text": "結果は0、比較は4回。冷蔵庫を奥まで全部見て、やっと「ない」って分かる感じ。つらい。",
           "waitFor": "advance",
           "anchor": "linear-search-guide-1-result",
           "styles": [
@@ -296,7 +296,7 @@
       },
       {
         "Pura.say": {
-          "text": "keyを9に戻して、数列の2番目の2も9に変えてみよう。9が二つあるとき、どちらの位置が返る？",
+          "text": "keyを9に戻して、数列の2番目の2も9に変えてください。9が二つあるとき、どちらの位置が返るでしょうか？",
           "waitFor": "advance",
           "anchor": "linear-search-guide-2-ask",
           "styles": [
@@ -310,7 +310,7 @@
       },
       {
         "Moko.say": {
-          "text": "結果は2。最初に見つけた9で止まるから、3番目の9とは比べていないよ。比較も2回だ。",
+          "text": "結果は2。最初に見つけた9で止まるから、3番目の9とは比べてないよ。比較も2回。早く帰れるね。",
           "waitFor": "advance",
           "anchor": "linear-search-guide-2-result",
           "styles": [
@@ -379,7 +379,7 @@
       },
       {
         "Moko.say": {
-          "text": "9なら位置3・3回、8なら0・4回だね。",
+          "text": "元の数列だと、9なら位置3で3回、8なら0で4回だったね。",
           "waitFor": "advance",
           "anchor": "linear-search-more-1",
           "styles": [
@@ -389,7 +389,7 @@
       },
       {
         "Pura.say": {
-          "text": "同じ9が複数あると最初の位置を返す。順序は前提にしないが、最悪でn回必要だよ。",
+          "text": "はい。同じ9が複数あると、最初の位置を返します。順序は前提にしませんが、最悪でn回必要です。ちなみに、先頭にあれば1回で済みますよ。",
           "waitFor": "advance",
           "anchor": "linear-search-more-2",
           "styles": [

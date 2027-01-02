@@ -19,41 +19,41 @@ strings:
   en: "The answer for this input is 3. The order in isn't always the order of the positions. Even when head and tail are the same, size 0 and size 3 mean different things."
 lines:
   queue-motivation-1:
-    ja: "窓口に並んだら、最後に来た人が先になるの？"
-    en: "In a line at a counter, does the last person go first?"
+    ja: "ラーメン屋の窓口に並んだら、最後に来た人が先になるの？ そんなの、怒るよ。"
+    en: "If I line up at the ramen counter, does the last person get served first? I'd be furious."
   queue-motivation-2:
-    ja: "普通はFIFO（先入れ先出し）。headは取り出す位置、tailは次に書く位置、sizeは使用数だ。"
-    en: "Usually it's FIFO: first in, first out. head is where you take out, tail is where you write next, and size is how many are in use."
+    ja: "普通はFIFO（先入れ先出し）ですから、ご安心ください。headは取り出す位置、tailは次に書く位置、sizeは使用数です。"
+    en: "Usually it is FIFO: first in, first out. So please do not worry. head is where you take out, tail is where you write next, and size is how many are in use."
   queue-feature-1:
-    ja: "末尾まで書いたら新しい領域が要る？"
-    en: "When we've written to the end, do we need a new area?"
+    ja: "末尾まで書いちゃったら、新しい領域が要るの？ 前のほう、空いてるのに？"
+    en: "When we've written to the end, do we need a new area? Even though the front is free?"
   queue-feature-2:
-    ja: "容量3なら位置は1→2→3→1と循環する。余りを使い (位置 mod 3)+1 で進めて、sizeで空と満杯を区別する。"
-    en: "With capacity 3, the positions go around: 1→2→3→1. Move on with the remainder, (position mod 3)+1, and use size to tell empty from full."
+    ja: "使い回せます。容量3なら、位置は1→2→3→1と循環します。余りを使い (位置 mod 3)+1 で進めて、sizeで空と満杯を区別しましょう。"
+    en: "We can use it again. With capacity 3, the positions go around: 1→2→3→1. Move on with the remainder, (position mod 3)+1, and use size to tell empty from full."
     figure:
       alt: {ja: "容量3のリングキュー。位置1が空き、位置2に22、位置3に33。headは2、tailは1、sizeは2。位置は1、2、3、1と循環する。", en: "A ring queue of capacity 3. Position 1 is free, position 2 holds 22 and position 3 holds 33. head is 2, tail is 1 and size is 2. The positions go around 1, 2, 3, 1."}
       caption: {ja: "末尾の次は、位置1へ戻る", en: "After the end, back to position 1"}
   queue-practice-1:
-    ja: "11、22を入れ、11を取り出し、33、44、55を入れると？"
-    en: "Put in 11 and 22, take out 11, then put in 33, 44 and 55. What happens?"
+    ja: "回転ずしだ！ じゃあ、11、22を入れて、11を取り出して、33、44、55を入れると？"
+    en: "A sushi conveyor belt! So I put in 11 and 22, take out 11, then put in 33, 44 and 55. What happens?"
   queue-practice-2:
-    ja: "実習を実行し、上の「変数」を押して取り出し順を確認。55は満杯で拒否。最初のgetを外すと何が変わるか試そう。"
-    en: "Run the practice, click \"Variables\" at the top and check the order out. 55 is refused because it's full. Take out the first get and see what changes."
+    ja: "実習を実行し、上の「変数」を押して、取り出し順を確認してください。55は満杯なので拒否されます。次に、最初のgetを外すと何が変わるか試しましょう。"
+    en: "Please run the practice, click \"Variables\" at the top and check the order out. 55 is refused because it is full. Then take out the first get and see what changes."
   queue-guide-1-ask:
-    ja: "11を取り出すのは、このかたまり。丸ごと外すと、33と44はどうなる？"
-    en: "This group takes out 11. If you remove all of it, what happens to 33 and 44?"
+    ja: "11を取り出すのは、このかたまりです。丸ごと外すと、33と44はどうなるでしょうか？"
+    en: "This group takes out 11. If you remove all of it, what do you think happens to 33 and 44?"
   queue-guide-1-result:
-    ja: "33は入ったけれど、44は入れなかった。先に11を出して場所を空けていたから、44も並べたんだね。"
+    ja: "33は入ったけど、44は入れなかった。先に11を出して席を空けてたから、44も並べたんだね。"
     en: "33 went in, but 44 couldn't. Taking out 11 first made a free place, so 44 could join the line."
     figure:
       alt: {ja: "取り出し順は11、22、33だけ。44と55は満杯で入っていない。", en: "The order out is only 11, 22, 33. It was full, so 44 and 55 didn't go in."}
       caption: {ja: "最初の取り出しを外した後", en: "After removing the first take-out"}
   queue-more-1:
-    ja: "11、22、33、44の順だった！"
-    en: "It was 11, 22, 33, 44!"
+    ja: "元どおりにしたら、11、22、33、44の順だった！ 来た順だ。これなら怒らない。"
+    en: "I put it back, and it was 11, 22, 33, 44! In the order they came. I'm not furious any more."
   queue-more-2:
-    ja: "先に入れた順は物理位置の順とは限らない。headとtailが同じでもsizeが0か3かで意味が異なる。"
-    en: "The order in isn't always the order of the positions. Even when head and tail are the same, size 0 and size 3 mean different things."
+    ja: "念のため、先に入れた順は、物理位置の順とは限りません。headとtailが同じでも、sizeが0か3かで意味が異なります。輪の形の置き場は音の再生でも活躍していて……はい、ここまでにします。"
+    en: "Please note that the order in is not always the order of the positions. Even when head and tail are the same, size 0 and size 3 mean different things. Ring-shaped storage is also used for playing sound, and... yes, I will stop there."
 figures:
   figures/queue.svg:
     - ja: "末尾の次は、位置1へ戻る"

@@ -21,47 +21,47 @@ strings:
   en: "3,1,3,2 sorts to 1,2,3,3. Explain the 6 comparisons and 3 swaps without stopping early. Record whether you built it yourself or used the finished one."
 lines:
   motivationMoko:
-    ja: "3, 1, 3, 2 を小さい順に並べるよ。最初に交換するのはどの二つ？"
-    en: "Sort 3, 1, 3, 2 from smallest to largest. Which two do you swap first?"
+    ja: "3, 1, 3, 2 を小さい順に並べるよ。トランプの手札みたい。最初に交換するのはどの二つ？"
+    en: "I'm sorting 3, 1, 3, 2 from smallest to largest, like a hand of cards. Which two do I swap first?"
   motivationPura:
-    ja: "左から隣同士を比べて、左が大きいときだけ交換しよう。"
-    en: "Compare neighbors from the left, and swap them only when the left one is larger."
+    ja: "左から隣同士を比べて、左が大きいときだけ交換しましょう。見るのはいつも二つだけなので、落ち着いてどうぞ。"
+    en: "Please compare neighbors from the left, and swap them only when the left one is larger. You only ever look at two at a time, so take it easy."
   index-origin:
-    ja: "第4単元と同じJSON配列なので、位置は0始まり。標準Scratchリストは1始まりだよ。"
-    en: "It's a JSON array as in unit 4, so positions start at 0. A Scratch list starts at 1."
+    ja: "第4単元と同じJSON配列なので、位置は0始まりです。念のため、標準Scratchリストは1始まりですよ。"
+    en: "It is a JSON array as in unit 4, so positions start at 0. Just to be safe, remember that a Scratch list starts at 1."
   featureMoko:
-    ja: "予想をメモしたよ。実際の動きを見たいな。"
-    en: "I wrote down my prediction. Now I want to see how it really moves."
+    ja: "予想、メモした！ 当たってるかな。ほんとの動きを見せて。"
+    en: "Prediction written down! I wonder if I'm right. Show me how it really moves."
   featurePura:
-    ja: "次の会話送りでステージに「配列を観察しよう」が出るよ。「観察を開く」を選ぶと、Editorの「データ構造の観察」パネルが開くんだ。"
+    ja: "次の会話送りで、ステージに「配列を観察しよう」が出ます。「観察を開く」を選ぶと、Editorの「データ構造の観察」パネルが開きますよ。"
     en: "Go on once more and \"Inspect the array\" appears on the stage. Choose \"Open inspector\", and the Data Structure Inspector panel opens in the editor."
   practiceMoko:
-    ja: "パネルの対象が「実習」、データ名が「数列」になっているか確認しよう。記録前は配列や履歴が空で大丈夫。見当たらなければ「パネル → データ構造の観察」から開けるよ。"
-    en: "Check that the panel's target is \"Practice\" and the data name is \"numbers\". Before you record, an empty array and history are fine. If you can't find the panel, open it from \"Panels → Data Structure Inspector\"."
+    ja: "これ、さっきもやった。パネルの対象は「実習」、データ名は「数列」だね。記録前は配列や履歴が空で平気。見当たらなかったら「パネル → データ構造の観察」！"
+    en: "I know this one. The panel's target is \"Practice\" and the data name is \"numbers\". An empty array and history are fine before recording. Can't find the panel? \"Panels → Data Structure Inspector\"!"
   practicePura:
-    ja: "「記録開始」を押してから、実習スプライトの「x キーが押されたとき」のブロックの山をクリック。終わったら「記録終了」を押し、「データ」や「履歴」で数列の変化をたどろう。上の「変数」を押すと「result」も見られるよ。"
-    en: "Click \"Record\", then click the \"when x key pressed\" script of the Practice sprite. When it's done, click \"End recording\" and follow the numbers in \"Data\" and \"History\". \"Variables\" at the top shows the result too."
+    ja: "「記録開始」を押してから、実習スプライトの「x キーが押されたとき」のブロックの山をクリックしてください。終わったら「記録終了」を押し、「データ」や「履歴」で数列の変化をたどりましょう。上の「変数」を押すと「result」も見られますよ。"
+    en: "Please click \"Record\", then click the \"when x key pressed\" script of the Practice sprite. When it is done, click \"End recording\" and follow the numbers in \"Data\" and \"History\". \"Variables\" at the top shows the result too."
   bubble-sort-guide-1-ask:
-    ja: "隣同士を入れ替えるのは、このブロック。記録が終わったら「履歴」を開いて、最初の「交換」の行を選ぼう。"
-    en: "This block swaps two neighbors. After recording, open \"History\" and choose the first \"swap\" line."
+    ja: "隣同士を入れ替えるのは、このブロックです。記録が終わったら「履歴」を開いて、最初の「交換」の行を選んでください。"
+    en: "This block swaps two neighbors. After recording, please open \"History\" and choose the first \"swap\" line."
   bubble-sort-guide-1-result:
-    ja: "4番が最初の交換だ。位置0と1を入れ替えて、数列は 1, 3, 3, 2 になったよ。行を選んで「データ」を見ると、そのときの並びが分かるんだね。"
-    en: "Line 4 is the first swap. It swapped positions 0 and 1, and the numbers became 1, 3, 3, 2. If you choose a line and open \"Data\", you see the order at that moment."
+    ja: "4番が最初の交換だ。位置0と1を入れ替えて、数列は 1, 3, 3, 2 になってる。行を選んで「データ」を見ると、そのときの並びが分かるんだ。録画みたい！"
+    en: "Line 4 is the first swap. It swapped positions 0 and 1, and the numbers became 1, 3, 3, 2. Choose a line, open \"Data\", and you see the order at that moment. It's like a video!"
     figure:
       alt: {ja: "上は「履歴」で4番の交換（位置0と1）が赤い枠。下は「データ」で、並びは1、3、3、2。", en: "Above, \"History\" with the swap on line 4, positions 0 and 1, in a red frame. Below, \"Data\" shows the order 1, 3, 3, 2."}
       caption: {ja: "最初の交換の行を選んだとき", en: "Choosing the line of the first swap"}
   bubble-sort-guide-2-ask:
-    ja: "初めから並んでいたら、どうなるかな？ 白い欄を [1,2,3,3] にして、記録しながらもう一度実行しよう。次は「計測」を開いてね。"
-    en: "What if they're in order from the start? Set the white box to [1,2,3,3], and record another run. This time open \"Metrics\"."
+    ja: "では、初めから並んでいたら、どうなるでしょう？ 白い欄を [1,2,3,3] にして、記録しながらもう一度実行してください。次は「計測」を開きますよ。"
+    en: "Now, what if they are in order from the start? Please set the white box to [1,2,3,3], and record another run. This time open \"Metrics\"."
   bubble-sort-guide-2-result:
-    ja: "交換は0回。でも読取は13回のままだよ。並び終わっていても、この手順は最後まで比べるんだね。"
-    en: "0 swaps. But there are still 13 reads. Even when everything is in order, these steps compare to the very end."
+    ja: "交換は0回。なのに読取は13回のまま？ もう並んでるのに、最後まで比べるんだ。まじめだなあ。ぼくなら帰ってるよ。"
+    en: "0 swaps. But still 13 reads? Everything's in order already, and it still compares to the very end. So serious. I'd have gone home."
     figure:
       alt: {ja: "parse JSON の数列が1、2、3、3で赤い枠。観察パネルの「計測」で、交換は0、読取は13。", en: "The numbers in parse JSON are 1, 2, 3, 3, in a red frame. In \"Metrics\" in the inspector there are 0 swaps and 13 reads."}
       caption: {ja: "初めから並んでいたとき", en: "When they're in order from the start"}
   moreMoko:
-    ja: "履歴の4件目に戻ると 1, 3, 3, 2。最後は 1, 2, 3, 3 だね。"
-    en: "Go back to line 4 of the history and it's 1, 3, 3, 2. At the end it's 1, 2, 3, 3."
+    ja: "元の数列に戻るね。履歴の4件目は 1, 3, 3, 2。で、最後は 1, 2, 3, 3。並んだ！"
+    en: "Back to the original numbers. Line 4 of the history is 1, 3, 3, 2. And at the end it's 1, 2, 3, 3. Sorted!"
   morePura:
-    ja: "隣同士を6回比べても、交換はなぜ3回？ 同じ値が並んだときにも注目しよう。"
-    en: "There are 6 comparisons of neighbors, so why only 3 swaps? Look at what happens when equal values are side by side."
+    ja: "隣同士を6回比べても、交換はなぜ3回なのでしょうか？ 同じ値が並んだときにも注目して、考えてみてください。"
+    en: "There are 6 comparisons of neighbors, so why only 3 swaps? Please think about it, and look at what happens when equal values are side by side."

@@ -19,50 +19,50 @@ strings:
   en: "The answer for this input is 3. All passes together take O(n log n) comparisons, and it needs extra space. It isn't always the fastest for small or already sorted inputs."
 lines:
   merge-sort-motivation-1:
-    ja: "8個のバブルソートは比較が28回。もっと少なくできる？"
-    en: "A bubble sort of 8 items takes 28 comparisons. Can we use fewer?"
+    ja: "8個のバブルソートって、比較が28回もあるの？ 多すぎ。もっとサボれない？"
+    en: "A bubble sort of 8 items takes 28 comparisons? Way too many. Can't we slack off a bit?"
   merge-sort-motivation-2:
-    ja: "長さ1の列はすでに整列済み。隣の2列の先頭を比べ、小さい方から新しい列へ出す。片方が空なら残りをそのまま出す。"
-    en: "A run of length 1 is already sorted. Compare the first items of two neighboring runs, and move the smaller one to a new list. If one run is empty, move the rest as it is."
+    ja: "上手に減らせますよ。長さ1の列はすでに整列済みです。隣の2列の先頭を比べ、小さい方から新しい列へ出しましょう。片方が空なら、残りをそのまま出します。"
+    en: "We can cut them down neatly. A run of length 1 is already sorted. Compare the first items of two neighboring runs, and move the smaller one to a new list. If one run is empty, move the rest as it is."
   merge-sort-feature-1:
-    ja: "幅1、2、4と大きくするんだね。"
-    en: "So the width grows: 1, 2, 4."
+    ja: "1個だけなら、もう並んでる！ そりゃそうだ。で、幅1、2、4って大きくするんだね。"
+    en: "Just one item is already in order! Well, sure. And then the width grows: 1, 2, 4."
     figure:
       alt: {ja: "7、2、5、2、9、1、4、3を幅1、2、4の順に合わせる。3周で1、2、2、3、4、5、7、9になる。", en: "7, 2, 5, 2, 9, 1, 4, 3 merged with widths 1, 2 and 4. After 3 passes it is 1, 2, 2, 3, 4, 5, 7, 9."}
       caption: {ja: "整列済みの2列を、幅を倍にして合わせる", en: "Merge sorted runs, doubling the width"}
   merge-sort-feature-2:
-    ja: "一時リストに出してから元に戻す。未読の値を上書きしない。同値なら左を先に選ぶので安定性を保てる。"
-    en: "It writes to a temporary list and then copies back, so it never overwrites a value it hasn't read. For equal values it takes the left one first, so the sort is stable."
+    ja: "はい。一時リストに出してから元に戻すので、未読の値を上書きしません。同値なら左を先に選ぶので、安定性を保てます。安定性は地味ですが、実はとても……はい、次ですね。"
+    en: "Yes. It writes to a temporary list and then copies back, so it never overwrites a value it has not read. For equal values it takes the left one first, so the sort is stable. Stability looks plain, but it is really... yes, next."
   merge-sort-practice-1:
-    ja: "7、2、5、2、9、1、4、3を整列しよう。"
-    en: "Let's sort 7, 2, 5, 2, 9, 1, 4, 3."
+    ja: "じゃあ、7、2、5、2、9、1、4、3を整列してみる。自分で並べるのはやだから、ブロックに頼むね。"
+    en: "OK, let's sort 7, 2, 5, 2, 9, 1, 4, 3. I don't want to do it by hand, so I'll ask the blocks."
   merge-sort-practice-2:
-    ja: "実習を実行し、上の「変数」を押して数列と比較回数を確認。末尾を追加して奇数個にしても整列できるか試そう。"
-    en: "Run the practice, click \"Variables\" at the top and check the numbers and the comparisons. Add one at the end to make an odd count, and see if it still sorts."
+    ja: "実習を実行し、上の「変数」を押して、数列と比較回数を確認してください。末尾を追加して奇数個にしても整列できるか、試しましょう。"
+    en: "Please run the practice, click \"Variables\" at the top and check the numbers and the comparisons. Add one at the end to make an odd count, and see if it still sorts."
   merge-sort-guide-1-ask:
-    ja: "奇数個でも試そう。最後の「数列に3を追加する」を複製して、6を足してね。"
-    en: "Try an odd count too. Duplicate the last \"add 3 to numbers\" and add 6."
+    ja: "奇数個でも試しましょう。最後の「数列に3を追加する」を複製して、6を足してください。"
+    en: "Let us try an odd count too. Please duplicate the last \"add 3 to numbers\" and add 6."
   merge-sort-guide-1-result:
-    ja: "9個でもきちんと並んだ。相手のいない列は、そのまま写されるんだね。"
-    en: "9 items came out in order too. A run without a partner is just copied."
+    ja: "9個でもちゃんと並んだ。相手のいない列は、そのまま写されるのか。不戦勝だ！"
+    en: "9 items came out in order too. A run without a partner is just copied. It wins by default!"
     figure:
       alt: {ja: "「数列に6を追加する」が赤い枠で足されている。数列は1、2、2、3、4、5、6、7、9。", en: "\"add 6 to numbers\" has been added, in a red frame. The numbers are 1, 2, 2, 3, 4, 5, 6, 7, 9."}
       caption: {ja: "6を追加して9個にした後", en: "With 6 added, 9 items"}
   merge-sort-guide-2-ask:
-    ja: "最初の幅は1。早く終わらせようと、ここを2から始めたらどうなる？"
-    en: "The first width is 1. What if you start here with 2, to finish sooner?"
+    ja: "最初の幅は1です。早く終わらせようと、ここを2から始めたら、どうなるでしょうか？"
+    en: "The first width is 1. What do you think happens if you start here with 2, to finish sooner?"
   merge-sort-guide-2-result:
-    ja: "並び終わっていない！ 幅2の列は、まだ整列していないのに整列済みとして混ぜたからだ。1個だけの列から始める理由が分かったよ。"
-    en: "It isn't sorted! The runs of width 2 weren't sorted yet, but we merged them as if they were. Now I see why it starts from runs of 1."
+    ja: "並び終わってない！ 幅2の列はまだ整列してないのに、整列済みとして混ぜちゃったんだ。1個の列から始めるの、理由があったんだね。"
+    en: "It isn't sorted! The runs of width 2 weren't sorted yet, but we merged them as if they were. So there's a reason it starts from runs of 1."
     figure:
       alt: {ja: "「幅を2にする」が赤い枠。数列は整列できていない。", en: "\"set width to 2\" is in a red frame. The numbers are not sorted."}
       caption: {ja: "幅を2から始めた場合", en: "Starting from width 2"}
   merge-sort-more-1:
-    ja: "幅が倍になるから8個なら3周で終わるね。"
-    en: "The width doubles, so 8 items take 3 passes."
+    ja: "近道は失敗かあ。でも幅が倍になるから、8個なら3周で終わる。これなら文句なし！"
+    en: "So much for my shortcut. But the width doubles, so 8 items take just 3 passes. No complaints!"
   merge-sort-more-2:
-    ja: "全周の比較はO(n log n)、補助領域も使う。小さな入力やすでに整列した場合にいつも最速とは限らない。"
-    en: "All passes together take O(n log n) comparisons, and it needs extra space. It isn't always the fastest for small or already sorted inputs."
+    ja: "全周の比較はO(n log n)で、補助領域も使います。念のため、小さな入力やすでに整列した場合に、いつも最速とは限りませんよ。"
+    en: "All passes together take O(n log n) comparisons, and it needs extra space. Please note that it is not always the fastest for small or already sorted inputs."
 figures:
   figures/merge-sort.svg:
     - ja: "整列済みの2列を、幅を倍にして合わせる"

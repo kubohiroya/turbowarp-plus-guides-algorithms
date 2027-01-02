@@ -91,7 +91,7 @@
       },
       {
         "Moko.say": {
-          "text": "窓口に並んだら、最後に来た人が先になるの？",
+          "text": "ラーメン屋の窓口に並んだら、最後に来た人が先になるの？ そんなの、怒るよ。",
           "waitFor": "advance",
           "anchor": "queue-motivation-1",
           "styles": [
@@ -101,7 +101,7 @@
       },
       {
         "Pura.say": {
-          "text": "普通はFIFO（先入れ先出し）。headは取り出す位置、tailは次に書く位置、sizeは使用数だ。",
+          "text": "普通はFIFO（先入れ先出し）ですから、ご安心ください。headは取り出す位置、tailは次に書く位置、sizeは使用数です。",
           "waitFor": "advance",
           "anchor": "queue-motivation-2",
           "styles": [
@@ -165,7 +165,7 @@
       },
       {
         "Moko.say": {
-          "text": "末尾まで書いたら新しい領域が要る？",
+          "text": "末尾まで書いちゃったら、新しい領域が要るの？ 前のほう、空いてるのに？",
           "waitFor": "advance",
           "anchor": "queue-feature-1",
           "styles": [
@@ -175,7 +175,7 @@
       },
       {
         "Pura.say": {
-          "text": "容量3なら位置は1→2→3→1と循環する。余りを使い (位置 mod 3)+1 で進めて、sizeで空と満杯を区別する。",
+          "text": "使い回せます。容量3なら、位置は1→2→3→1と循環します。余りを使い (位置 mod 3)+1 で進めて、sizeで空と満杯を区別しましょう。",
           "waitFor": "advance",
           "anchor": "queue-feature-2",
           "styles": [
@@ -244,7 +244,7 @@
       },
       {
         "Moko.say": {
-          "text": "11、22を入れ、11を取り出し、33、44、55を入れると？",
+          "text": "回転ずしだ！ じゃあ、11、22を入れて、11を取り出して、33、44、55を入れると？",
           "waitFor": "advance",
           "anchor": "queue-practice-1",
           "styles": [
@@ -254,7 +254,7 @@
       },
       {
         "Pura.say": {
-          "text": "実習を実行し、上の「変数」を押して取り出し順を確認。55は満杯で拒否。最初のgetを外すと何が変わるか試そう。",
+          "text": "実習を実行し、上の「変数」を押して、取り出し順を確認してください。55は満杯なので拒否されます。次に、最初のgetを外すと何が変わるか試しましょう。",
           "waitFor": "advance",
           "anchor": "queue-practice-2",
           "styles": [
@@ -267,7 +267,7 @@
       },
       {
         "Pura.say": {
-          "text": "11を取り出すのは、このかたまり。丸ごと外すと、33と44はどうなる？",
+          "text": "11を取り出すのは、このかたまりです。丸ごと外すと、33と44はどうなるでしょうか？",
           "waitFor": "advance",
           "anchor": "queue-guide-1-ask",
           "styles": [
@@ -280,7 +280,7 @@
       },
       {
         "Moko.say": {
-          "text": "33は入ったけれど、44は入れなかった。先に11を出して場所を空けていたから、44も並べたんだね。",
+          "text": "33は入ったけど、44は入れなかった。先に11を出して席を空けてたから、44も並べたんだね。",
           "waitFor": "advance",
           "anchor": "queue-guide-1-result",
           "styles": [
@@ -349,7 +349,7 @@
       },
       {
         "Moko.say": {
-          "text": "11、22、33、44の順だった！",
+          "text": "元どおりにしたら、11、22、33、44の順だった！ 来た順だ。これなら怒らない。",
           "waitFor": "advance",
           "anchor": "queue-more-1",
           "styles": [
@@ -359,7 +359,7 @@
       },
       {
         "Pura.say": {
-          "text": "先に入れた順は物理位置の順とは限らない。headとtailが同じでもsizeが0か3かで意味が異なる。",
+          "text": "念のため、先に入れた順は、物理位置の順とは限りません。headとtailが同じでも、sizeが0か3かで意味が異なります。輪の形の置き場は音の再生でも活躍していて……はい、ここまでにします。",
           "waitFor": "advance",
           "anchor": "queue-more-2",
           "styles": [

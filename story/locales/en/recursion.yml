@@ -23,50 +23,50 @@ strings:
   en: "Show the base case n=0, the argument getting smaller, the results 0 and 6, and the order of calls and returns. Tell apart what you built and what you changed in the finished one."
 lines:
   recursion-motivation-1:
-    ja: "4の階乗を1から順に掛ける以外の方法は？"
-    en: "To get the factorial of 4, is there a way other than multiplying from 1 up?"
+    ja: "4の階乗って、1から順に掛けるやつでしょ。めんどくさい。ほかの方法ない？"
+    en: "The factorial of 4 is where you multiply from 1 up, right? What a pain. Is there another way?"
   recursion-motivation-2:
-    ja: "4! = 4×3! と考える。1以下で止め、それより大きければn−1を呼ぶ。この実習の入力は非負整数だよ。"
-    en: "Think of 4! = 4×3!. Stop at 1 or less. If n is larger, call n−1. The input in this practice is a whole number, 0 or more."
+    ja: "ありますよ。4! = 4×3! と考えます。1以下で止め、それより大きければn−1を呼びましょう。この実習の入力は非負整数です。"
+    en: "There is. Think of 4! = 4×3!. Stop at 1 or less. If n is larger, call n−1. The input in this practice is a whole number, 0 or more."
   recursion-feature-1:
-    ja: "呼び出した順番に答えが返るの？"
-    en: "Do the answers come back in the order of the calls?"
+    ja: "3!のことは3!に聞け、って丸投げするんだ。いいね。答えは、呼び出した順番に返ってくるの？"
+    en: "So you hand 3! over and let it worry. I like it. Do the answers come back in the order of the calls?"
   recursion-feature-2:
-    ja: "呼び出しは4→3→2→1。復帰は反対。各呼び出しの引数nは別に保持され、結果を戻りながら掛ける。"
-    en: "The calls go 4→3→2→1. The returns go the other way. Each call keeps its own argument n, and the result is multiplied on the way back."
+    ja: "呼び出しは4→3→2→1、復帰は反対です。各呼び出しの引数nは別に保持され、結果を戻りながら掛けます。この保持にはスタックが使われて……失礼、早口になりました。"
+    en: "The calls go 4→3→2→1, and the returns go the other way. Each call keeps its own argument n, and the result is multiplied on the way back. A stack does the keeping, and... excuse me, I was talking too fast."
     figure:
       alt: {ja: "階乗4は3、2、1の順に呼び出される。1で止まり、戻りながら1、2×1=2、3×2=6、4×6=24を計算する。", en: "Factorial 4 calls 3, 2 and 1 in order. It stops at 1, and on the way back it works out 1, 2×1=2, 3×2=6 and 4×6=24."}
       caption: {ja: "呼び出して小さくし、戻りながら掛ける", en: "Call smaller ones, multiply on the way back"}
   recursion-practice-1:
-    ja: "呼び出し順と復帰順を確かめたい。"
-    en: "I want to see the order of calls and the order of returns."
+    ja: "ほんとに反対に返ってくる？ 呼び出し順と復帰順、この目で見たい。"
+    en: "Do they really come back the other way? I want to see the order of calls and the order of returns with my own eyes."
   recursion-practice-2:
-    ja: "実習の独自ブロック「階乗」を実行。上の「変数」を押して結果と2つのリストを見て、入力を0または5に変えよう。"
-    en: "Run the custom block \"factorial\" in the practice. Click \"Variables\" at the top to see the result and the 2 lists, then change the input to 0 or 5."
+    ja: "実習の独自ブロック「階乗」を実行してください。上の「変数」を押して結果と2つのリストを見て、入力を0または5に変えましょう。"
+    en: "Please run the custom block \"factorial\" in the practice. Click \"Variables\" at the top to see the result and the 2 lists, then change the input to 0 or 5."
   recursion-guide-1-ask:
-    ja: "呼び出しの4を5に変えて実行しよう。定義のほうは触らないよ。"
-    en: "Change the 4 in the call to 5 and run it. Don't touch the definition."
+    ja: "呼び出しの4を5に変えて、実行してください。定義のほうは触らないでくださいね。"
+    en: "Please change the 4 in the call to 5 and run it. Please do not touch the definition."
   recursion-guide-1-result:
-    ja: "結果は120。呼び出しは5から1へ、復帰は1から5へ。一段増えても、同じ定義で計算できた！"
-    en: "The result is 120. The calls go from 5 to 1, and the returns from 1 to 5. One more level, and the same definition still works!"
+    ja: "結果は120。呼び出しは5から1へ、復帰は1から5へ。一段増えたのに、定義は同じでいいんだ。手間なし！"
+    en: "The result is 120. The calls go from 5 to 1, and the returns from 1 to 5. One more level, and the same definition still works. No extra effort!"
     figure:
       alt: {ja: "「階乗 5」が赤い枠。結果は120、呼出し順は5、4、3、2、1、復帰順は1、2、3、4、5。", en: "\"factorial 5\" is in a red frame. The result is 120, the call order is 5, 4, 3, 2, 1 and the return order is 1, 2, 3, 4, 5."}
       caption: {ja: "5の階乗", en: "Factorial of 5"}
   recursion-guide-2-ask:
-    ja: "自分を呼ぶかどうかは、この条件が決めている。5を0に変えたら、何回呼ばれると思う？"
+    ja: "自分を呼ぶかどうかは、この条件が決めています。5を0に変えたら、何回呼ばれると思いますか？"
     en: "This condition decides whether it calls itself. If you change 5 to 0, how many calls do you think there are?"
   recursion-guide-2-result:
-    ja: "呼ばれたのは1回だけ。0は1より大きくないから、次を呼ばずに終わって、結果は1のままだよ。"
-    en: "Only 1 call. 0 isn't larger than 1, so it ends without calling the next one, and the result is still 1."
+    ja: "呼ばれたのは1回だけ。0は1より大きくないから、次を呼ばずに終わって、結果は1のまま。早い！"
+    en: "Only 1 call. 0 isn't larger than 1, so it ends without calling the next one, and the result is still 1. Quick!"
     figure:
       alt: {ja: "「階乗 0」と、「もし n＞1 なら」の条件が赤い枠。結果は1、呼出し順と復帰順はどちらも0だけ。", en: "\"factorial 0\" and the condition of \"if n > 1 then\" are in red frames. The result is 1, and the call order and the return order are both just 0."}
       caption: {ja: "0の階乗", en: "Factorial of 0"}
   recursion-more-1:
-    ja: "4!は24、0!は1。基底条件が大切だね。"
-    en: "4! is 24 and 0! is 1. The base case matters."
+    ja: "4!は24、0!は1。「ここで止まれ」の基底条件がないと、丸投げが終わらないもんね。"
+    en: "4! is 24 and 0! is 1. Without the base case to say \"stop here\", the handing over would never end."
   recursion-more-2:
-    ja: "基底条件を満たさない再帰は停止しないことがある。この例は積を共有変数で集計するが、一般には戻り値を利用する再帰もある。"
-    en: "Recursion that never reaches a base case may never stop. This example collects the product in a shared variable, but recursion can also use return values."
+    ja: "大切なところです。基底条件を満たさない再帰は、停止しないことがあります。この例は積を共有変数で集計しますが、一般には戻り値を利用する再帰もありますよ。"
+    en: "That is the important part. Recursion that never reaches a base case may never stop. This example collects the product in a shared variable, but recursion can also use return values."
 figures:
   figures/recursion.svg:
     - ja: "呼び出して小さくし、戻りながら掛ける"

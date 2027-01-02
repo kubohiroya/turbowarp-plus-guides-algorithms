@@ -91,7 +91,7 @@
       },
       {
         "Moko.say": {
-          "text": "同じグラフでも調べる順番は一つだけ？",
+          "text": "迷路でお菓子を探すとき、右から行くか左から行くか迷うよね。同じグラフでも、調べる順番って一つだけ？",
           "waitFor": "advance",
           "anchor": "graph-search-motivation-1",
           "styles": [
@@ -101,7 +101,7 @@
       },
       {
         "Pura.say": {
-          "text": "幅優先探索はキュー、深さ優先探索はスタックを使う。頂点1から始め、BFSでは候補に追加した時点、DFSでは候補から取り出した時点で発見済みにする。",
+          "text": "いいえ、代表的なものが二つあります。幅優先探索はキュー、深さ優先探索はスタックを使います。頂点1から始め、BFSでは候補に追加した時点、DFSでは候補から取り出した時点で発見済みにします。",
           "waitFor": "advance",
           "anchor": "graph-search-motivation-2",
           "styles": [
@@ -165,7 +165,7 @@
       },
       {
         "Moko.say": {
-          "text": "閉路があっても終わるかな。",
+          "text": "閉路があったら、ぐるぐる回って帰ってこられなくない？ ちゃんと終わるの？",
           "waitFor": "advance",
           "anchor": "graph-search-feature-1",
           "styles": [
@@ -175,7 +175,7 @@
       },
       {
         "Pura.say": {
-          "text": "BFSは発見済みを再追加しない。DFSでは候補の重複があっても発見済みの取り出しを飛ばす。どちらも各頂点の隣接点を高々1回展開する。",
+          "text": "終わりますよ。BFSは発見済みを再追加しません。DFSでは候補の重複があっても、発見済みの取り出しを飛ばします。どちらも各頂点の隣接点を高々1回展開するだけです。",
           "waitFor": "advance",
           "anchor": "graph-search-feature-2",
           "styles": [
@@ -239,7 +239,7 @@
       },
       {
         "Moko.say": {
-          "text": "まずBFSの訪問順を予想してみるよ。",
+          "text": "じゃあ、まずBFSの訪問順を予想してみる。近いとこから順番かな。",
           "waitFor": "advance",
           "anchor": "graph-search-practice-1",
           "styles": [
@@ -249,7 +249,7 @@
       },
       {
         "Pura.say": {
-          "text": "実習を実行し、上の「変数」を押して訪問順を確認。方式の初期値BFSをDFSに変えて実行し、同じ到達集合か照合する。",
+          "text": "実習を実行し、上の「変数」を押して訪問順を確認してください。次に、方式の初期値BFSをDFSに変えて実行し、同じ到達集合か照合しましょう。",
           "waitFor": "advance",
           "anchor": "graph-search-practice-2",
           "styles": [
@@ -262,7 +262,7 @@
       },
       {
         "Pura.say": {
-          "text": "探し方を決めるのはここ。BFSをDFSに変えて実行しよう。",
+          "text": "探し方を決めるのはここです。BFSをDFSに変えて実行してください。",
           "waitFor": "advance",
           "anchor": "graph-search-guide-1-ask",
           "styles": [
@@ -276,7 +276,7 @@
       },
       {
         "Moko.say": {
-          "text": "1、3、5、4、2。順番は変わったけれど、訪れた5つの頂点は同じだね。",
+          "text": "1、3、5、4、2。順番は変わったけど、行った頂点は同じ5つだ。回り道しても、全員に会えるんだね。",
           "waitFor": "advance",
           "anchor": "graph-search-guide-1-result",
           "styles": [
@@ -291,7 +291,7 @@
       },
       {
         "Pura.say": {
-          "text": "BFSに戻して、出発点を5にしよう。最初の候補の1を5に変えるよ。……直すのは、ここだけでいいかな？",
+          "text": "BFSに戻して、出発点を5にしましょう。最初の候補の1を5に変えてください。……さて、直すのは、ここだけでよいでしょうか？",
           "waitFor": "advance",
           "anchor": "graph-search-guide-2-ask",
           "styles": [
@@ -305,7 +305,7 @@
       },
       {
         "Moko.say": {
-          "text": "5、3、4、5、2。1がいなくて、5は2回も出た！ 「発見済み」が1のままで、出発した5が入っていないからだ。そこも5にしないとね。",
+          "text": "5、3、4、5、2。1がいなくて、5は2回も出た！ 「発見済み」が1のままで、出発した5が入ってないからだ。そっちも5にしないとね。",
           "waitFor": "advance",
           "anchor": "graph-search-guide-2-result",
           "styles": [
@@ -374,7 +374,7 @@
       },
       {
         "Moko.say": {
-          "text": "BFSは1、2、3、4、5。DFS方式では1、3、5、4、2。",
+          "text": "1から始めると、BFSは1、2、3、4、5。DFS方式は1、3、5、4、2。BFSの予想、当たってた！",
           "waitFor": "advance",
           "anchor": "graph-search-more-1",
           "styles": [
@@ -389,7 +389,7 @@
       },
       {
         "Pura.say": {
-          "text": "DFSは候補の最後から取り出すので深く進む。隣接点を候補に入れる順序によって訪問順は変わる。重みなしの最短距離はBFSの層から求められる。",
+          "text": "お見事です。DFSは候補の最後から取り出すので深く進みます。隣接点を候補に入れる順序によって、訪問順は変わります。ちなみに、重みなしの最短距離はBFSの層から求められますよ。",
           "waitFor": "advance",
           "anchor": "graph-search-more-2",
           "styles": [

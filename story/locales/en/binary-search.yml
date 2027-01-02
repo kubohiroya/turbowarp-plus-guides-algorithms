@@ -21,47 +21,47 @@ strings:
   en: "Check the index of a value that is there, −1 for one that isn't, that the range halves, and that there are 0 writes after setup. Tell apart what you built and what you only watched in the finished one."
 lines:
   motivationMoko:
-    ja: "1, 3, 5, 7, 9, 11, 13, 15 から 9 を探すよ。何回読めば見つかる？"
-    en: "Find 9 in 1, 3, 5, 7, 9, 11, 13, 15. How many reads does it take?"
+    ja: "1, 3, 5, 7, 9, 11, 13, 15 から 9 を探すよ。端から読むのはめんどくさい。何回読めば見つかる？"
+    en: "I want to find 9 in 1, 3, 5, 7, 9, 11, 13, 15. Reading from the end is a pain. How many reads does it take?"
   motivationPura:
-    ja: "二分探索は整列済みの数列が前提。真ん中を読んで、目的値がない側を候補から外そう。位置は0始まりで、真ん中が二つなら左側を読むよ。"
-    en: "Binary search needs sorted numbers. Read the middle one, and rule out the side that can't hold the target. Positions start at 0. If there are two in the middle, read the left one."
+    ja: "楽をする方法がありますよ。二分探索は整列済みの数列が前提です。真ん中を読んで、目的値がない側を候補から外しましょう。位置は0始まりで、真ん中が二つなら左側を読みます。"
+    en: "There is an easier way. Binary search needs sorted numbers. Read the middle one, and rule out the side that cannot hold the target. Positions start at 0. If there are two in the middle, read the left one."
   index-origin:
-    ja: "この作品の構造化データはJSON配列なので、位置は0始まり。第3単元で使った標準Scratchリストは1始まりだったね。位置0も正しい答えになるから、見つからないときは0ではなく−1を返すよ。"
-    en: "The structured data in this project is a JSON array, so positions start at 0. The Scratch list in unit 3 started at 1, remember? Position 0 can be a correct answer, so when it finds nothing it returns −1, not 0."
+    ja: "この作品の構造化データはJSON配列なので、位置は0始まりです。第3単元で使った標準Scratchリストは1始まりでしたね。位置0も正しい答えになるので、見つからないときは0ではなく−1を返します。"
+    en: "The structured data in this project is a JSON array, so positions start at 0. The Scratch list in unit 3 started at 1, if you remember. Position 0 can be a correct answer, so when it finds nothing it returns −1, not 0."
   featureMoko:
-    ja: "予想をメモしたよ。実際の動きを見たいな。"
-    en: "I wrote down my prediction. Now I want to see how it really moves."
+    ja: "予想、ちゃんとメモしたよ。早くほんとの動きが見たい！"
+    en: "I wrote down my prediction, honest. Now I want to see how it really moves!"
   featurePura:
-    ja: "次の会話送りでステージに「配列を観察しよう」が出るよ。「観察を開く」を選ぶと、Editorの「データ構造の観察」パネルが開くんだ。"
+    ja: "次の会話送りで、ステージに「配列を観察しよう」が出ます。「観察を開く」を選ぶと、Editorの「データ構造の観察」パネルが開きますよ。"
     en: "Go on once more and \"Inspect the array\" appears on the stage. Choose \"Open inspector\", and the Data Structure Inspector panel opens in the editor."
   practiceMoko:
-    ja: "パネルの対象が「実習」、データ名が「数列」になっているか確認しよう。記録前は配列や履歴が空で大丈夫。見当たらなければ「パネル → データ構造の観察」から開けるよ。"
-    en: "Check that the panel's target is \"Practice\" and the data name is \"numbers\". Before you record, an empty array and history are fine. If you can't find the panel, open it from \"Panels → Data Structure Inspector\"."
+    ja: "パネルの対象は「実習」、データ名は「数列」。うん、合ってる。配列や履歴は空だけど、記録前だからいいんだよね。見当たらなかったら「パネル → データ構造の観察」から開けばいいや。"
+    en: "The panel's target is \"Practice\" and the data name is \"numbers\". Yep. The array and history are empty, but that's fine before recording. If I can't find the panel, I open it from \"Panels → Data Structure Inspector\"."
   practicePura:
-    ja: "「記録開始」を押してから、実習スプライトの「x キーが押されたとき」のブロックの山をクリック。終わったら「記録終了」を押し、「データ」や「履歴」で数列の変化をたどろう。上の「変数」を押すと「result」も見られるよ。"
-    en: "Click \"Record\", then click the \"when x key pressed\" script of the Practice sprite. When it's done, click \"End recording\" and follow the numbers in \"Data\" and \"History\". \"Variables\" at the top shows the result too."
+    ja: "「記録開始」を押してから、実習スプライトの「x キーが押されたとき」のブロックの山をクリックしてください。終わったら「記録終了」を押し、「データ」や「履歴」で数列の変化をたどりましょう。上の「変数」を押すと「result」も見られますよ。"
+    en: "Please click \"Record\", then click the \"when x key pressed\" script of the Practice sprite. When it is done, click \"End recording\" and follow the numbers in \"Data\" and \"History\". \"Variables\" at the top shows the result too."
   binary-search-guide-1-ask:
-    ja: "数列を読むのは、このブロック。記録が終わったら「履歴」を開いて、「読取」の [ ] の中の位置を、上から順に見てね。"
-    en: "This block reads the numbers. After recording, open \"History\" and look at the positions inside [ ] on the \"read\" lines, from top to bottom."
+    ja: "数列を読むのは、このブロックです。記録が終わったら「履歴」を開いて、「読取」の [ ] の中の位置を、上から順に見てください。"
+    en: "This block reads the numbers. After recording, please open \"History\" and look at the positions inside [ ] on the \"read\" lines, from top to bottom."
   binary-search-guide-1-result:
-    ja: "位置は 3 → 5 → 4。3回読んだら9が見つかったよ。1番の「書込」は、数列を作った記録だから数えないんだね。"
-    en: "The positions are 3 → 5 → 4. It found 9 in 3 reads. Line 1, \"write\", is where the numbers were made, so we don't count it."
+    ja: "位置は 3 → 5 → 4。たった3回読んだら9が見つかった！ 1番の「書込」は、数列を作った記録だから数えないんだね。"
+    en: "The positions are 3 → 5 → 4. It found 9 in just 3 reads! Line 1, \"write\", is where the numbers were made, so we don't count it."
     figure:
       alt: {ja: "観察パネルの「履歴」。1番は書込、2番は位置3、3番は位置5、4番は位置4の読取。2〜4番が赤い枠。", en: "\"History\" in the inspector. Line 1 is a write, line 2 a read at position 3, line 3 at position 5 and line 4 at position 4. Lines 2 to 4 are in a red frame."}
       caption: {ja: "9を探したときの履歴", en: "The history when looking for 9"}
   binary-search-guide-2-ask:
-    ja: "もし数列が整列していなかったら？ 白い欄で、9だけをいちばん前に動かして [9,1,3,5,7,11,13,15] にしよう。記録して、もう一度実行してね。"
-    en: "What if the numbers weren't sorted? In the white box, move only the 9 to the front: [9,1,3,5,7,11,13,15]. Record, and run it again."
+    ja: "もし数列が整列していなかったら、どうなるでしょう？ 白い欄で、9だけをいちばん前に動かして [9,1,3,5,7,11,13,15] にしてください。記録して、もう一度実行しましょう。"
+    en: "What if the numbers were not sorted? In the white box, please move only the 9 to the front: [9,1,3,5,7,11,13,15]. Record, and run it again."
   binary-search-guide-2-result:
-    ja: "result は−1。9は先頭にあるのに「見つからない」になっちゃった！ 真ん中だけを見て半分を外すから、整列済みが前提なんだね。数列は元に戻しておこう。"
-    en: "The result is −1. The 9 is right there at the front, but it says \"not found\"! It only looks at the middle and rules out half, so the numbers have to be sorted. Let's put them back."
+    ja: "result は−1。9は先頭にいるのに「見つからない」だって！ 真ん中だけ見て半分捨てちゃうから、整列済みじゃないとダメなのか。数列は元に戻しとくね。"
+    en: "The result is −1. The 9 is right there at the front, and it says \"not found\"! It only looks at the middle and throws half away, so the numbers have to be sorted. I'll put them back."
     figure:
       alt: {ja: "parse JSON の数列が9から始まり、赤い枠。resultは−1。観察パネルの「データ」では、9は位置0にあり、最後に読んだのは位置4の7。", en: "The numbers in parse JSON start with 9, in a red frame. The result is −1. In \"Data\" in the inspector, 9 is at position 0, and the last read is 7 at position 4."}
       caption: {ja: "整列していない数列で探したとき", en: "Searching numbers that aren't sorted"}
   moreMoko:
-    ja: "履歴の2〜4件目へ戻ろう。位置は3 → 5 → 4、読取3回。key を8に変えると結果はどうなる？"
-    en: "Let's go back to lines 2 to 4 of the history. The positions are 3 → 5 → 4, so 3 reads. What's the result if you change key to 8?"
+    ja: "履歴の2〜4件目に戻るね。位置は3 → 5 → 4、読取3回。じゃあ、key を8に変えたら結果はどうなるの？"
+    en: "Back to lines 2 to 4 of the history. The positions are 3 → 5 → 4, so 3 reads. So what's the result if I change key to 8?"
   morePura:
-    ja: "読んだ位置を順に挙げて、各回でどこを探さずに済んだか説明しよう。"
-    en: "List the positions that it read, in order, and explain which part it didn't have to search each time."
+    ja: "ぜひ試してください。読んだ位置を順に挙げて、各回でどこを探さずに済んだか説明してみましょう。この「探さずに済む」が実に美しくて……失礼しました。"
+    en: "Please try it. List the positions that it read, in order, and explain which part it did not have to search each time. Not having to search is such a beautiful idea, and... excuse me."
