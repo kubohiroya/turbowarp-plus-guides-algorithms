@@ -11,7 +11,7 @@ import fs from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {unzipSync,zipSync,strToU8} from 'fflate';
 import {readProject,select,edit} from './guide.mjs';
-import {render} from './block-svg.mjs';
+import {render} from '@kubohiroya/turbowarp-plus-guides-template/src/block-svg.mjs';
 import {screen} from './ui-svg.mjs';
 import {resultWords} from './locales.mjs';
 import {localizeProject} from '@kubohiroya/turbowarp-plus-guides-template/src/i18n.mjs';
