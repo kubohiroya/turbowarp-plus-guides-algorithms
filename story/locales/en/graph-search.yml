@@ -9,7 +9,7 @@ strings:
   en: "Choosing the next vertex from the candidates without expanding one that is already found."
 - ja: "実習を実行して訪問順を確認。方式の初期値BFSをDFSに変えて実行し、同じ到達集合か照合する。"
   en: "Run the practice and check the visit order. Change the starting value of method from BFS to DFS, run it, and check that it reaches the same vertices."
-- ja: "まずBFSの訪問順を予想してみるよ。"
+- ja: "まずBFSの訪問順を予想する。"
   en: "First I'll predict the visit order of BFS."
 - ja: "キュー・スタックの違いと探索順、到達集合、閉路の停止条件を説明する。"
   en: "Explain how a queue and a stack differ, the search order, the vertices reached, and why it stops even with a loop."

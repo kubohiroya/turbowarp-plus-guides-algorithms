@@ -32,7 +32,7 @@
   },
   "variables": {
     "title": "二分探索",
-    "summary": "1, 3, 5, 7, 9, 11, 13, 15 から 9 を探すよ。何回読めば見つかる？",
+    "summary": "1, 3, 5, 7, 9, 11, 13, 15 から 9 を探す。何回読めば見つかる？",
     "motivation_title": "予想",
     "feature_title": "観察",
     "practice_title": "実行",
