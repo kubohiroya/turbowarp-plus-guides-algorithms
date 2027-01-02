@@ -19,50 +19,50 @@ strings:
   en: "The answer for this input is 3. A real linked list checks that the linked node exists. Here we stop a loop with a limit, but you can also detect it with a set of nodes that you've already seen."
 lines:
   linked-list-motivation-1:
-    ja: "10、30の間に20を置きたいけど、他のデータをずらしたくない。"
-    en: "I want 20 between 10 and 30, but I don't want to move the other data."
+    ja: "10、30の間に20を置きたいけど、ほかのデータをずらすのはめんどくさい。動かさずに割りこめない？"
+    en: "I want 20 between 10 and 30, but moving the other data is a pain. Can't I squeeze it in without moving anything?"
   linked-list-motivation-2:
-    ja: "値のリストと次のリストを対応させる。次が0なら終端。物理位置3に20を置いて、つなぎ先を書き換える。"
-    en: "Pair up a list of values and a list of nexts. A next of 0 is the end. Put 20 in position 3, and rewrite the links."
+    ja: "できますよ。値のリストと次のリストを対応させます。次が0なら終端です。物理位置3に20を置いて、つなぎ先を書き換えましょう。"
+    en: "You can. We pair up a list of values and a list of nexts. A next of 0 is the end. Please put 20 in position 3, and rewrite the links."
   linked-list-feature-1:
-    ja: "値の順は10、30、20なのに？"
-    en: "But the values are in the order 10, 30, 20."
+    ja: "でも、値の順は10、30、20だよ？ 20が最後になってない？"
+    en: "But the values are in the order 10, 30, 20. Isn't 20 last?"
   linked-list-feature-2:
-    ja: "head=1。次[1]=3、次[3]=2、次[2]=0にすると、走査順は10、20、30。"
-    en: "head=1. With next[1]=3, next[3]=2 and next[2]=0, the visit order is 10, 20, 30."
+    ja: "置き場所ではなく、つなぎ先の順にたどるんです。head=1。次[1]=3、次[3]=2、次[2]=0にすると、走査順は10、20、30になります。"
+    en: "We follow the links, not the places. Take head=1. With next[1]=3, next[3]=2 and next[2]=0, the visit order is 10, 20, 30."
     figure:
       alt: {ja: "位置1は値10で次が3、位置2は値30で次が0、位置3は値20で次が2。headの位置1から3、2とたどると10、20、30の順になる。", en: "Position 1 has the value 10 and next 3, position 2 has 30 and next 0, position 3 has 20 and next 2. From head at position 1, then 3 and 2, the order is 10, 20, 30."}
       caption: {ja: "場所の順と、たどる順は別", en: "Stored order and visit order differ"}
   linked-list-practice-1:
-    ja: "つなぎ先を変えるとどうなる？"
-    en: "What happens if I change a link?"
+    ja: "宝探しの地図みたい。じゃあ、つなぎ先を変えるとどうなる？"
+    en: "It's like a treasure map. So what happens if I change a link?"
   linked-list-practice-2:
-    ja: "実習を実行し、上の「変数」を押して「走査順」を確認。次[1]を3から2に戻して20が孤立するか調べよう。走査は最大ノード数で打ち切る。"
-    en: "Run the practice, click \"Variables\" at the top and check \"visit order\". Set next[1] back from 3 to 2 and see whether 20 is cut off. The visit stops after as many steps as there are nodes."
+    ja: "実習を実行し、上の「変数」を押して「走査順」を確認してください。次[1]を3から2に戻して、20が孤立するか調べましょう。念のため、走査は最大ノード数で打ち切ります。"
+    en: "Please run the practice, click \"Variables\" at the top and check \"visit order\". Set next[1] back from 3 to 2 and see whether 20 is cut off. To be safe, the visit stops after as many steps as there are nodes."
   linked-list-guide-1-ask:
-    ja: "つなぎ先を決めるのはここ。次[1]に入れる3を2に変えてみよう。"
-    en: "The link is set here. Change the 3 that goes into next[1] to 2."
+    ja: "つなぎ先を決めるのはここです。次[1]に入れる3を、2に変えてください。"
+    en: "The link is set here. Please change the 3 that goes into next[1] to 2."
   linked-list-guide-1-result:
-    ja: "走査順は10、30。値のリストには20が残っているのに、たどる道がなくなったんだ。"
-    en: "The visit order is 10, 30. 20 is still in the list of values, but no path leads to it."
+    ja: "走査順は10、30。値のリストには20が残ってるのに、たどる道がない。戸棚の奥で忘れられたおせんべいだ……。"
+    en: "The visit order is 10, 30. 20 is still in the list of values, but no path leads to it. Like a cracker forgotten at the back of the cupboard..."
     figure:
       alt: {ja: "「次の1番目を2で置き換える」が赤い枠。値は10、30、20のままだが、走査順は10、30。", en: "\"replace item 1 of next with 2\" is in a red frame. The values are still 10, 30, 20, but the visit order is 10, 30."}
       caption: {ja: "つなぎ先を2に変えた後", en: "After changing the link to 2"}
   linked-list-guide-2-ask:
-    ja: "3に戻して、今度は次のリストの3つ目に入れるこの2を、1に変えよう。20の次が10になるよ。"
-    en: "Set it back to 3. Now change this 2, the third one added to next, to 1. After 20 comes 10."
+    ja: "3に戻して、今度は次のリストの3つ目に入れるこの2を、1に変えてください。20の次が10になりますよ。"
+    en: "Please set it back to 3. Now change this 2, the third one added to next, to 1. After 20 comes 10."
   linked-list-guide-2-result:
-    ja: "10、20、10……。輪になって終わらない！ 値の個数で打ち切っていたから、3回で止まれたんだね。"
-    en: "10, 20, 10... It's a loop, so it never ends! It stopped after 3 because we limit it to the number of values."
+    ja: "10、20、10……。輪になってて終わらない！ 値の個数で打ち切ってたから、3回で止まれたんだ。危なかった。"
+    en: "10, 20, 10... It's a loop, so it never ends! It stopped after 3 only because we limit it to the number of values. Close one."
     figure:
       alt: {ja: "「次に1を追加する」が赤い枠。走査順は10、20、10。", en: "\"add 1 to next\" is in a red frame. The visit order is 10, 20, 10."}
       caption: {ja: "つなぎ先が輪になった場合", en: "When the links make a loop"}
   linked-list-more-1:
-    ja: "参照が壊れると全部たどれないね。"
-    en: "If a link is broken, you can't reach everything."
+    ja: "つなぎ先、一つ壊れただけで全部たどれなくなるんだね。ずらさなくていいのは楽だけど。"
+    en: "Break just one link and you can't reach everything. Not having to move things is nice, though."
   linked-list-more-2:
-    ja: "実際の連結リストでは参照先の存在を検査する。循環はここでは防止のために打ち切るが、別途発見済み集合で検出できる。"
-    en: "A real linked list checks that the linked node exists. Here we stop a loop with a limit, but you can also detect it with a set of nodes that you've already seen."
+    ja: "そこは注意が必要です。実際の連結リストでは、参照先の存在を検査します。循環は、ここでは防止のために打ち切りますが、別途、発見済み集合で検出できますよ。"
+    en: "That part needs care. A real linked list checks that the linked node exists. Here we stop a loop with a limit, but you can also detect it with a set of nodes that you have already seen."
 figures:
   figures/linked-list.svg:
     - ja: "場所の順と、たどる順は別"

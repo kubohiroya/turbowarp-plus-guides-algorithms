@@ -19,50 +19,50 @@ strings:
   en: "The answer for this input is 2. 6 isn't smaller than its parent 4, so there's no swap. The most swaps an insert can need depends on the height of the tree. Deleting the root needs another repair, downward."
 lines:
   heap-motivation-1:
-    ja: "次に一番優先度の高い仕事を取り出したい。毎回全部並べ替えるの？"
-    en: "I want the most urgent job next. Do I sort everything each time?"
+    ja: "次に一番優先度の高い仕事を取り出したい。ぼくならおやつ。そのたびに全部並べ替えるの、めんどくさくない？"
+    en: "I want the most urgent job next. For me, that's snack time. Isn't it a pain to sort everything each time?"
   heap-motivation-2:
-    ja: "最小値を根に置く最小ヒープを使える。完全二分木を配列で表すと、位置iの親はfloor(i/2)だよ。"
-    en: "You can use a min-heap, which keeps the smallest value at the root. Store a complete binary tree in an array, and the parent of position i is floor(i/2)."
+    ja: "全部並べ替えなくても大丈夫です。最小値を根に置く最小ヒープを使えます。完全二分木を配列で表すと、位置iの親はfloor(i/2)ですよ。"
+    en: "You do not have to sort everything. You can use a min-heap, which keeps the smallest value at the root. Store a complete binary tree in an array, and the parent of position i is floor(i/2)."
   heap-feature-1:
-    ja: "末尾に1を加えたら根より小さくなる。"
-    en: "If I add 1 at the end, it's smaller than the root."
+    ja: "末尾に1を足したら、根より小さくなっちゃうよ。一番下のままでいいの？"
+    en: "If I add 1 at the end, it's smaller than the root. Can it just stay at the bottom?"
   heap-feature-2:
-    ja: "親より小さい間だけ交換して上へ進める。兄弟同士に順序は不要で、全体が整列済みとは限らない。"
-    en: "Swap it upward only while it's smaller than its parent. Siblings need no order, so the whole array isn't always sorted."
+    ja: "そこで、親より小さい間だけ交換して上へ進めます。兄弟同士に順序は不要です。ですから、全体が整列済みとは限りませんよ。"
+    en: "That is when we swap it upward, only while it is smaller than its parent. Siblings need no order. So the whole array is not always sorted."
     figure:
       alt: {ja: "最小ヒープ2、5、4、9、8の末尾、位置6に1を加えたところ。親は6÷2の位置3にある4。1が4より小さいので交換して上へ進む。", en: "The min-heap 2, 5, 4, 9, 8 with 1 added at the end, position 6. Its parent is 4 at position 3, which is 6÷2. 1 is smaller than 4, so they swap and it moves up."}
       caption: {ja: "末尾に足した値を、親と比べる", en: "Compare the added value with its parent"}
   heap-practice-1:
-    ja: "2、5、4、9、8に1を追加するよ。"
-    en: "Now add 1 to 2, 5, 4, 9, 8."
+    ja: "ざっくりでいいんだ、気が合うなあ。じゃあ、2、5、4、9、8に1を足してみるね。"
+    en: "So roughly right is fine? We'll get along. OK, I'll add 1 to 2, 5, 4, 9, 8."
   heap-practice-2:
-    ja: "実習を実行し、上の「変数」を押して交換回数と最小値を確認。追加値を6に変えて再実行しよう。"
-    en: "Run the practice, click \"Variables\" at the top and check the swaps and the smallest value. Change the added value to 6 and run it again."
+    ja: "実習を実行し、上の「変数」を押して、交換回数と最小値を確認してください。それから追加値を6に変えて、再実行しましょう。"
+    en: "Please run the practice, click \"Variables\" at the top and check the swaps and the smallest value. Then change the added value to 6 and run it again."
   heap-guide-1-ask:
-    ja: "追加する値はここ。1を6に変えて実行しよう。"
-    en: "The value to add is here. Change 1 to 6 and run it."
+    ja: "追加する値はここです。1を6に変えて実行してください。"
+    en: "The value to add is here. Please change 1 to 6 and run it."
   heap-guide-1-result:
-    ja: "交換は0回、最小値は2のまま。親の4のほうが小さいから、末尾に置くだけでよかったんだ。"
-    en: "0 swaps, and the smallest is still 2. The parent, 4, is smaller, so it just stays at the end."
+    ja: "交換は0回、最小値は2のまま。親の4のほうが小さいから、末尾に置くだけでよかったんだ。一歩も動いてない！"
+    en: "0 swaps, and the smallest is still 2. The parent, 4, is smaller, so it could just sit at the end. It never moved a step!"
     figure:
       alt: {ja: "「ヒープに6を追加する」が赤い枠。ヒープは2、5、4、9、8、6、交換回数は0。", en: "\"add 6 to heap\" is in a red frame. The heap is 2, 5, 4, 9, 8, 6 and there are 0 swaps."}
       caption: {ja: "6を追加したとき", en: "Adding 6"}
   heap-guide-2-ask:
-    ja: "次は3にしてみよう。根まで上がるかな？"
-    en: "Next, try 3. Does it go up to the root?"
+    ja: "次は3にしてみましょう。根まで上がるでしょうか？"
+    en: "Next, please try 3. Do you think it goes up to the root?"
   heap-guide-2-result:
-    ja: "4とは交換したけれど、根の2より大きいから途中で止まった。交換は1回。一番上まで行くとは限らないんだね。"
-    en: "It swapped with 4, but it's larger than the root, 2, so it stopped on the way. That's 1 swap. It doesn't always go to the top."
+    ja: "4とは交換したけど、根の2より大きいから途中で止まった。交換は1回。一番上まで行くとは限らないんだね。"
+    en: "It swapped with 4, but it's larger than the root, 2, so it stopped on the way. That's 1 swap. It doesn't always make it to the top."
     figure:
       alt: {ja: "「ヒープに3を追加する」が赤い枠。ヒープは2、5、3、9、8、4、交換回数は1。", en: "\"add 3 to heap\" is in a red frame. The heap is 2, 5, 3, 9, 8, 4 and there is 1 swap."}
       caption: {ja: "3を追加したとき", en: "Adding 3"}
   heap-more-1:
-    ja: "1なら親4、次に2と交換して根に来たね。"
-    en: "1 swapped with its parent 4, then with 2, and reached the root."
+    ja: "最初の1は、親の4、次に2と交換して根まで来たよ。大出世だ！"
+    en: "The 1 we added first swapped with its parent 4, then with 2, and reached the root. What a promotion!"
   heap-more-2:
-    ja: "6なら親4以上で交換しない。挿入の最悪回数は木の高さに依存する。根の削除は別の下方向修復が必要。"
-    en: "6 isn't smaller than its parent 4, so there's no swap. The most swaps an insert can need depends on the height of the tree. Deleting the root needs another repair, downward."
+    ja: "6なら親の4以上なので、交換しません。挿入の最悪回数は木の高さに依存します。念のため、根の削除には、別の下方向の修復が必要ですよ。"
+    en: "6 is not smaller than its parent 4, so there is no swap. The most swaps an insert can need depends on the height of the tree. Please note that deleting the root needs another repair, downward."
 figures:
   figures/heap.svg:
     - ja: "末尾に足した値を、親と比べる"
