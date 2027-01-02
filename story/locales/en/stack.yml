@@ -15,7 +15,7 @@ strings:
   en: "Show that top always stays from 0 to the capacity. Explain your tests for empty and full."
 - ja: "容量3の空スタックに11、22、33、44を順に入れ、満杯時は拒否。最初のpopで出る値は？"
   en: "Put 11, 22, 33, 44 in that order into an empty stack of capacity 3. It refuses when full. What does the first pop give?"
-- ja: "この入力の答えは33。配列の使っていない場所の0は空を表すのではない。topが使用範囲を決める。値0も格納できるよ。"
+- ja: "この入力の答えは33。配列の使っていない場所の0は空を表すのではない。topが使用範囲を決める。値0も格納できる。"
   en: "The answer for this input is 33. A 0 in a place that isn't used doesn't mean \"empty\". top decides which part is in use. So you can store the value 0 too."
 lines:
   stack-motivation-1:

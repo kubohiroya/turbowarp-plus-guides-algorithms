@@ -9,7 +9,7 @@ strings:
   en: "An ordered structure where you get an item by its index."
 - ja: "実習を実行して数列、長さ、2番目を確認。削除位置を4から3に変えて予想と照らし合わせよう。"
   en: "Run the practice and check the numbers, the length and item 2. Change the position to delete from 4 to 3 and compare with your prediction."
-- ja: "削除する位置を間違えるとどうなるかな。"
+- ja: "削除する位置を間違えるとどうなる？"
   en: "What happens if you delete the wrong position?"
 - ja: "挿入・削除前後の位置と値を表で示し、添字の始点を区別する。"
   en: "Show the positions and values before and after inserting and deleting in a table. Say where the index starts."

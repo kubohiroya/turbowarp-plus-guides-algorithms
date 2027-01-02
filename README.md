@@ -71,7 +71,7 @@
 - 実習・到達目標: `story/lessons/*.presentation.json`、`scripts/practice.py`
 - 確認問題・評価: `story/activities.json`
 - 二分探索・バブルソートの実習単体SB3は共通テンプレート0.5.0の生成物。
-- ビルドではguides-template（版は package.json を参照）と kamishibai-app 4.0.125を固定。
+- ビルドではguides-template と kamishibai-app の版を固定（どちらも package.json を参照）。
   ランタイムは版・ハッシュで参照する。将来のランタイム公開に自動追従しない。
 - GitHub Pagesではビルド結果を配布。大きな生成物や同じランタイムの複製をGit履歴に保存しない。
   `docs/work` と生成HTMLは再ビルドする。

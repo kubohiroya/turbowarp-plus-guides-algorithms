@@ -1,7 +1,7 @@
 strings:
 - ja: "バブルソート"
   en: "Bubble sort"
-- ja: "3, 1, 3, 2 を小さい順に並べるよ。最初に交換するのはどの二つ？"
+- ja: "3, 1, 3, 2 を小さい順に並べる。最初に交換するのはどの二つ？"
   en: "Sort 3, 1, 3, 2 from smallest to largest. Which two do you swap first?"
 - ja: "比較・交換と確定区間を区別する。"
   en: "Tell apart comparing, swapping and the part that is already settled."

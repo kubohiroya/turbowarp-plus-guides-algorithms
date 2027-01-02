@@ -7,7 +7,7 @@ strings:
   en: "A tree where, for each node, everything in the left subtree is smaller and everything in the right subtree is larger."
 - ja: "実習を実行し、経路と結果の位置を確認。keyを7に変えて未発見の経路も試そう。"
   en: "Run the practice and check the path and the position in the result. Change key to 7 and try the path for a value that isn't there."
-- ja: "6までの経路を予想したよ。"
+- ja: "6までの経路を予想する。"
   en: "I've predicted the path to 6."
 - ja: "整列配列との違い、未発見時の停止、木全体の順序条件を説明する。"
   en: "Explain how it differs from a sorted array, when it stops if the value isn't there, and the order rule for the whole tree."

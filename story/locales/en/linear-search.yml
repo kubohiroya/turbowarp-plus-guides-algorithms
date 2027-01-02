@@ -13,7 +13,7 @@ strings:
   en: "Explain the stop condition and the number of comparisons for a value that is there, one that isn't, and an empty input."
 - ja: "7、2、9、4の中に8はない。比較回数は？"
   en: "8 isn't in 7, 2, 9, 4. How many comparisons does it take?"
-- ja: "この入力の答えは4回。同じ9が複数あると最初の位置を返す。順序は前提にしないが、最悪でn回必要だよ。"
+- ja: "この入力の答えは4回。同じ9が複数あると最初の位置を返す。順序は前提にしないが、最悪でn回必要になる。"
   en: "The answer for this input is 4. If there are several 9s, it returns the first position. The order doesn't matter, but in the worst case it takes n comparisons."
 - ja: "完成例の実習コードを隠し、空のスプライトで線形探索を組み立てよう。重複値・空リスト・未発見でも動作するか確かめてから、完成例と比較する。"
   en: "Hide the finished code and build a linear search in an empty sprite. Make sure it works with repeated values, an empty list and a value that isn't there. Then compare it with the finished one."

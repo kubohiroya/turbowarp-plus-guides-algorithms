@@ -9,7 +9,7 @@ strings:
   en: "A finite, clear set of steps that turns an input into a result."
 - ja: "「実習スタートを送る」をクリック。合計と加算回数を見たら、末尾に5を追加する入力ブロックを作って再実行しよう。"
   en: "Click \"broadcast Start practice\". Look at the total and the number of additions, then add an input block that puts 5 at the end and run it again."
-- ja: "最初に3、1、4を足すとどんな途中経過になるかな。"
+- ja: "最初に3、1、4を足すとどんな途中経過になる？"
   en: "If you start by adding 3, 1 and 4, what totals do you get along the way?"
 - ja: "入力、初期値、繰返し回数、停止条件を説明し、空入力も確かめる。"
   en: "Explain the input, the starting values, the number of repeats and the stop condition. Check an empty input too."
